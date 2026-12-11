@@ -11,7 +11,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
 
-        /* ================== THEME VARIABLES ================== */
+        /* ================== LIGHT MODE ================== */
         :root {
             --bg-base: #faf8f3;
             --bg-soft: #f5f2eb;
@@ -35,58 +35,67 @@
             --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* ================== DARK MODE (AUTO) ================== */
+        /* ================== DARK MODE (PURE BLACK) ================== */
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg-base: #0b0f19;
-                --bg-soft: #111827;
-                --bg-card: #1a2234;
-                --border-subtle: #2a3446;
-                --border-medium: #3a465c;
+                --bg-base: #000000;
+                --bg-soft: #0a0a0a;
+                --bg-card: #101010;
+                --border-subtle: #1f1f1f;
+                --border-medium: #2a2a2a;
                 --gold: #d4af37;
                 --gold-bright: #e6c864;
-                --gold-light: #4a3f1a;
-                --navy: #e2e8f0;
-                --text-primary: #f1f5f9;
-                --text-secondary: #94a3b8;
-                --text-muted: #64748b;
+                --gold-light: #2a2410;
+                --navy: #e8e8e8;
+                --text-primary: #f5f5f5;
+                --text-secondary: #a3a3a3;
+                --text-muted: #6b6b6b;
                 --emerald: #34d399;
                 --purple: #a78bfa;
                 --blue: #60a5fa;
                 --red: #f87171;
-                --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.3);
-                --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.4);
-                --shadow-gold: 0 8px 24px rgba(212, 175, 55, 0.2);
+                --shadow-card: 0 1px 3px rgba(0,0,0,0.5), 0 8px 24px rgba(0,0,0,0.6);
+                --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.6), 0 16px 40px rgba(0,0,0,0.7);
+                --shadow-gold: 0 8px 24px rgba(212, 175, 55, 0.15);
             }
-            body { background: #0b0f19; }
+            body { background: #000 !important; }
             .bg-decoration {
                 background:
-                    radial-gradient(800px 500px at 90% -10%, rgba(212, 175, 55, 0.15), transparent 60%),
-                    radial-gradient(700px 500px at 0% 100%, rgba(212, 175, 55, 0.08), transparent 60%),
-                    linear-gradient(180deg, #0b0f19 0%, #111827 100%);
+                    radial-gradient(800px 500px at 90% -10%, rgba(212, 175, 55, 0.06), transparent 60%),
+                    radial-gradient(700px 500px at 0% 100%, rgba(212, 175, 55, 0.04), transparent 60%),
+                    #000;
             }
+            .bg-decoration::before { background: radial-gradient(circle, rgba(212, 175, 55, 0.08), transparent 70%); }
+            .bg-decoration::after { background: radial-gradient(circle, rgba(212, 175, 55, 0.06), transparent 70%); }
             .glass-card { background: var(--bg-card); border-color: var(--border-subtle); }
-            #nav-top { background: rgba(11, 15, 25, 0.9) !important; border-bottom-color: var(--border-subtle); }
-            #nav-bottom { background: rgba(11, 15, 25, 0.95); border-top-color: var(--border-subtle); }
-            input, select { background: #111827 !important; border-color: var(--border-subtle) !important; color: #f1f5f9 !important; }
-            input:focus, select:focus { border-color: var(--gold-bright) !important; background: #1a2234 !important; }
-            .fake-notification { background: #1a2234; color: #f1f5f9; }
-            .modal-box { background: #1a2234; }
-            .withdraw-card { background: #1a2234 !important; }
-            .withdraw-card.selected { background: linear-gradient(135deg, #2a2410, #1f1a0a) !important; }
-            .user-row { background: #1a2234 !important; }
-            .user-row:hover { background: #1f2a3f !important; }
-            .admin-input-sm { background: #111827 !important; border-color: var(--border-subtle) !important; color: #f1f5f9 !important; }
-            #admin-panel { background: #0b0f19 !important; }
-            .bg-slate-950\/60, .bg-slate-950\/80, .bg-slate-950 { background: #111827 !important; }
-            .text-black { color: #ffffff !important; }
-            #loading-screen { background: rgba(11, 15, 25, 0.95) !important; }
+            #nav-top { background: rgba(0, 0, 0, 0.92) !important; border-bottom-color: var(--border-subtle); }
+            #nav-bottom { background: rgba(0, 0, 0, 0.96); border-top-color: var(--border-subtle); }
+            input, select { background: #0a0a0a !important; border-color: var(--border-subtle) !important; color: #f5f5f5 !important; }
+            input:focus, select:focus { border-color: var(--gold-bright) !important; background: #151515 !important; }
+            .fake-notification { background: #101010; color: #f5f5f5; border-color: #1f1f1f; }
+            .modal-box { background: #101010; }
+            .withdraw-card { background: #101010 !important; }
+            .withdraw-card.selected { background: linear-gradient(135deg, #1a1610, #0f0c05) !important; }
+            .user-row { background: #101010 !important; }
+            .user-row:hover { background: #151515 !important; }
+            .admin-input-sm { background: #0a0a0a !important; border-color: var(--border-subtle) !important; color: #f5f5f5 !important; }
+            #admin-panel { background: #000 !important; }
+            .bg-slate-950\/60, .bg-slate-950\/80, .bg-slate-950 { background: #0a0a0a !important; }
+            .bg-slate-900\/80 { background: rgba(10, 10, 10, 0.9) !important; }
+            .text-black { color: #000 !important; }
+            #loading-screen { background: rgba(0, 0, 0, 0.95) !important; }
+            .page-loader { background: rgba(0, 0, 0, 0.7); }
+            #secret-indicator { background: #101010; border-color: rgba(212, 175, 55, 0.3); }
+            .stat-card.blue .stat-icon { background: rgba(59, 130, 246, 0.15); }
+            .stat-card.emerald .stat-icon { background: rgba(52, 211, 153, 0.15); }
+            .stat-card.purple .stat-icon { background: rgba(167, 139, 250, 0.15); }
+            .stat-card.amber .stat-icon { background: rgba(212, 175, 55, 0.15); }
+            .stat-card.slate .stat-icon { background: rgba(255,255,255,0.05); }
         }
 
         /* ================== BASE ================== */
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         html { scroll-behavior: smooth; }
-
         body {
             font-family: 'Tajawal', sans-serif;
             background: var(--bg-base);
@@ -101,7 +110,6 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* ================== BACKGROUND ================== */
         .bg-decoration {
             position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
             background:
@@ -112,14 +120,8 @@
         .bg-decoration::before, .bg-decoration::after {
             content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; filter: blur(100px);
         }
-        .bg-decoration::before {
-            background: radial-gradient(circle, rgba(245, 230, 168, 0.7), transparent 70%);
-            top: -200px; right: -150px; animation: floatOrb1 24s ease-in-out infinite;
-        }
-        .bg-decoration::after {
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.35), transparent 70%);
-            bottom: -200px; left: -150px; animation: floatOrb2 28s ease-in-out infinite;
-        }
+        .bg-decoration::before { background: radial-gradient(circle, rgba(245, 230, 168, 0.7), transparent 70%); top: -200px; right: -150px; animation: floatOrb1 24s ease-in-out infinite; }
+        .bg-decoration::after { background: radial-gradient(circle, rgba(212, 175, 55, 0.35), transparent 70%); bottom: -200px; left: -150px; animation: floatOrb2 28s ease-in-out infinite; }
         @keyframes floatOrb1 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-60px, 60px) scale(1.15); } }
         @keyframes floatOrb2 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(60px, -60px) scale(1.1); } }
 
@@ -137,8 +139,7 @@
         .text-blue-400, .text-blue-500 { color: var(--blue) !important; }
         .text-emerald-400, .text-emerald-500 { color: var(--emerald) !important; }
         .text-purple-400, .text-purple-500 { color: var(--purple) !important; }
-        .text-amber-400, .text-amber-500 { color: var(--gold) !important; }
-        .text-amber-600 { color: var(--gold) !important; }
+        .text-amber-400, .text-amber-500, .text-amber-600 { color: var(--gold) !important; }
         .text-cyan-400, .text-cyan-600 { color: #0891b2 !important; }
         .text-green-400, .text-green-600 { color: #16a34a !important; }
         .text-red-400, .text-red-500, .text-red-600 { color: var(--red) !important; }
@@ -154,19 +155,10 @@
         .border-white\/5, .border-white\/10 { border-color: var(--border-subtle) !important; }
 
         /* ================== CARDS ================== */
-        .glass-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-card);
-            transition: var(--transition);
-        }
+        .glass-card { background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card); transition: var(--transition); }
         #auth-section > .glass-card { border-top: 4px solid var(--gold-bright) !important; }
 
-        .stat-card {
-            position: relative; padding: 1rem; border-radius: 1.25rem; overflow: hidden;
-            background: var(--bg-card); border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-card); transition: var(--transition);
-        }
+        .stat-card { position: relative; padding: 1rem; border-radius: 1.25rem; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card); transition: var(--transition); }
         .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); border-color: var(--accent-border, var(--gold-bright)); }
         .stat-card .stat-icon { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 18px; margin-bottom: 6px; }
         .stat-card.blue { --accent-border: #93c5fd; }
@@ -185,107 +177,58 @@
         .stat-card.amber h3 { color: var(--gold); }
 
         /* ================== BUTTONS ================== */
-        .btn-primary, .btn-gold, .btn-purple {
-            position: relative; overflow: hidden; transition: var(--transition); font-weight: 900;
-        }
+        .btn-primary, .btn-gold, .btn-purple { position: relative; overflow: hidden; transition: var(--transition); font-weight: 900; }
         .btn-primary { background: linear-gradient(135deg, #e6c864 0%, #b8941f 100%); color: #ffffff; box-shadow: var(--shadow-gold); }
         .btn-gold { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); color: #ffffff; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35); }
         .btn-purple { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); color: #ffffff; box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3); }
-        .btn-primary::before, .btn-gold::before, .btn-purple::before {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
-            transform: translateX(-100%); transition: transform 0.7s ease;
-        }
+        .btn-primary::before, .btn-gold::before, .btn-purple::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent); transform: translateX(-100%); transition: transform 0.7s ease; }
         .btn-primary:hover::before, .btn-gold:hover::before, .btn-purple:hover::before { transform: translateX(100%); }
         .btn-primary:hover, .btn-gold:hover, .btn-purple:hover { transform: translateY(-2px); filter: brightness(1.08); }
 
-        .btn-google {
-            background: var(--navy); color: #ffffff; transition: var(--transition);
-            display: flex; align-items: center; justify-content: center; gap: 10px;
-            font-weight: 900; box-shadow: 0 6px 20px rgba(26, 26, 46, 0.25);
-        }
-        .btn-google:hover { background: #2a2a44; transform: translateY(-2px); }
+        .btn-google { background: var(--navy); color: var(--bg-base); transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 900; box-shadow: 0 6px 20px rgba(26, 26, 46, 0.25); }
+        .btn-google:hover { transform: translateY(-2px); filter: brightness(0.92); }
+        @media (prefers-color-scheme: dark) { .btn-google { background: #ffffff; color: #000; } }
 
         /* ================== INPUTS ================== */
-        input, select {
-            background: #fafaf7 !important; border: 1px solid var(--border-subtle) !important;
-            color: var(--text-primary) !important; transition: var(--transition);
-            font-family: 'Tajawal', sans-serif;
-        }
-        input:focus, select:focus {
-            border-color: var(--gold-bright) !important;
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15) !important;
-            background: #ffffff !important;
-        }
+        input, select { background: #fafaf7 !important; border: 1px solid var(--border-subtle) !important; color: var(--text-primary) !important; transition: var(--transition); font-family: 'Tajawal', sans-serif; }
+        input:focus, select:focus { border-color: var(--gold-bright) !important; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15) !important; background: #ffffff !important; }
         input::placeholder { color: #b0a98f; }
 
         /* ================== UID BADGE ================== */
-        .uid-badge {
-            background: linear-gradient(135deg, #e6c864, #b8941f); color: #ffffff;
-            font-size: 10px; font-weight: 900; padding: 3px 12px; border-radius: 20px;
-            letter-spacing: 2px; display: inline-block; margin-top: 4px;
-            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.35);
-        }
-        .uid-badge-small {
-            background: linear-gradient(135deg, #e6c864, #b8941f); color: #ffffff;
-            font-size: 9px; font-weight: 900; padding: 2px 10px; border-radius: 20px;
-            letter-spacing: 1px; display: inline-block;
-        }
+        .uid-badge { background: linear-gradient(135deg, #e6c864, #b8941f); color: #ffffff; font-size: 10px; font-weight: 900; padding: 3px 12px; border-radius: 20px; letter-spacing: 2px; display: inline-block; margin-top: 4px; box-shadow: 0 2px 8px rgba(212, 175, 55, 0.35); }
+        .uid-badge-small { background: linear-gradient(135deg, #e6c864, #b8941f); color: #ffffff; font-size: 9px; font-weight: 900; padding: 2px 10px; border-radius: 20px; letter-spacing: 1px; display: inline-block; }
 
         /* ================== NAV TOP ================== */
-        #nav-top {
-            backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.9) !important;
-            border-bottom: 1px solid var(--border-subtle);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-        }
-        #logo {
-            background: linear-gradient(135deg, #1a1a2e 0%, #b8941f 100%);
-            -webkit-background-clip: text; background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+        #nav-top { backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.9) !important; border-bottom: 1px solid var(--border-subtle); box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        #logo { background: linear-gradient(135deg, #1a1a2e 0%, #b8941f 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         #logo span { -webkit-text-fill-color: var(--gold-bright); }
+        @media (prefers-color-scheme: dark) { #logo { background: linear-gradient(135deg, #f5f5f5 0%, #d4af37 100%); -webkit-background-clip: text; background-clip: text; } }
         #nav-top .bg-purple-500\/20 { background: rgba(124, 58, 237, 0.1) !important; }
         #nav-top .bg-blue-500\/20 { background: rgba(37, 99, 235, 0.1) !important; }
         #nav-top .bg-red-500\/20 { background: rgba(220, 38, 38, 0.08) !important; }
         #nav-top .border-purple-500\/30 { border-color: rgba(124, 58, 237, 0.25) !important; }
         #nav-top .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25) !important; }
 
-        #moving-banner {
-            background: linear-gradient(90deg, rgba(245, 230, 168, 0.4), rgba(212, 175, 55, 0.15), rgba(245, 230, 168, 0.4)) !important;
-            border-color: rgba(212, 175, 55, 0.35) !important;
-        }
+        #moving-banner { background: linear-gradient(90deg, rgba(245, 230, 168, 0.4), rgba(212, 175, 55, 0.15), rgba(245, 230, 168, 0.4)) !important; border-color: rgba(212, 175, 55, 0.35) !important; }
         #moving-banner-text { color: var(--gold) !important; }
 
         /* ================== NAV BOTTOM ================== */
-        #nav-bottom {
-            position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(20px);
-            border-top: 1px solid var(--border-subtle);
-            display: flex; justify-content: space-around;
-            padding: 6px 8px;
-            padding-bottom: calc(6px + env(safe-area-inset-bottom, 0));
-            box-shadow: 0 -4px 20px rgba(26, 26, 46, 0.06);
-        }
-        .nav-btn {
-            flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-            padding: 8px 4px; border-radius: 14px;
-            background: transparent; border: none;
-            color: var(--text-muted); font-size: 10px; font-weight: 800;
-            cursor: pointer; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            font-family: 'Tajawal', sans-serif; position: relative;
-        }
+        #nav-bottom { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(20px); border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-around; padding: 6px 8px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0)); box-shadow: 0 -4px 20px rgba(26, 26, 46, 0.06); }
+        .nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; border-radius: 14px; background: transparent; border: none; color: var(--text-muted); font-size: 10px; font-weight: 800; cursor: pointer; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); font-family: 'Tajawal', sans-serif; position: relative; }
         .nav-btn .nav-icon { font-size: 20px; transition: transform 0.25s ease; filter: grayscale(0.3) opacity(0.85); }
         .nav-btn.active { color: var(--gold); background: linear-gradient(135deg, rgba(230, 200, 100, 0.15), rgba(212, 175, 55, 0.08)); }
         .nav-btn.active .nav-icon { transform: scale(1.15) translateY(-1px); filter: none; }
-        .nav-btn.active::before {
-            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-            width: 20px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #e6c864, #b8941f);
-        }
+        .nav-btn.active::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 20px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #e6c864, #b8941f); }
 
         /* ================== PAGES ================== */
         .page { animation: fadeInUp 0.35s ease; }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ================== PAGE LOADER ================== */
+        .page-loader { position: fixed; inset: 0; z-index: 99; background: rgba(250, 248, 243, 0.7); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
+        .page-loader.active { opacity: 1; pointer-events: all; }
+        .page-loader .spinner { width: 44px; height: 44px; border: 3px solid rgba(212, 175, 55, 0.2); border-top-color: #d4af37; border-radius: 50%; animation: spin 0.6s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
         /* ================== DAILY LOG TABLE ================== */
         .daily-table { width: 100%; border-collapse: separate; border-spacing: 0; }
@@ -294,101 +237,38 @@
         .daily-table tr:last-child td { border-bottom: none; }
         .daily-table tr:hover td { background: rgba(212, 175, 55, 0.03); }
 
-        /* ================== SECRET INDICATOR ================== */
-        #secret-indicator {
-            position: fixed; bottom: 90px; left: 20px; z-index: 9999;
-            padding: 8px 14px; border-radius: 12px;
-            background: #ffffff; border: 1px solid rgba(212, 175, 55, 0.4);
-            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
-            color: var(--gold) !important;
-        }
-        @media (prefers-color-scheme: dark) {
-            #secret-indicator { background: #1a2234; border-color: rgba(212, 175, 55, 0.3); }
-        }
+        #secret-indicator { position: fixed; bottom: 90px; left: 20px; z-index: 9999; padding: 8px 14px; border-radius: 12px; background: #ffffff; border: 1px solid rgba(212, 175, 55, 0.4); box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2); color: var(--gold) !important; }
 
-        /* ================== MODALS ================== */
-        .modal-overlay {
-            position: fixed; inset: 0; background: rgba(26, 26, 46, 0.4);
-            backdrop-filter: blur(8px); z-index: 10000;
-            display: flex; align-items: center; justify-content: center; padding: 20px;
-            animation: fadeIn 0.3s ease;
-        }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(26, 26, 46, 0.4); backdrop-filter: blur(8px); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .modal-box {
-            background: #ffffff; border: 1px solid var(--border-subtle);
-            border-radius: 2rem; padding: 2.25rem 2rem; max-width: 500px; width: 100%;
-            text-align: center; box-shadow: 0 25px 70px rgba(26, 26, 46, 0.15);
-            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-            position: relative;
-        }
-        .modal-box::before {
-            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
-            background: linear-gradient(135deg, transparent 30%, var(--gold-bright), transparent 70%);
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
-        }
+        .modal-box { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 2rem; padding: 2.25rem 2rem; max-width: 500px; width: 100%; text-align: center; box-shadow: 0 25px 70px rgba(26, 26, 46, 0.15); animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; }
+        .modal-box::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: linear-gradient(135deg, transparent 30%, var(--gold-bright), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
         @keyframes popIn { from { transform: scale(0.9) translateY(20px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
 
-        /* ================== FAKE NOTIFICATION ================== */
-        .fake-notification {
-            position: fixed; bottom: 100px; left: 20px; z-index: 9998;
-            background: #ffffff; border: 1px solid rgba(5, 150, 105, 0.2);
-            border-right: 3px solid var(--emerald); padding: 12px 18px; border-radius: 16px;
-            min-width: 260px; box-shadow: 0 12px 40px rgba(26, 26, 46, 0.12);
-            display: flex; align-items: center; gap: 12px; color: var(--text-primary);
-            animation: slideInLeft 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), fadeOut 0.5s ease-in 4.5s forwards;
-            overflow: hidden;
-        }
-        .fake-notification::after {
-            content: ''; position: absolute; bottom: 0; left: 0; height: 2px;
-            background: linear-gradient(90deg, var(--emerald), #34d399);
-            animation: progressBar 4.5s linear forwards; width: 100%;
-        }
+        .fake-notification { position: fixed; bottom: 100px; left: 20px; z-index: 9998; background: #ffffff; border: 1px solid rgba(5, 150, 105, 0.2); border-right: 3px solid var(--emerald); padding: 12px 18px; border-radius: 16px; min-width: 260px; box-shadow: 0 12px 40px rgba(26, 26, 46, 0.12); display: flex; align-items: center; gap: 12px; color: var(--text-primary); animation: slideInLeft 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), fadeOut 0.5s ease-in 4.5s forwards; overflow: hidden; }
+        .fake-notification::after { content: ''; position: absolute; bottom: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--emerald), #34d399); animation: progressBar 4.5s linear forwards; width: 100%; }
         .fake-notification .text-white { color: var(--text-primary) !important; }
         @keyframes progressBar { from { width: 100%; } to { width: 0%; } }
         @keyframes slideInLeft { from { transform: translateX(-120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
         @keyframes fadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-20px); } }
 
-        /* ================== MARQUEE ================== */
         @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
         .animate-marquee { animation: marquee 14s linear infinite; will-change: transform; }
 
-        .hero-gradient {
-            position: relative;
-            background:
-                radial-gradient(700px 400px at 50% 0%, rgba(245, 230, 168, 0.5), transparent 70%),
-                radial-gradient(500px 300px at 80% 80%, rgba(212, 175, 55, 0.15), transparent 70%);
-        }
+        .hero-gradient { position: relative; background: radial-gradient(700px 400px at 50% 0%, rgba(245, 230, 168, 0.5), transparent 70%), radial-gradient(500px 300px at 80% 80%, rgba(212, 175, 55, 0.15), transparent 70%); }
 
-        .divider {
-            display: flex; align-items: center; gap: 12px;
-            color: var(--text-muted); font-size: 11px; font-weight: 700;
-        }
+        .divider { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 11px; font-weight: 700; }
         .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border-medium), transparent); }
 
-        /* ================== WITHDRAW CARD ================== */
-        .withdraw-card {
-            transition: var(--transition); cursor: pointer; position: relative; overflow: hidden;
-            background: #ffffff !important; border-color: var(--border-medium) !important;
-        }
+        .withdraw-card { transition: var(--transition); cursor: pointer; position: relative; overflow: hidden; background: #ffffff !important; border-color: var(--border-medium) !important; }
         .withdraw-card:hover { border-color: var(--gold-bright) !important; transform: translateY(-4px); box-shadow: var(--shadow-card-hover), 0 0 0 3px rgba(212, 175, 55, 0.1); }
         .withdraw-card.selected { border-color: var(--gold-bright) !important; background: linear-gradient(135deg, #fffdf5, #fdf6d8) !important; box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25); }
-        .withdraw-card.selected::after {
-            content: '✓'; position: absolute; top: 8px; right: 8px;
-            width: 20px; height: 20px; background: var(--gold-bright); color: white;
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 11px; font-weight: 900;
-        }
+        .withdraw-card.selected::after { content: '✓'; position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; background: var(--gold-bright); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; }
 
         .user-row { transition: var(--transition); background: #ffffff !important; }
         .user-row:hover { background: #fdfaf3 !important; transform: translateX(-2px); box-shadow: var(--shadow-card-hover); }
 
-        .admin-input-sm {
-            background: #fafaf7 !important; border: 1px solid var(--border-subtle) !important;
-            color: var(--text-primary) !important; padding: 8px 12px !important;
-            border-radius: 12px !important; font-size: 10px !important;
-            font-weight: bold !important; outline: none !important; width: 100% !important;
-        }
+        .admin-input-sm { background: #fafaf7 !important; border: 1px solid var(--border-subtle) !important; color: var(--text-primary) !important; padding: 8px 12px !important; border-radius: 12px !important; font-size: 10px !important; font-weight: bold !important; outline: none !important; width: 100% !important; font-family: 'Tajawal', sans-serif; }
         .admin-input-sm:focus { border-color: var(--purple) !important; box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1) !important; background: #ffffff !important; }
 
         .filter-btn { transition: var(--transition); color: var(--text-secondary); }
@@ -397,35 +277,18 @@
         #short-link { color: var(--blue) !important; }
         #ref-link { color: var(--purple) !important; }
         .text-black { color: #ffffff !important; }
+        @media (prefers-color-scheme: dark) { .text-black { color: #000 !important; } }
 
         /* ================== LINK SHORTENER ================== */
         .link-row { display: flex; gap: 6px; align-items: stretch; }
         .link-row input { flex: 1; }
-        .shorten-btn {
-            background: linear-gradient(135deg, #6366f1, #4f46e5);
-            color: #fff; border: none; border-radius: 14px;
-            padding: 0 14px; font-size: 11px; font-weight: 900;
-            font-family: 'Tajawal', sans-serif;
-            cursor: pointer; transition: var(--transition); white-space: nowrap;
-            display: flex; align-items: center; gap: 4px;
-        }
+        .shorten-btn { background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; border: none; border-radius: 14px; padding: 0 14px; font-size: 11px; font-weight: 900; font-family: 'Tajawal', sans-serif; cursor: pointer; transition: var(--transition); white-space: nowrap; display: flex; align-items: center; gap: 4px; }
         .shorten-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
         .shorten-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-        .shortened-result {
-            display: flex; gap: 6px; align-items: stretch;
-            background: rgba(99, 102, 241, 0.06);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            border-radius: 14px; padding: 4px; margin-top: 6px;
-            animation: fadeIn 0.3s ease;
-        }
+        .shortened-result { display: flex; gap: 6px; align-items: stretch; background: rgba(99, 102, 241, 0.06); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 14px; padding: 4px; margin-top: 6px; animation: fadeIn 0.3s ease; }
         .shortened-result input { background: transparent !important; border: none !important; font-size: 10px; color: #6366f1 !important; font-weight: 800; }
-        .shortened-result button {
-            background: #6366f1; color: #fff; border: none; border-radius: 10px;
-            padding: 6px 12px; font-size: 10px; font-weight: 900;
-            font-family: 'Tajawal', sans-serif; cursor: pointer;
-        }
+        .shortened-result button { background: #6366f1; color: #fff; border: none; border-radius: 10px; padding: 6px 12px; font-size: 10px; font-weight: 900; font-family: 'Tajawal', sans-serif; cursor: pointer; }
 
-        /* ================== RESPONSIVE ================== */
         @media (max-width: 640px) {
             .modal-box { padding: 1.5rem 1.25rem; border-radius: 1.5rem; }
             .fake-notification { min-width: 0; width: calc(100% - 40px); right: 20px; bottom: 100px; }
@@ -446,6 +309,11 @@
 
 <div class="bg-decoration"></div>
 
+<!-- ================== PAGE LOADER ================== -->
+<div id="page-loader" class="page-loader">
+    <div class="spinner"></div>
+</div>
+
 <!-- ================== NAV TOP ================== -->
 <nav id="nav-top" class="hidden sticky top-0 z-50 px-5 py-3 flex flex-col">
     <div class="flex justify-between items-center w-full">
@@ -464,10 +332,8 @@
     </div>
 </nav>
 
-<!-- ================== SECRET INDICATOR ================== -->
 <div id="secret-indicator" class="hidden text-[10px] font-black text-amber-400"></div>
 
-<!-- ================== LOADING ================== -->
 <div id="loading-screen" class="hidden fixed inset-0 z-[100] bg-[#050b1a]/95 backdrop-blur-lg flex flex-col items-center justify-center text-center p-6">
     <div class="animate-spin rounded-full h-14 w-14 border-t-2 border-r-2 border-amber-500 mb-6"></div>
     <p class="text-amber-600 font-black text-lg">جاري تحويلك للرابط الحصري...</p>
@@ -508,7 +374,7 @@
 <!-- ================== MAIN CONTENT ================== -->
 <main id="main-content" class="hidden max-w-5xl mx-auto p-4 pb-32">
 
-    <!-- ========== PAGE: HOME ========== -->
+    <!-- HOME -->
     <div id="page-home" class="page space-y-5">
         <div class="grid grid-cols-3 gap-3">
             <div class="stat-card blue text-center">
@@ -549,7 +415,7 @@
         </div>
     </div>
 
-    <!-- ========== PAGE: PROMOTE ========== -->
+    <!-- PROMOTE -->
     <div id="page-promote" class="page hidden space-y-5">
         <div class="glass-card p-6 rounded-[2rem] border-r-4 border-blue-500 relative overflow-hidden">
             <div class="absolute -top-10 -left-10 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl"></div>
@@ -570,24 +436,15 @@
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-            <div class="stat-card blue text-center">
-                <p class="text-blue-500 text-[10px] font-black italic uppercase">عمليات اليوم</p>
-                <h3 id="promo-today-clicks" class="text-xl font-black">0</h3>
-            </div>
-            <div class="stat-card slate text-center">
-                <p class="text-slate-500 text-[10px] font-black italic uppercase">إجمالي العمليات</p>
-                <h3 id="promo-total-clicks" class="text-xl font-black">0</h3>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
             <div class="stat-card amber text-center">
+                <div class="stat-icon">💵</div>
                 <p class="text-amber-600 text-[10px] font-black italic uppercase">أرباح اليوم</p>
-                <h3 id="promo-today-earn" class="text-xl font-black">$0.00</h3>
+                <h3 id="promo-today-earn" class="text-2xl font-black">$0.00</h3>
             </div>
             <div class="stat-card emerald text-center">
+                <div class="stat-icon">💎</div>
                 <p class="text-emerald-600 text-[10px] font-black italic uppercase">إجمالي الأرباح</p>
-                <h3 id="promo-total-earn" class="text-xl font-black">$0.00</h3>
+                <h3 id="promo-total-earn" class="text-2xl font-black">$0.00</h3>
             </div>
         </div>
 
@@ -602,7 +459,7 @@
         </div>
     </div>
 
-    <!-- ========== PAGE: REFERRALS ========== -->
+    <!-- REFERRALS -->
     <div id="page-referrals" class="page hidden space-y-5">
         <div class="glass-card p-6 rounded-[2rem] border-r-4 border-purple-500 relative overflow-hidden">
             <div class="absolute -top-10 -left-10 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl"></div>
@@ -643,7 +500,7 @@
         </div>
     </div>
 
-    <!-- ========== PAGE: WITHDRAW ========== -->
+    <!-- WITHDRAW -->
     <div id="page-withdraw" class="page hidden space-y-5">
         <div class="glass-card p-6 rounded-[2rem] border border-emerald-500/30 text-center relative overflow-hidden">
             <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent"></div>
@@ -851,6 +708,7 @@ let allWithdrawalsData = {};
 let isLoggingIn = false;
 let dailyLogListener = null;
 let referralsListener = null;
+let currentPage = 'home';
 
 // ========== MASK NAME ==========
 function maskName(name) {
@@ -861,65 +719,62 @@ function maskName(name) {
     return first + middle + last;
 }
 
-// ========== SHORTEN LINK (is.gd) ==========
+// ========== SHORTEN LINK ==========
 async function shortenLink(sourceInputId, resultContainerId, resultInputId) {
     const input = document.getElementById(sourceInputId);
     const container = document.getElementById(resultContainerId);
     const resultInput = document.getElementById(resultInputId);
     if (!input || !input.value) return;
-
     const longUrl = input.value.trim();
     const btn = event.target;
     btn.disabled = true;
     btn.innerText = '⏳ جاري التقصير...';
-
     try {
         const res = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(longUrl)}`);
         const data = await res.json();
         if (data.shorturl) {
             container.classList.remove('hidden');
             resultInput.value = data.shorturl;
-            showNotification('تم تقصير الرابط بنجاح ✅', 'green');
+            showNotification('تم تقصير الرابط ✅', 'green');
         } else {
-            showNotification('تعذر تقصير الرابط: ' + (data.errorcode || 'خطأ غير معروف'), 'blue');
+            showNotification('تعذر التقصير', 'blue');
         }
     } catch (err) {
-        showNotification('تعذر الاتصال بخدمة التقصير', 'blue');
+        showNotification('تعذر الاتصال بالخدمة', 'blue');
     } finally {
         btn.disabled = false;
         btn.innerText = '✂️ تقصير الرابط';
     }
 }
-
 function copyShortened(inputId) {
     const el = document.getElementById(inputId);
     if (!el) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(el.value).then(() => showNotification('تم نسخ الرابط القصير ✅', 'green'));
-    } else {
-        el.select();
-        document.execCommand('copy');
-        showNotification('تم نسخ الرابط القصير ✅', 'green');
-    }
+        navigator.clipboard.writeText(el.value).then(() => showNotification('تم النسخ ✅', 'green'));
+    } else { el.select(); document.execCommand('copy'); showNotification('تم النسخ ✅', 'green'); }
 }
 
-// ========== PAGE SWITCHING ==========
+// ========== PAGE SWITCH (WITH LOADER) ==========
 function switchPage(name) {
-    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
-    document.getElementById('page-' + name).classList.remove('hidden');
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    const btn = document.querySelector(`.nav-btn[data-page="${name}"]`);
-    if (btn) btn.classList.add('active');
-
-    if (!auth.currentUser) return;
-    const uid = auth.currentUser.uid;
-
-    if (name === 'withdraw') { updateWithdrawPage(); loadWithdrawHistory(); }
-    if (name === 'home') { initDailyLogListener(uid); }
-    if (name === 'referrals') { initReferralsListener(uid); }
-    if (name === 'promote') { initPromoteStats(uid); }
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (currentPage === name && !document.getElementById('page-' + name).classList.contains('hidden')) return;
+    const loader = document.getElementById('page-loader');
+    loader.classList.add('active');
+    setTimeout(() => {
+        currentPage = name;
+        document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+        document.getElementById('page-' + name).classList.remove('hidden');
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        const btn = document.querySelector(`.nav-btn[data-page="${name}"]`);
+        if (btn) btn.classList.add('active');
+        if (auth.currentUser) {
+            const uid = auth.currentUser.uid;
+            if (name === 'withdraw') { updateWithdrawPage(); loadWithdrawHistory(); }
+            if (name === 'home') { initDailyLogListener(uid); }
+            if (name === 'referrals') { initReferralsListener(uid); }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => loader.classList.remove('active'), 200);
+    }, 200);
 }
 
 // ========== DAILY LOG ==========
@@ -934,47 +789,19 @@ function initDailyLogListener(uid) {
             container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-6">لا يوجد أرباح بعد — ابدأ بنشر رابطك 🚀</p>';
             return;
         }
-        let html = `<table class="daily-table">
-            <thead><tr>
-                <th>التاريخ</th>
-                <th>العمليات الناجحة</th>
-                <th>الأرباح</th>
-                <th>الإحالات</th>
-            </tr></thead><tbody>`;
+        let html = `<table class="daily-table"><thead><tr><th>التاريخ</th><th>العمليات الناجحة</th><th>الأرباح</th><th>الإحالات</th></tr></thead><tbody>`;
         days.forEach(d => {
             const e = data[d] || {};
             let dateFmt = d;
-            try {
-                const dt = new Date(d + 'T00:00:00');
-                dateFmt = dt.toLocaleDateString('ar-IQ', { day: 'numeric', month: 'short' });
-            } catch(_) {}
-            const clicks = e.clicks || 0;
-            const earnings = e.earnings || 0;
-            const refEarnings = e.refEarnings || 0;
-            html += `<tr>
-                <td class="font-bold text-slate-600">${dateFmt}</td>
-                <td class="text-blue-600 font-black">${clicks}</td>
-                <td class="text-emerald-600 font-black">$${earnings.toFixed(2)}</td>
-                <td class="text-purple-600 font-bold">$${refEarnings.toFixed(2)}</td>
-            </tr>`;
+            try { const dt = new Date(d + 'T00:00:00'); dateFmt = dt.toLocaleDateString('ar-IQ', { day: 'numeric', month: 'short' }); } catch(_) {}
+            html += `<tr><td class="font-bold text-slate-600">${dateFmt}</td><td class="text-blue-600 font-black">${e.clicks || 0}</td><td class="text-emerald-600 font-black">$${(e.earnings || 0).toFixed(2)}</td><td class="text-purple-600 font-bold">$${(e.refEarnings || 0).toFixed(2)}</td></tr>`;
         });
         html += '</tbody></table>';
         container.innerHTML = html;
     });
 }
 
-// ========== PROMOTE STATS ==========
-function initPromoteStats(uid) {
-    db.ref('users/' + uid).once('value').then(snap => {
-        const d = snap.val() || {};
-        document.getElementById('promo-today-clicks').innerText = d.todayClicks || 0;
-        document.getElementById('promo-total-clicks').innerText = d.clicks || 0;
-        document.getElementById('promo-today-earn').innerText = '$' + (d.todayBalance || 0).toFixed(2);
-        document.getElementById('promo-total-earn').innerText = '$' + (d.totalBalance || 0).toFixed(2);
-    });
-}
-
-// ========== REFERRALS LIST (MASKED) ==========
+// ========== REFERRALS ==========
 function initReferralsListener(uid) {
     if (referralsListener) referralsListener.off();
     referralsListener = db.ref('referrals/' + uid);
@@ -987,16 +814,14 @@ function initReferralsListener(uid) {
             return;
         }
         list.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-4">جاري التحميل...</p>';
-        let items = [];
-        let loaded = 0;
+        let items = []; let loaded = 0;
         ids.forEach((refUid, i) => {
             db.ref('users/' + refUid).once('value').then(s => {
                 const u = s.val() || {};
-                const masked = maskName(u.username || 'مستخدم');
                 items[i] = `<div class="glass-card p-3 rounded-xl flex justify-between items-center border border-white/5">
                     <div class="text-right">
-                        <p class="text-[11px] font-bold">${masked}</p>
-                        <p class="text-[8px] text-slate-500">#${u.shortUID || '-----'} · ${u.clicks || 0} عملية ناجحة</p>
+                        <p class="text-[11px] font-bold">${maskName(u.username || 'مستخدم')}</p>
+                        <p class="text-[8px] text-slate-500">#${u.shortUID || '-----'}</p>
                     </div>
                     <p class="text-[10px] text-purple-600 font-black">$${(u.totalBalance || 0).toFixed(2)}</p>
                 </div>`;
@@ -1017,10 +842,9 @@ function loadSettings() {
     db.ref('settings/clicksNeeded').on('value', snap => {
         if (snap.val()) GLOBAL_CLICKS_NEEDED = snap.val();
         const el = document.getElementById('current-clicks-needed-display');
-        if (el) el.innerText = '🖱️ ' + GLOBAL_CLICKS_NEEDED + ' عملية ناجحة';
+        if (el) el.innerText = '🖱️ ' + GLOBAL_CLICKS_NEEDED + ' عملية';
     });
 }
-
 function updateDefaultSettings() {
     const price = parseFloat(document.getElementById('admin-base-price').value);
     const clicks = parseInt(document.getElementById('admin-clicks-needed').value);
@@ -1039,14 +863,12 @@ function initAdminDataListeners() {
     db.ref('users').on('value', snap => { allUsersData = snap.val() || {}; renderUsersList(); });
     db.ref('withdrawals').on('value', snap => { allWithdrawalsData = snap.val() || {}; renderUsersList(); });
 }
-
 function setFilter(type, btn) {
     currentFilter = type;
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     renderUsersList();
 }
-
 function renderUsersList() {
     const container = document.getElementById('admin-users-list');
     if (!allUsersData || Object.keys(allUsersData).length === 0) {
@@ -1054,19 +876,13 @@ function renderUsersList() {
         return;
     }
     const totals = {};
-    Object.values(allWithdrawalsData).forEach(w => {
-        if (w.status === 'paid' && w.uid) totals[w.uid] = (totals[w.uid] || 0) + (w.amount || 0);
-    });
+    Object.values(allWithdrawalsData).forEach(w => { if (w.status === 'paid' && w.uid) totals[w.uid] = (totals[w.uid] || 0) + (w.amount || 0); });
     let arr = Object.keys(allUsersData).map(uid => ({ uid, totalWithdrawn: totals[uid] || 0, ...allUsersData[uid] }));
     if (currentFilter === 'active') arr = arr.filter(u => (u.clicks || 0) > 0);
     else if (currentFilter === 'inactive') arr = arr.filter(u => (u.clicks || 0) === 0);
     else if (currentFilter === 'top') arr = arr.filter(u => (u.totalBalance || 0) > 0);
-    arr.sort((a, b) => {
-        if ((b.totalBalance||0) !== (a.totalBalance||0)) return (b.totalBalance||0) - (a.totalBalance||0);
-        return (b.clicks||0) - (a.clicks||0);
-    });
+    arr.sort((a, b) => { if ((b.totalBalance||0) !== (a.totalBalance||0)) return (b.totalBalance||0) - (a.totalBalance||0); return (b.clicks||0) - (a.clicks||0); });
     if (arr.length === 0) { container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-8">لا نتائج</p>'; return; }
-
     let html = '';
     arr.forEach((user, index) => {
         const uid = user.uid;
@@ -1086,10 +902,10 @@ function renderUsersList() {
                     <p class="text-[8px] text-slate-500 truncate">${user.email || ''}</p>
                 </div>
                 <div class="md:col-span-1"><input type="number" id="price_${uid}" value="${price}" step="0.001" min="0.001" class="admin-input-sm"></div>
-                <div class="md:col-span-1"><input type="number" id="clicks_${uid}" value="${clicks}" step="1" min="1" class="admin-input-sm" placeholder="عمليات"></div>
+                <div class="md:col-span-1"><input type="number" id="clicks_${uid}" value="${clicks}" step="1" min="1" class="admin-input-sm"></div>
                 <div class="md:col-span-3"><input type="url" id="link_${uid}" value="${customLink}" class="admin-input-sm" placeholder="رابط مخصص"></div>
                 <div class="md:col-span-2 text-center">
-                    <p class="text-[9px] text-slate-600 font-bold">${user.clicks||0} عملية ناجحة (${(user.totalBalance||0).toFixed(2)}$)</p>
+                    <p class="text-[9px] text-slate-600 font-bold">${user.clicks||0} عملية (${(user.totalBalance||0).toFixed(2)}$)</p>
                     <p class="text-[8px] text-amber-600 font-bold">💸 $${user.totalWithdrawn.toFixed(2)}</p>
                 </div>
                 <div class="md:col-span-2 flex gap-1 justify-center">
@@ -1102,43 +918,30 @@ function renderUsersList() {
     });
     container.innerHTML = html;
 }
-
 function saveUserSettings(uid) {
     const price = parseFloat(document.getElementById('price_' + uid).value);
     const clicks = parseInt(document.getElementById('clicks_' + uid).value);
     const link = document.getElementById('link_' + uid).value.trim();
     if (!price || price <= 0) return showNotification("سعر غير صحيح", "blue");
     if (!clicks || clicks < 1) return showNotification("عدد عمليات غير صحيح", "blue");
-    db.ref('users/' + uid).update({ customPrice: price, customClicksNeeded: clicks, customRedirectLink: link || null })
-      .then(() => showNotification("تم الحفظ ✅", "green"));
+    db.ref('users/' + uid).update({ customPrice: price, customClicksNeeded: clicks, customRedirectLink: link || null }).then(() => showNotification("تم الحفظ ✅", "green"));
 }
-
 function resetUserSettings(uid) {
-    db.ref('users/' + uid).update({ customPrice: null, customClicksNeeded: null, customRedirectLink: null })
-      .then(() => showNotification("تم الإرجاع للافتراضي ✅", "green"));
+    db.ref('users/' + uid).update({ customPrice: null, customClicksNeeded: null, customRedirectLink: null }).then(() => showNotification("تم الإرجاع ✅", "green"));
 }
-
 function deleteUserAccount(uid, name) {
     if (confirm(`حذف حساب "${name}" نهائياً؟`)) {
-        db.ref().update({
-            ['users/'+uid]: null,
-            ['clicks_log/'+uid]: null,
-            ['daily_log/'+uid]: null,
-            ['referrals/'+uid]: null
-        }).then(() => showNotification("تم الحذف 🗑️", "green"))
+        db.ref().update({ ['users/'+uid]: null, ['clicks_log/'+uid]: null, ['daily_log/'+uid]: null, ['referrals/'+uid]: null })
+        .then(() => showNotification("تم الحذف 🗑️", "green"))
         .catch(err => showNotification("خطأ: " + err.message, "blue"));
     }
 }
 
-// ========== USER SETTINGS HELPER ==========
+// ========== USER SETTINGS ==========
 function getUserSettings(uid, cb) {
     db.ref('users/' + uid).once('value', snap => {
         const u = snap.val();
-        if (u) cb(
-            u.customPrice !== undefined ? u.customPrice : GLOBAL_BASE_PRICE,
-            u.customClicksNeeded !== undefined ? u.customClicksNeeded : GLOBAL_CLICKS_NEEDED,
-            u.customRedirectLink || null
-        );
+        if (u) cb(u.customPrice !== undefined ? u.customPrice : GLOBAL_BASE_PRICE, u.customClicksNeeded !== undefined ? u.customClicksNeeded : GLOBAL_CLICKS_NEEDED, u.customRedirectLink || null);
         else cb(GLOBAL_BASE_PRICE, GLOBAL_CLICKS_NEEDED, null);
     });
 }
@@ -1161,9 +964,7 @@ function stopFakeNotifications(){if(fakeInt){clearInterval(fakeInt);fakeInt=null
 // ========== WITHDRAW HELPERS ==========
 function selectPaymentMethod(m, el){selectedPaymentMethod=m;document.getElementById('selected-method').value=m;document.querySelectorAll('.withdraw-card').forEach(c=>{if(c.id.startsWith('card-'))c.classList.remove('selected');});el.classList.add('selected');}
 function selectContactMethod(m, el){selectedContactMethod=m;document.querySelectorAll('#contact-telegram, #contact-whatsapp').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
-
 function updateWithdrawPage(){const u=auth.currentUser;if(!u)return;db.ref('users/'+u.uid).once('value',s=>{const d=s.val();if(d)document.getElementById('withdraw-balance').innerText='$'+(d.withdrawableBalance||0).toFixed(2);});}
-
 function loadWithdrawHistory(){
     const u=auth.currentUser; if(!u) return;
     db.ref('withdrawals').once('value',snap=>{
@@ -1171,18 +972,29 @@ function loadWithdrawHistory(){
         if(!data){c.innerHTML='<p class="text-[10px] text-slate-500 text-center">لا يوجد طلبات سحب</p>';return;}
         const ws=Object.keys(data).reverse().map(k=>({id:k,...data[k]})).filter(w=>w.uid===u.uid);
         if(ws.length===0){c.innerHTML='<p class="text-[10px] text-slate-500 text-center">لا يوجد طلبات سحب</p>';return;}
-        let html='<div class="overflow-x-auto"><table class="w-full text-[10px] text-right border-collapse"><thead><tr class="text-slate-500 border-b border-white/10"><th class="p-2">التاريخ</th><th class="p-2">المبلغ</th><th class="p-2">الطريقة</th><th class="p-2">الحالة</th></tr></thead><tbody>';
+        let html='<div class="space-y-2">';
         ws.forEach(w=>{
             const dt=new Date(w.timestamp).toLocaleDateString('ar-IQ');
-            const sc=w.status==='paid'?'text-emerald-600':'text-amber-600';
-            const st=w.status==='paid'?'✅ مدفوع':'⏳ مراجعة';
-            html+=`<tr class="border-b border-white/5"><td class="p-2 font-bold">${dt}</td><td class="p-2 text-emerald-600 font-black">$${w.amount}</td><td class="p-2 text-blue-600 font-bold">${w.method}</td><td class="p-2 font-black ${sc}">${st}</td></tr>`;
+            let sc, st, iconBg;
+            if (w.status === 'paid') { sc = 'text-emerald-600'; st = '✅ تم الدفع'; iconBg = 'bg-emerald-500/10 border-emerald-500/30'; }
+            else if (w.status === 'rejected') { sc = 'text-red-600'; st = '❌ فشل السحب'; iconBg = 'bg-red-500/10 border-red-500/30'; }
+            else { sc = 'text-amber-600'; st = '⏳ قيد المراجعة'; iconBg = 'bg-amber-500/10 border-amber-500/30'; }
+            const noteHtml = w.note ? `<p class="text-[9px] text-slate-500 mt-1 leading-relaxed">📝 ملاحظة الإدارة: ${w.note}</p>` : '';
+            html+=`<div class="glass-card p-4 rounded-2xl border ${iconBg}">
+                <div class="flex justify-between items-start">
+                    <div class="text-right flex-1">
+                        <p class="text-lg font-black">$${w.amount}</p>
+                        <p class="text-[9px] text-slate-500 font-bold">${w.method} · ${dt}</p>
+                        ${noteHtml}
+                    </div>
+                    <div class="text-[10px] font-black ${sc}">${st}</div>
+                </div>
+            </div>`;
         });
-        html+='</tbody></table></div>';
+        html+='</div>';
         c.innerHTML=html;
     });
 }
-
 function confirmWithdraw(){
     const amt=parseFloat(document.getElementById('w-amount').value);
     const acc=document.getElementById('w-account').value.trim();
@@ -1242,7 +1054,6 @@ function signInWithGoogle(){
         showNotification(err.message,"blue");
     });
 }
-
 function signInWithEmail(){
     const e=document.getElementById('email').value;
     const p=document.getElementById('password').value;
@@ -1300,7 +1111,7 @@ let GLOBAL_REDIRECT_LINK="https://ucloudykyz.com/s/2126195321808887809";
 db.ref('settings/redirectLink').on('value',snap=>{if(snap.val()){GLOBAL_REDIRECT_LINK=snap.val();const d=document.getElementById('current-link-display');if(d)d.innerText="الرابط النشط: "+GLOBAL_REDIRECT_LINK;}});
 function updateGlobalLink(){const l=document.getElementById('admin-new-link').value.trim();if(!l.startsWith('http'))return showNotification("رابط غير صحيح","blue");db.ref('settings').update({redirectLink:l}).then(()=>{showNotification("تم التحديث ✅","green");document.getElementById('admin-new-link').value="";});}
 
-// ========== REDIRECT LOGIC ==========
+// ========== REDIRECT ==========
 function checkAndRedirect(){
     const refId=new URLSearchParams(window.location.search).get("ref");
     if(!refId) return;
@@ -1345,10 +1156,7 @@ function checkAndRedirect(){
                     db.ref().update(u).then(()=>window.location.replace(finalLink));
                 }).catch(()=>window.location.replace(finalLink));
             }).catch(()=>window.location.replace(finalLink));
-        }).catch(()=>{
-            db.ref('clicks_log/'+refId).push('nofetch_'+fp);
-            window.location.replace(finalLink);
-        });
+        }).catch(()=>{ db.ref('clicks_log/'+refId).push('nofetch_'+fp); window.location.replace(finalLink); });
     });
 }
 
@@ -1390,14 +1198,13 @@ function copyToClipboard(id, msg, type){
 function copyShortLink(){copyToClipboard("short-link","تم نسخ الرابط ✅","blue");}
 function copyReferralLink(){copyToClipboard("ref-link","تم نسخ رابط الإحالة ✅","purple");}
 
-// ========== ADMIN PANEL DATA ==========
+// ========== ADMIN WITHDRAWALS (WITH APPROVE/REJECT + NOTES) ==========
 function loadAdminPanel(){
     db.ref('users').on('value',snap=>{
         const users=snap.val()||{};
         let tc=0,au=0,te={name:'-',total:0};
         Object.values(users).forEach(u=>{
-            tc+=u.clicks||0;
-            if(u.clicks>0) au++;
+            tc+=u.clicks||0; if(u.clicks>0) au++;
             if((u.totalBalance||0)>te.total) te={name:u.username,total:u.totalBalance};
         });
         document.getElementById('admin-total-clicks').innerText=tc;
@@ -1411,29 +1218,67 @@ function loadAdminPanel(){
     db.ref('withdrawals').on('value',snap=>{
         const c=document.getElementById('admin-withdrawals');
         c.innerHTML="";
-        const data=snap.val(); if(!data) return;
+        const data=snap.val(); if(!data) { c.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-6">لا يوجد طلبات سحب معلقة</p>'; return; }
+        let found = false;
         Object.keys(data).reverse().forEach(key=>{
-            const w=data[key]; if(w.status==="paid") return;
-            c.innerHTML+=`<div class="glass-card p-4 rounded-2xl flex justify-between items-center border-r-4 border-amber-500">
-                <div class="text-right">
-                    <h4 class="font-black">${w.username}</h4>
-                    <p class="text-xs text-amber-600 font-bold">$${w.amount}</p>
-                    <p class="text-[10px] text-slate-500 uppercase">${w.method} - ${w.account} | ${w.contact||'-'}</p>
+            const w=data[key]; if(w.status!=="pending") return;
+            found = true;
+            c.innerHTML+=`<div class="glass-card p-4 rounded-2xl border-r-4 border-amber-500">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="text-right flex-1">
+                        <h4 class="font-black">${w.username}</h4>
+                        <p class="text-sm text-amber-600 font-black">$${w.amount}</p>
+                        <p class="text-[10px] text-slate-500">${w.method} · ${w.account}</p>
+                        <p class="text-[10px] text-slate-500">${w.contact||'-'}</p>
+                    </div>
                 </div>
-                <button onclick="markAsPaid('${key}')" class="bg-emerald-500 text-white px-4 py-2 rounded-xl text-[10px] font-black">إتمام</button>
+                <input type="text" id="note_${key}" placeholder="📝 ملاحظة (اختياري)..." class="admin-input-sm mb-2">
+                <div class="flex gap-2">
+                    <button onclick="approveWithdraw('${key}')" class="bg-emerald-500 text-white flex-1 py-2 rounded-xl text-[11px] font-black">✅ اتمام الدفع</button>
+                    <button onclick="rejectWithdraw('${key}')" class="bg-red-500 text-white flex-1 py-2 rounded-xl text-[11px] font-black">❌ رفض الطلب</button>
+                </div>
             </div>`;
+        });
+        if (!found) c.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-6">لا يوجد طلبات سحب معلقة</p>';
+    });
+}
+
+function approveWithdraw(id) {
+    const noteEl = document.getElementById('note_' + id);
+    const note = noteEl ? noteEl.value.trim() : '';
+    db.ref('withdrawals/' + id).update({
+        status: 'paid',
+        note: note || null,
+        paidAt: Date.now()
+    }).then(() => showNotification('✅ تم اتمام الدفع', 'green'))
+      .catch(() => showNotification('حدث خطأ', 'blue'));
+}
+
+function rejectWithdraw(id) {
+    const noteEl = document.getElementById('note_' + id);
+    const note = noteEl ? noteEl.value.trim() : '';
+    if (!confirm('هل تريد رفض الطلب وإرجاع المبلغ لرصيد المستخدم؟')) return;
+    db.ref('withdrawals/' + id).once('value').then(snap => {
+        const w = snap.val();
+        if (!w || w.status !== 'pending') return showNotification('الطلب غير موجود أو تمت معالجته', 'blue');
+        db.ref('users/' + w.uid).once('value').then(us => {
+            const u = us.val() || {};
+            const updates = {};
+            updates['users/' + w.uid + '/withdrawableBalance'] = Number(((u.withdrawableBalance || 0) + w.amount).toFixed(2));
+            updates['withdrawals/' + id + '/status'] = 'rejected';
+            updates['withdrawals/' + id + '/note'] = note || null;
+            updates['withdrawals/' + id + '/rejectedAt'] = Date.now();
+            db.ref().update(updates).then(() => showNotification('❌ تم رفض الطلب وإرجاع المبلغ', 'green'))
+              .catch(err => showNotification('خطأ: ' + err.message, 'blue'));
         });
     });
 }
-function markAsPaid(id){db.ref('withdrawals/'+id).update({status:"paid"});}
 
-// ========== CLOSE MODAL ==========
+// ========== CLOSE MODAL / LOGOUT ==========
 function closeModalAndGoBack(){
     document.getElementById('withdraw-modal').classList.add('hidden');
     switchPage('home');
 }
-
-// ========== LOGOUT ==========
 function logout(){
     auth.signOut();
     document.getElementById('admin-panel').classList.add('hidden');
@@ -1466,8 +1311,6 @@ auth.onAuthStateChanged(u=>{
             document.getElementById('stat-withdrawable').innerText=`$${(d.withdrawableBalance||0).toFixed(2)}`;
             document.getElementById('stat-referrals').innerText=d.referralCount||0;
             document.getElementById('stat-ref-earnings').innerText=`$${(d.refEarnings||0).toFixed(2)}`;
-            document.getElementById('promo-today-clicks').innerText = d.todayClicks || 0;
-            document.getElementById('promo-total-clicks').innerText = d.clicks || 0;
             document.getElementById('promo-today-earn').innerText = '$' + (d.todayBalance || 0).toFixed(2);
             document.getElementById('promo-total-earn').innerText = '$' + (d.totalBalance || 0).toFixed(2);
         });
