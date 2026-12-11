@@ -11,91 +11,34 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
 
-        /* ================== LIGHT MODE ================== */
+        /* ================== SOFT LIGHT MODE ================== */
         :root {
-            --bg-base: #faf8f3;
-            --bg-soft: #f5f2eb;
-            --bg-card: #ffffff;
-            --border-subtle: #ece6d9;
-            --border-medium: #e0d9c7;
+            --bg-base: #f2ede3;
+            --bg-soft: #e9e4d8;
+            --bg-card: #faf7f0;
+            --bg-input: #f0ebe0;
+            --border-subtle: #e3dccb;
+            --border-medium: #d5cdb8;
             --gold: #b8941f;
             --gold-bright: #d4af37;
             --gold-light: #f5e6a8;
             --navy: #1a1a2e;
-            --text-primary: #1a1a2e;
+            --text-primary: #1e1e2a;
             --text-secondary: #4b5563;
-            --text-muted: #9ca3af;
+            --text-muted: #8a8577;
             --emerald: #059669;
             --purple: #7c3aed;
             --blue: #2563eb;
             --red: #dc2626;
-            --shadow-card: 0 1px 3px rgba(26, 26, 46, 0.04), 0 8px 24px rgba(26, 26, 46, 0.06);
-            --shadow-card-hover: 0 4px 12px rgba(26, 26, 46, 0.08), 0 16px 40px rgba(26, 26, 46, 0.1);
-            --shadow-gold: 0 8px 24px rgba(212, 175, 55, 0.3);
+            --shadow-card: 0 1px 2px rgba(60, 50, 30, 0.04), 0 8px 22px rgba(60, 50, 30, 0.06);
+            --shadow-card-hover: 0 4px 12px rgba(60, 50, 30, 0.08), 0 16px 40px rgba(60, 50, 30, 0.1);
+            --shadow-gold: 0 8px 24px rgba(212, 175, 55, 0.28);
             --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* ================== DARK MODE (PURE BLACK) ================== */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-base: #000000;
-                --bg-soft: #0a0a0a;
-                --bg-card: #101010;
-                --border-subtle: #1f1f1f;
-                --border-medium: #2a2a2a;
-                --gold: #d4af37;
-                --gold-bright: #e6c864;
-                --gold-light: #2a2410;
-                --navy: #e8e8e8;
-                --text-primary: #f5f5f5;
-                --text-secondary: #a3a3a3;
-                --text-muted: #6b6b6b;
-                --emerald: #34d399;
-                --purple: #a78bfa;
-                --blue: #60a5fa;
-                --red: #f87171;
-                --shadow-card: 0 1px 3px rgba(0,0,0,0.5), 0 8px 24px rgba(0,0,0,0.6);
-                --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.6), 0 16px 40px rgba(0,0,0,0.7);
-                --shadow-gold: 0 8px 24px rgba(212, 175, 55, 0.15);
-            }
-            body { background: #000 !important; }
-            .bg-decoration {
-                background:
-                    radial-gradient(800px 500px at 90% -10%, rgba(212, 175, 55, 0.06), transparent 60%),
-                    radial-gradient(700px 500px at 0% 100%, rgba(212, 175, 55, 0.04), transparent 60%),
-                    #000;
-            }
-            .bg-decoration::before { background: radial-gradient(circle, rgba(212, 175, 55, 0.08), transparent 70%); }
-            .bg-decoration::after { background: radial-gradient(circle, rgba(212, 175, 55, 0.06), transparent 70%); }
-            .glass-card { background: var(--bg-card); border-color: var(--border-subtle); }
-            #nav-top { background: rgba(0, 0, 0, 0.92) !important; border-bottom-color: var(--border-subtle); }
-            #nav-bottom { background: rgba(0, 0, 0, 0.96); border-top-color: var(--border-subtle); }
-            input, select { background: #0a0a0a !important; border-color: var(--border-subtle) !important; color: #f5f5f5 !important; }
-            input:focus, select:focus { border-color: var(--gold-bright) !important; background: #151515 !important; }
-            .fake-notification { background: #101010; color: #f5f5f5; border-color: #1f1f1f; }
-            .modal-box { background: #101010; }
-            .withdraw-card { background: #101010 !important; }
-            .withdraw-card.selected { background: linear-gradient(135deg, #1a1610, #0f0c05) !important; }
-            .user-row { background: #101010 !important; }
-            .user-row:hover { background: #151515 !important; }
-            .admin-input-sm { background: #0a0a0a !important; border-color: var(--border-subtle) !important; color: #f5f5f5 !important; }
-            #admin-panel { background: #000 !important; }
-            .bg-slate-950\/60, .bg-slate-950\/80, .bg-slate-950 { background: #0a0a0a !important; }
-            .bg-slate-900\/80 { background: rgba(10, 10, 10, 0.9) !important; }
-            .text-black { color: #000 !important; }
-            #loading-screen { background: rgba(0, 0, 0, 0.95) !important; }
-            .page-loader { background: rgba(0, 0, 0, 0.7); }
-            #secret-indicator { background: #101010; border-color: rgba(212, 175, 55, 0.3); }
-            .stat-card.blue .stat-icon { background: rgba(59, 130, 246, 0.15); }
-            .stat-card.emerald .stat-icon { background: rgba(52, 211, 153, 0.15); }
-            .stat-card.purple .stat-icon { background: rgba(167, 139, 250, 0.15); }
-            .stat-card.amber .stat-icon { background: rgba(212, 175, 55, 0.15); }
-            .stat-card.slate .stat-icon { background: rgba(255,255,255,0.05); }
-        }
-
-        /* ================== BASE ================== */
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         html { scroll-behavior: smooth; }
+
         body {
             font-family: 'Tajawal', sans-serif;
             background: var(--bg-base);
@@ -113,24 +56,24 @@
         .bg-decoration {
             position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
             background:
-                radial-gradient(800px 500px at 90% -10%, rgba(245, 230, 168, 0.5), transparent 60%),
-                radial-gradient(700px 500px at 0% 100%, rgba(212, 175, 55, 0.15), transparent 60%),
-                linear-gradient(180deg, #faf8f3 0%, #f5f2eb 100%);
+                radial-gradient(800px 500px at 90% -10%, rgba(240, 228, 195, 0.5), transparent 60%),
+                radial-gradient(700px 500px at 0% 100%, rgba(212, 175, 55, 0.1), transparent 60%),
+                var(--bg-base);
         }
         .bg-decoration::before, .bg-decoration::after {
-            content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; filter: blur(100px);
+            content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; filter: blur(110px);
         }
-        .bg-decoration::before { background: radial-gradient(circle, rgba(245, 230, 168, 0.7), transparent 70%); top: -200px; right: -150px; animation: floatOrb1 24s ease-in-out infinite; }
-        .bg-decoration::after { background: radial-gradient(circle, rgba(212, 175, 55, 0.35), transparent 70%); bottom: -200px; left: -150px; animation: floatOrb2 28s ease-in-out infinite; }
+        .bg-decoration::before { background: radial-gradient(circle, rgba(240, 228, 195, 0.55), transparent 70%); top: -200px; right: -150px; animation: floatOrb1 24s ease-in-out infinite; }
+        .bg-decoration::after { background: radial-gradient(circle, rgba(212, 175, 55, 0.22), transparent 70%); bottom: -200px; left: -150px; animation: floatOrb2 28s ease-in-out infinite; }
         @keyframes floatOrb1 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-60px, 60px) scale(1.15); } }
         @keyframes floatOrb2 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(60px, -60px) scale(1.1); } }
 
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 8px; }
+        ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 8px; }
         ::selection { background: rgba(212, 175, 55, 0.3); color: var(--text-primary); }
 
-        /* ================== TAILWIND OVERRIDES ================== */
+        /* ================== OVERRIDES ================== */
         .text-white { color: var(--text-primary) !important; }
         .text-slate-300, .text-slate-400 { color: var(--text-secondary) !important; }
         .text-slate-500 { color: var(--text-muted) !important; }
@@ -145,12 +88,12 @@
         .text-red-400, .text-red-500, .text-red-600 { color: var(--red) !important; }
 
         .bg-slate-950, .bg-slate-950\/60, .bg-slate-950\/80 { background: var(--bg-soft) !important; }
-        .bg-slate-900\/80 { background: rgba(245, 242, 235, 0.9) !important; }
+        .bg-slate-900\/80 { background: rgba(233, 228, 216, 0.9) !important; }
         .bg-slate-800\/60, .bg-slate-800 { background: var(--border-subtle) !important; }
-        .bg-white\/5 { background: rgba(26, 26, 46, 0.03) !important; }
+        .bg-white\/5 { background: rgba(30, 30, 42, 0.03) !important; }
         .bg-purple-500\/5 { background: rgba(124, 58, 237, 0.05) !important; }
         .bg-emerald-500\/5, .bg-amber-500\/5 { background: rgba(5, 150, 105, 0.05) !important; }
-        .bg-amber-500\/20, .bg-blue-500\/20, .bg-purple-500\/20, .bg-red-500\/20 { background: rgba(26, 26, 46, 0.05) !important; }
+        .bg-amber-500\/20, .bg-blue-500\/20, .bg-purple-500\/20, .bg-red-500\/20 { background: rgba(30, 30, 42, 0.05) !important; }
         .bg-blue-500\/10, .bg-purple-500\/10 { background: rgba(212, 175, 55, 0.08) !important; }
         .border-white\/5, .border-white\/10 { border-color: var(--border-subtle) !important; }
 
@@ -158,62 +101,83 @@
         .glass-card { background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card); transition: var(--transition); }
         #auth-section > .glass-card { border-top: 4px solid var(--gold-bright) !important; }
 
-        .stat-card { position: relative; padding: 1rem; border-radius: 1.25rem; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card); transition: var(--transition); }
+        .stat-card {
+            position: relative; padding: 1rem; border-radius: 1.25rem; overflow: hidden;
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card); transition: var(--transition);
+        }
         .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); border-color: var(--accent-border, var(--gold-bright)); }
         .stat-card .stat-icon { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 18px; margin-bottom: 6px; }
         .stat-card.blue { --accent-border: #93c5fd; }
-        .stat-card.blue .stat-icon { background: #dbeafe; }
+        .stat-card.blue .stat-icon { background: #d7e5f7; }
         .stat-card.blue h3 { color: var(--blue); }
         .stat-card.emerald { --accent-border: #6ee7b7; }
-        .stat-card.emerald .stat-icon { background: #d1fae5; }
+        .stat-card.emerald .stat-icon { background: #cdeadd; }
         .stat-card.emerald h3 { color: var(--emerald); }
         .stat-card.slate .stat-icon { background: var(--bg-soft); }
         .stat-card.slate h3 { color: var(--navy); }
         .stat-card.purple { --accent-border: #c4b5fd; }
-        .stat-card.purple .stat-icon { background: #ede9fe; }
+        .stat-card.purple .stat-icon { background: #e2d9f8; }
         .stat-card.purple h3 { color: var(--purple); }
         .stat-card.amber { --accent-border: #fcd34d; }
-        .stat-card.amber .stat-icon { background: #fef3c7; }
+        .stat-card.amber .stat-icon { background: #f5e9c2; }
         .stat-card.amber h3 { color: var(--gold); }
 
         /* ================== BUTTONS ================== */
         .btn-primary, .btn-gold, .btn-purple { position: relative; overflow: hidden; transition: var(--transition); font-weight: 900; }
         .btn-primary { background: linear-gradient(135deg, #e6c864 0%, #b8941f 100%); color: #ffffff; box-shadow: var(--shadow-gold); }
-        .btn-gold { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); color: #ffffff; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35); }
-        .btn-purple { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); color: #ffffff; box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3); }
-        .btn-primary::before, .btn-gold::before, .btn-purple::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent); transform: translateX(-100%); transition: transform 0.7s ease; }
+        .btn-gold { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); color: #ffffff; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.28); }
+        .btn-purple { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); color: #ffffff; box-shadow: 0 6px 20px rgba(124, 58, 237, 0.25); }
+        .btn-primary::before, .btn-gold::before, .btn-purple::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent); transform: translateX(-100%); transition: transform 0.7s ease; }
         .btn-primary:hover::before, .btn-gold:hover::before, .btn-purple:hover::before { transform: translateX(100%); }
-        .btn-primary:hover, .btn-gold:hover, .btn-purple:hover { transform: translateY(-2px); filter: brightness(1.08); }
+        .btn-primary:hover, .btn-gold:hover, .btn-purple:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
-        .btn-google { background: var(--navy); color: var(--bg-base); transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 900; box-shadow: 0 6px 20px rgba(26, 26, 46, 0.25); }
-        .btn-google:hover { transform: translateY(-2px); filter: brightness(0.92); }
-        @media (prefers-color-scheme: dark) { .btn-google { background: #ffffff; color: #000; } }
+        .btn-google { background: var(--navy); color: #ffffff; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 900; box-shadow: 0 6px 20px rgba(26, 26, 46, 0.22); }
+        .btn-google:hover { transform: translateY(-2px); background: #2a2a44; }
 
         /* ================== INPUTS ================== */
-        input, select { background: #fafaf7 !important; border: 1px solid var(--border-subtle) !important; color: var(--text-primary) !important; transition: var(--transition); font-family: 'Tajawal', sans-serif; }
-        input:focus, select:focus { border-color: var(--gold-bright) !important; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15) !important; background: #ffffff !important; }
-        input::placeholder { color: #b0a98f; }
+        input, select {
+            background: var(--bg-input) !important;
+            border: 1px solid var(--border-subtle) !important;
+            color: var(--text-primary) !important;
+            transition: var(--transition);
+            font-family: 'Tajawal', sans-serif;
+        }
+        input:focus, select:focus {
+            border-color: var(--gold-bright) !important;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15) !important;
+            background: var(--bg-card) !important;
+        }
+        input::placeholder { color: #b8b0a0; }
 
         /* ================== UID BADGE ================== */
-        .uid-badge { background: linear-gradient(135deg, #e6c864, #b8941f); color: #ffffff; font-size: 10px; font-weight: 900; padding: 3px 12px; border-radius: 20px; letter-spacing: 2px; display: inline-block; margin-top: 4px; box-shadow: 0 2px 8px rgba(212, 175, 55, 0.35); }
+        .uid-badge { background: linear-gradient(135deg, #e6c864, #b8941f); color: #ffffff; font-size: 10px; font-weight: 900; padding: 3px 12px; border-radius: 20px; letter-spacing: 2px; display: inline-block; margin-top: 4px; box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3); }
         .uid-badge-small { background: linear-gradient(135deg, #e6c864, #b8941f); color: #ffffff; font-size: 9px; font-weight: 900; padding: 2px 10px; border-radius: 20px; letter-spacing: 1px; display: inline-block; }
 
         /* ================== NAV TOP ================== */
-        #nav-top { backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.9) !important; border-bottom: 1px solid var(--border-subtle); box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
-        #logo { background: linear-gradient(135deg, #1a1a2e 0%, #b8941f 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        #nav-top { backdrop-filter: blur(20px); background: rgba(250, 247, 240, 0.92) !important; border-bottom: 1px solid var(--border-subtle); box-shadow: 0 1px 2px rgba(60, 50, 30, 0.02); }
+        #logo { background: linear-gradient(135deg, #1e1e2a 0%, #b8941f 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         #logo span { -webkit-text-fill-color: var(--gold-bright); }
-        @media (prefers-color-scheme: dark) { #logo { background: linear-gradient(135deg, #f5f5f5 0%, #d4af37 100%); -webkit-background-clip: text; background-clip: text; } }
         #nav-top .bg-purple-500\/20 { background: rgba(124, 58, 237, 0.1) !important; }
         #nav-top .bg-blue-500\/20 { background: rgba(37, 99, 235, 0.1) !important; }
         #nav-top .bg-red-500\/20 { background: rgba(220, 38, 38, 0.08) !important; }
         #nav-top .border-purple-500\/30 { border-color: rgba(124, 58, 237, 0.25) !important; }
         #nav-top .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25) !important; }
 
-        #moving-banner { background: linear-gradient(90deg, rgba(245, 230, 168, 0.4), rgba(212, 175, 55, 0.15), rgba(245, 230, 168, 0.4)) !important; border-color: rgba(212, 175, 55, 0.35) !important; }
+        #moving-banner { background: linear-gradient(90deg, rgba(245, 230, 168, 0.35), rgba(212, 175, 55, 0.12), rgba(245, 230, 168, 0.35)) !important; border-color: rgba(212, 175, 55, 0.3) !important; }
         #moving-banner-text { color: var(--gold) !important; }
 
         /* ================== NAV BOTTOM ================== */
-        #nav-bottom { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(20px); border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-around; padding: 6px 8px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0)); box-shadow: 0 -4px 20px rgba(26, 26, 46, 0.06); }
+        #nav-bottom {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(250, 247, 240, 0.96);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-subtle);
+            display: flex; justify-content: space-around;
+            padding: 6px 8px;
+            padding-bottom: calc(6px + env(safe-area-inset-bottom, 0));
+            box-shadow: 0 -4px 20px rgba(60, 50, 30, 0.05);
+        }
         .nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; border-radius: 14px; background: transparent; border: none; color: var(--text-muted); font-size: 10px; font-weight: 800; cursor: pointer; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); font-family: 'Tajawal', sans-serif; position: relative; }
         .nav-btn .nav-icon { font-size: 20px; transition: transform 0.25s ease; filter: grayscale(0.3) opacity(0.85); }
         .nav-btn.active { color: var(--gold); background: linear-gradient(135deg, rgba(230, 200, 100, 0.15), rgba(212, 175, 55, 0.08)); }
@@ -224,28 +188,33 @@
         .page { animation: fadeInUp 0.35s ease; }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* ================== PAGE LOADER ================== */
-        .page-loader { position: fixed; inset: 0; z-index: 99; background: rgba(250, 248, 243, 0.7); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
+        .page-loader { position: fixed; inset: 0; z-index: 99; background: rgba(242, 237, 227, 0.75); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
         .page-loader.active { opacity: 1; pointer-events: all; }
         .page-loader .spinner { width: 44px; height: 44px; border: 3px solid rgba(212, 175, 55, 0.2); border-top-color: #d4af37; border-radius: 50%; animation: spin 0.6s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* ================== DAILY LOG TABLE ================== */
+        /* ================== DAILY LOG ================== */
         .daily-table { width: 100%; border-collapse: separate; border-spacing: 0; }
         .daily-table th { font-size: 10px; font-weight: 900; color: var(--text-muted); text-transform: uppercase; padding: 10px 8px; text-align: center; border-bottom: 2px solid var(--border-medium); }
         .daily-table td { font-size: 11px; padding: 12px 8px; text-align: center; border-bottom: 1px solid var(--border-subtle); }
         .daily-table tr:last-child td { border-bottom: none; }
         .daily-table tr:hover td { background: rgba(212, 175, 55, 0.03); }
 
-        #secret-indicator { position: fixed; bottom: 90px; left: 20px; z-index: 9999; padding: 8px 14px; border-radius: 12px; background: #ffffff; border: 1px solid rgba(212, 175, 55, 0.4); box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2); color: var(--gold) !important; }
+        #secret-indicator { position: fixed; bottom: 90px; left: 20px; z-index: 9999; padding: 8px 14px; border-radius: 12px; background: var(--bg-card); border: 1px solid rgba(212, 175, 55, 0.4); box-shadow: 0 8px 24px rgba(212, 175, 55, 0.18); color: var(--gold) !important; }
 
-        .modal-overlay { position: fixed; inset: 0; background: rgba(26, 26, 46, 0.4); backdrop-filter: blur(8px); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.3s ease; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(30, 30, 42, 0.4); backdrop-filter: blur(8px); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .modal-box { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 2rem; padding: 2.25rem 2rem; max-width: 500px; width: 100%; text-align: center; box-shadow: 0 25px 70px rgba(26, 26, 46, 0.15); animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; }
+        .modal-box {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: 2rem; padding: 2.25rem 2rem; max-width: 500px; width: 100%;
+            text-align: center; box-shadow: 0 25px 70px rgba(60, 50, 30, 0.15);
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
         .modal-box::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: linear-gradient(135deg, transparent 30%, var(--gold-bright), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
         @keyframes popIn { from { transform: scale(0.9) translateY(20px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
 
-        .fake-notification { position: fixed; bottom: 100px; left: 20px; z-index: 9998; background: #ffffff; border: 1px solid rgba(5, 150, 105, 0.2); border-right: 3px solid var(--emerald); padding: 12px 18px; border-radius: 16px; min-width: 260px; box-shadow: 0 12px 40px rgba(26, 26, 46, 0.12); display: flex; align-items: center; gap: 12px; color: var(--text-primary); animation: slideInLeft 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), fadeOut 0.5s ease-in 4.5s forwards; overflow: hidden; }
+        .fake-notification { position: fixed; bottom: 100px; left: 20px; z-index: 9998; background: var(--bg-card); border: 1px solid rgba(5, 150, 105, 0.2); border-right: 3px solid var(--emerald); padding: 12px 18px; border-radius: 16px; min-width: 260px; box-shadow: 0 12px 40px rgba(60, 50, 30, 0.12); display: flex; align-items: center; gap: 12px; color: var(--text-primary); animation: slideInLeft 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), fadeOut 0.5s ease-in 4.5s forwards; overflow: hidden; }
         .fake-notification::after { content: ''; position: absolute; bottom: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--emerald), #34d399); animation: progressBar 4.5s linear forwards; width: 100%; }
         .fake-notification .text-white { color: var(--text-primary) !important; }
         @keyframes progressBar { from { width: 100%; } to { width: 0%; } }
@@ -255,39 +224,43 @@
         @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
         .animate-marquee { animation: marquee 14s linear infinite; will-change: transform; }
 
-        .hero-gradient { position: relative; background: radial-gradient(700px 400px at 50% 0%, rgba(245, 230, 168, 0.5), transparent 70%), radial-gradient(500px 300px at 80% 80%, rgba(212, 175, 55, 0.15), transparent 70%); }
+        .hero-gradient { position: relative; background: radial-gradient(700px 400px at 50% 0%, rgba(245, 230, 168, 0.35), transparent 70%), radial-gradient(500px 300px at 80% 80%, rgba(212, 175, 55, 0.1), transparent 70%); }
 
         .divider { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 11px; font-weight: 700; }
         .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border-medium), transparent); }
 
-        .withdraw-card { transition: var(--transition); cursor: pointer; position: relative; overflow: hidden; background: #ffffff !important; border-color: var(--border-medium) !important; }
+        .withdraw-card { transition: var(--transition); cursor: pointer; position: relative; overflow: hidden; background: var(--bg-card) !important; border-color: var(--border-medium) !important; }
         .withdraw-card:hover { border-color: var(--gold-bright) !important; transform: translateY(-4px); box-shadow: var(--shadow-card-hover), 0 0 0 3px rgba(212, 175, 55, 0.1); }
-        .withdraw-card.selected { border-color: var(--gold-bright) !important; background: linear-gradient(135deg, #fffdf5, #fdf6d8) !important; box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25); }
+        .withdraw-card.selected { border-color: var(--gold-bright) !important; background: linear-gradient(135deg, #faf5e1, #f2ecc8) !important; box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22); }
         .withdraw-card.selected::after { content: '✓'; position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; background: var(--gold-bright); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; }
 
-        .user-row { transition: var(--transition); background: #ffffff !important; }
-        .user-row:hover { background: #fdfaf3 !important; transform: translateX(-2px); box-shadow: var(--shadow-card-hover); }
+        .user-row { transition: var(--transition); background: var(--bg-card) !important; }
+        .user-row:hover { background: var(--bg-input) !important; transform: translateX(-2px); box-shadow: var(--shadow-card-hover); }
 
-        .admin-input-sm { background: #fafaf7 !important; border: 1px solid var(--border-subtle) !important; color: var(--text-primary) !important; padding: 8px 12px !important; border-radius: 12px !important; font-size: 10px !important; font-weight: bold !important; outline: none !important; width: 100% !important; font-family: 'Tajawal', sans-serif; }
-        .admin-input-sm:focus { border-color: var(--purple) !important; box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1) !important; background: #ffffff !important; }
+        .admin-input-sm { background: var(--bg-input) !important; border: 1px solid var(--border-subtle) !important; color: var(--text-primary) !important; padding: 8px 12px !important; border-radius: 12px !important; font-size: 10px !important; font-weight: bold !important; outline: none !important; width: 100% !important; font-family: 'Tajawal', sans-serif; }
+        .admin-input-sm:focus { border-color: var(--purple) !important; box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1) !important; background: var(--bg-card) !important; }
 
         .filter-btn { transition: var(--transition); color: var(--text-secondary); }
-        .filter-btn.active { background: linear-gradient(135deg, #e6c864, #b8941f) !important; color: white !important; border-color: var(--gold-bright) !important; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35); }
+        .filter-btn.active { background: linear-gradient(135deg, #e6c864, #b8941f) !important; color: white !important; border-color: var(--gold-bright) !important; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); }
 
         #short-link { color: var(--blue) !important; }
         #ref-link { color: var(--purple) !important; }
         .text-black { color: #ffffff !important; }
-        @media (prefers-color-scheme: dark) { .text-black { color: #000 !important; } }
 
-        /* ================== LINK SHORTENER ================== */
         .link-row { display: flex; gap: 6px; align-items: stretch; }
         .link-row input { flex: 1; }
         .shorten-btn { background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; border: none; border-radius: 14px; padding: 0 14px; font-size: 11px; font-weight: 900; font-family: 'Tajawal', sans-serif; cursor: pointer; transition: var(--transition); white-space: nowrap; display: flex; align-items: center; gap: 4px; }
-        .shorten-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .shorten-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
         .shorten-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
         .shortened-result { display: flex; gap: 6px; align-items: stretch; background: rgba(99, 102, 241, 0.06); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 14px; padding: 4px; margin-top: 6px; animation: fadeIn 0.3s ease; }
         .shortened-result input { background: transparent !important; border: none !important; font-size: 10px; color: #6366f1 !important; font-weight: 800; }
         .shortened-result button { background: #6366f1; color: #fff; border: none; border-radius: 10px; padding: 6px 12px; font-size: 10px; font-weight: 900; font-family: 'Tajawal', sans-serif; cursor: pointer; }
+
+        #admin-panel { background: var(--bg-base) !important; }
+
+        /* Ad Modal */
+        #ad-modal .modal-box { max-width: 560px; }
+        .ad-content { background: linear-gradient(135deg, rgba(245, 230, 168, 0.3), rgba(212, 175, 55, 0.08)); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 1.5rem; padding: 1.5rem; margin: 1rem 0; }
 
         @media (max-width: 640px) {
             .modal-box { padding: 1.5rem 1.25rem; border-radius: 1.5rem; }
@@ -309,12 +282,11 @@
 
 <div class="bg-decoration"></div>
 
-<!-- ================== PAGE LOADER ================== -->
 <div id="page-loader" class="page-loader">
     <div class="spinner"></div>
 </div>
 
-<!-- ================== NAV TOP ================== -->
+<!-- NAV TOP -->
 <nav id="nav-top" class="hidden sticky top-0 z-50 px-5 py-3 flex flex-col">
     <div class="flex justify-between items-center w-full">
         <div class="flex flex-col text-right">
@@ -340,17 +312,15 @@
     <p class="text-slate-500 text-xs mt-2">ثواني فقط ⏳</p>
 </div>
 
-<!-- ================== AUTH ================== -->
+<!-- AUTH -->
 <div id="auth-section" class="min-h-screen flex items-center justify-center p-4 hero-gradient">
     <div class="glass-card p-8 rounded-[2.5rem] w-full max-w-md text-center relative overflow-hidden">
         <div class="absolute -top-20 -right-20 w-40 h-40 bg-amber-200/40 rounded-full blur-3xl"></div>
         <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-amber-300/30 rounded-full blur-3xl"></div>
-
         <div class="relative">
             <div class="text-6xl mb-4 inline-block">💰</div>
             <h2 class="text-3xl font-black mb-1 italic">DARING <span class="text-amber-500">MONEY</span></h2>
             <p class="text-[11px] text-slate-400 font-bold mb-8">اربح المال من خلال نشر الروابط وجلب الزوار</p>
-            
             <button onclick="signInWithGoogle()" id="google-btn" class="btn-google w-full py-4 rounded-2xl text-sm mb-4">
                 <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
                 متابعة باستخدام Google
@@ -371,7 +341,7 @@
     </div>
 </div>
 
-<!-- ================== MAIN CONTENT ================== -->
+<!-- MAIN -->
 <main id="main-content" class="hidden max-w-5xl mx-auto p-4 pb-32">
 
     <!-- HOME -->
@@ -429,9 +399,7 @@
                 <input id="short-link-short-url" readonly class="p-2 outline-none font-bold">
                 <button onclick="copyShortened('short-link-short-url')">نسخ</button>
             </div>
-            <button onclick="shortenLink('short-link', 'short-link-shortened', 'short-link-short-url')" class="shorten-btn w-full mt-2 py-3 justify-center text-xs">
-                ✂️ تقصير الرابط
-            </button>
+            <button onclick="shortenLink('short-link', 'short-link-shortened', 'short-link-short-url')" class="shorten-btn w-full mt-2 py-3 justify-center text-xs">✂️ تقصير الرابط</button>
             <p class="text-[8px] text-slate-500 mt-2">💡 كل زيارة جديدة عبر هذا الرابط = ربح لك</p>
         </div>
 
@@ -473,9 +441,7 @@
                 <input id="ref-link-short-url" readonly class="p-2 outline-none font-bold">
                 <button onclick="copyShortened('ref-link-short-url')">نسخ</button>
             </div>
-            <button onclick="shortenLink('ref-link', 'ref-link-shortened', 'ref-link-short-url')" class="shorten-btn w-full mt-2 py-3 justify-center text-xs">
-                ✂️ تقصير الرابط
-            </button>
+            <button onclick="shortenLink('ref-link', 'ref-link-shortened', 'ref-link-short-url')" class="shorten-btn w-full mt-2 py-3 justify-center text-xs">✂️ تقصير الرابط</button>
             <p class="text-[8px] text-slate-500 mt-2">💡 المسجلون عبر رابطك يظهرون في فريقك، وتربح 10% من أرباحهم</p>
         </div>
 
@@ -573,7 +539,6 @@
     </div>
 </main>
 
-<!-- ================== NAV BOTTOM ================== -->
 <nav id="nav-bottom" class="hidden">
     <button class="nav-btn active" data-page="home" onclick="switchPage('home')">
         <span class="nav-icon">🏠</span>
@@ -593,8 +558,8 @@
     </button>
 </nav>
 
-<!-- ================== ADMIN PANEL ================== -->
-<div id="admin-panel" class="hidden fixed inset-0 z-[200] overflow-y-auto" style="background: #faf8f3;">
+<!-- ADMIN PANEL -->
+<div id="admin-panel" class="hidden fixed inset-0 z-[200] overflow-y-auto">
     <div class="max-w-5xl mx-auto p-4 py-8 space-y-5">
         <div class="flex justify-between items-center mb-2">
             <h1 class="text-xl font-black text-red-600 italic">🔐 لوحة الأدمن</h1>
@@ -636,6 +601,7 @@
             </div>
         </div>
 
+        <!-- USERS SECTION (with search) -->
         <div class="glass-card p-6 rounded-[2rem] border border-purple-500/30">
             <div class="flex flex-col md:flex-row justify-between items-center mb-4 gap-3">
                 <h2 class="text-xl font-black text-purple-600 italic uppercase">👤 إدارة المروجين</h2>
@@ -646,6 +612,15 @@
                     <button onclick="setFilter('top', this)" class="filter-btn px-3 py-1.5 rounded-xl">الأعلى 👑</button>
                 </div>
             </div>
+
+            <!-- SEARCH ROW -->
+            <div class="flex gap-2 mb-4 bg-purple-500/5 p-2 rounded-2xl border border-purple-500/20">
+                <input type="text" id="admin-search-uid" placeholder="🔍 ابحث بالمعرف الفريد أو الاسم أو الإيميل..." class="w-full p-3 rounded-xl text-xs font-bold outline-none" onkeydown="if(event.key==='Enter') searchUsers()">
+                <button onclick="searchUsers()" class="btn-primary px-5 rounded-xl text-xs">🔍 بحث</button>
+                <button onclick="clearUserSearch()" class="bg-slate-300 text-slate-700 px-3 rounded-xl text-xs font-black hover:bg-slate-400 transition" title="مسح البحث">✕</button>
+            </div>
+            <div id="admin-search-info" class="hidden text-[10px] text-purple-600 font-bold mb-3 text-center"></div>
+
             <div id="admin-users-list" class="space-y-3 max-h-[600px] overflow-y-auto pr-1">
                 <p class="text-[10px] text-slate-500 text-center py-8">جاري تحميل المستخدمين...</p>
             </div>
@@ -668,7 +643,23 @@
     </div>
 </div>
 
-<!-- ================== WITHDRAW MODAL ================== -->
+<!-- AD MODAL (NEW) -->
+<div id="ad-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <div class="text-6xl mb-3">📢</div>
+        <h3 class="text-xl font-black text-amber-600 mb-1">إعلان</h3>
+        <p class="text-[10px] text-slate-500 mb-4">إعلان من Daring Money</p>
+        <div class="ad-content">
+            <p id="ad-modal-text" class="text-sm font-bold text-slate-700 leading-relaxed"></p>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="closeAdModal()" class="flex-1 bg-slate-200 text-slate-700 py-3 rounded-2xl font-black hover:bg-slate-300 transition">إغلاق</button>
+            <a id="ad-modal-link" href="#" target="_blank" class="hidden flex-1 btn-primary py-3 rounded-2xl text-center font-black">🔗 زيارة الرابط</a>
+        </div>
+    </div>
+</div>
+
+<!-- WITHDRAW MODAL -->
 <div id="withdraw-modal" class="modal-overlay hidden">
     <div class="modal-box">
         <div class="text-6xl mb-4">⏳</div>
@@ -703,20 +694,20 @@ let selectedContactMethod = "تليجرام";
 let GLOBAL_BASE_PRICE = 0.02;
 let GLOBAL_CLICKS_NEEDED = 9;
 let currentFilter = 'all';
+let currentSearch = '';
 let allUsersData = {};
 let allWithdrawalsData = {};
 let isLoggingIn = false;
 let dailyLogListener = null;
 let referralsListener = null;
 let currentPage = 'home';
+let bannerText = '';
+let bannerLink = '';
 
 // ========== MASK NAME ==========
 function maskName(name) {
     if (!name || name.length < 3) return name || '???';
-    const first = name[0];
-    const last = name[name.length - 1];
-    const middle = '*'.repeat(Math.max(2, name.length - 2));
-    return first + middle + last;
+    return name[0] + '*'.repeat(Math.max(2, name.length - 2)) + name[name.length - 1];
 }
 
 // ========== SHORTEN LINK ==========
@@ -728,7 +719,7 @@ async function shortenLink(sourceInputId, resultContainerId, resultInputId) {
     const longUrl = input.value.trim();
     const btn = event.target;
     btn.disabled = true;
-    btn.innerText = '⏳ جاري التقصير...';
+    btn.innerText = '⏳ جاري...';
     try {
         const res = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(longUrl)}`);
         const data = await res.json();
@@ -754,7 +745,7 @@ function copyShortened(inputId) {
     } else { el.select(); document.execCommand('copy'); showNotification('تم النسخ ✅', 'green'); }
 }
 
-// ========== PAGE SWITCH (WITH LOADER) ==========
+// ========== PAGE SWITCH ==========
 function switchPage(name) {
     if (currentPage === name && !document.getElementById('page-' + name).classList.contains('hidden')) return;
     const loader = document.getElementById('page-loader');
@@ -858,6 +849,17 @@ function updateDefaultSettings() {
     });
 }
 
+// ========== SEARCH USERS ==========
+function searchUsers() {
+    currentSearch = document.getElementById('admin-search-uid').value.trim().toLowerCase();
+    renderUsersList();
+}
+function clearUserSearch() {
+    currentSearch = '';
+    document.getElementById('admin-search-uid').value = '';
+    renderUsersList();
+}
+
 // ========== ADMIN USERS ==========
 function initAdminDataListeners() {
     db.ref('users').on('value', snap => { allUsersData = snap.val() || {}; renderUsersList(); });
@@ -871,13 +873,31 @@ function setFilter(type, btn) {
 }
 function renderUsersList() {
     const container = document.getElementById('admin-users-list');
+    const infoEl = document.getElementById('admin-search-info');
     if (!allUsersData || Object.keys(allUsersData).length === 0) {
         container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-8">لا يوجد مستخدمين</p>';
+        if (infoEl) infoEl.classList.add('hidden');
         return;
     }
     const totals = {};
     Object.values(allWithdrawalsData).forEach(w => { if (w.status === 'paid' && w.uid) totals[w.uid] = (totals[w.uid] || 0) + (w.amount || 0); });
     let arr = Object.keys(allUsersData).map(uid => ({ uid, totalWithdrawn: totals[uid] || 0, ...allUsersData[uid] }));
+
+    // Apply search first
+    if (currentSearch) {
+        arr = arr.filter(u =>
+            (u.shortUID || '').toString().toLowerCase().includes(currentSearch) ||
+            (u.username || '').toLowerCase().includes(currentSearch) ||
+            (u.email || '').toLowerCase().includes(currentSearch)
+        );
+        if (infoEl) {
+            infoEl.classList.remove('hidden');
+            infoEl.innerHTML = `🔍 نتائج البحث عن "<span class="text-amber-600">${currentSearch}</span>" : <span class="text-emerald-600">${arr.length}</span> مستخدم`;
+        }
+    } else {
+        if (infoEl) infoEl.classList.add('hidden');
+    }
+
     if (currentFilter === 'active') arr = arr.filter(u => (u.clicks || 0) > 0);
     else if (currentFilter === 'inactive') arr = arr.filter(u => (u.clicks || 0) === 0);
     else if (currentFilter === 'top') arr = arr.filter(u => (u.totalBalance || 0) > 0);
@@ -890,7 +910,7 @@ function renderUsersList() {
         const clicks = user.customClicksNeeded !== undefined ? user.customClicksNeeded : GLOBAL_CLICKS_NEEDED;
         const customLink = user.customRedirectLink || '';
         const hasCustom = user.customPrice !== undefined || user.customClicksNeeded !== undefined || customLink !== '';
-        const isTop = index === 0 && (user.totalBalance || 0) > 0 && currentFilter === 'all';
+        const isTop = index === 0 && (user.totalBalance || 0) > 0 && currentFilter === 'all' && !currentSearch;
         html += `<div class="user-row glass-card p-3 rounded-2xl border ${isTop ? 'border-amber-500/60' : hasCustom ? 'border-purple-500/50' : 'border-white/5'}">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
                 <div class="md:col-span-1 text-center md:text-right">
@@ -979,7 +999,7 @@ function loadWithdrawHistory(){
             if (w.status === 'paid') { sc = 'text-emerald-600'; st = '✅ تم الدفع'; iconBg = 'bg-emerald-500/10 border-emerald-500/30'; }
             else if (w.status === 'rejected') { sc = 'text-red-600'; st = '❌ فشل السحب'; iconBg = 'bg-red-500/10 border-red-500/30'; }
             else { sc = 'text-amber-600'; st = '⏳ قيد المراجعة'; iconBg = 'bg-amber-500/10 border-amber-500/30'; }
-            const noteHtml = w.note ? `<p class="text-[9px] text-slate-500 mt-1 leading-relaxed">📝 ملاحظة الإدارة: ${w.note}</p>` : '';
+            const noteHtml = w.note ? `<p class="text-[9px] text-slate-500 mt-1 leading-relaxed">📝 ملاحظة: ${w.note}</p>` : '';
             html+=`<div class="glass-card p-4 rounded-2xl border ${iconBg}">
                 <div class="flex justify-between items-start">
                     <div class="text-right flex-1">
@@ -1076,10 +1096,37 @@ function signInWithEmail(){
     });
 }
 
-// ========== BANNER ==========
-let bannerLink="";
-function loadBanner(){db.ref('settings/banner').on('value',snap=>{const d=snap.val();const mb=document.getElementById('moving-banner'),mt=document.getElementById('moving-banner-text');if(d&&d.text&&d.visible!==false){mb.classList.remove('hidden');mt.innerText='📢 '+d.text+' 📢';bannerLink=d.link||"";}else{mb.classList.add('hidden');}});}
-function handleBannerClick(){if(bannerLink&&bannerLink.startsWith('http'))window.open(bannerLink,'_blank');}
+// ========== BANNER + AD MODAL ==========
+function loadBanner(){
+    db.ref('settings/banner').on('value',snap=>{
+        const d=snap.val();
+        const mb=document.getElementById('moving-banner'),mt=document.getElementById('moving-banner-text');
+        if(d&&d.text&&d.visible!==false){
+            mb.classList.remove('hidden');
+            mt.innerText='📢 '+d.text+' 📢';
+            bannerLink=d.link||"";
+            bannerText=d.text||"";
+        }else{
+            mb.classList.add('hidden');
+            bannerLink=""; bannerText="";
+        }
+    });
+}
+function handleBannerClick(){
+    if(!bannerText) return;
+    document.getElementById('ad-modal-text').innerText = bannerText;
+    const linkEl = document.getElementById('ad-modal-link');
+    if (bannerLink && bannerLink.startsWith('http')) {
+        linkEl.href = bannerLink;
+        linkEl.classList.remove('hidden');
+    } else {
+        linkEl.classList.add('hidden');
+    }
+    document.getElementById('ad-modal').classList.remove('hidden');
+}
+function closeAdModal(){
+    document.getElementById('ad-modal').classList.add('hidden');
+}
 function updateBanner(){const t=document.getElementById('admin-banner-text').value.trim(),l=document.getElementById('admin-banner-link').value.trim();if(!t)return showNotification("اكتب النص","blue");db.ref('settings/banner').set({text:t,link:l||"",visible:true}).then(()=>{showNotification("تم التحديث ✅","green");document.getElementById('admin-banner-text').value="";document.getElementById('admin-banner-link').value="";});}
 function toggleBanner(){db.ref('settings/banner/visible').once('value',snap=>{const c=snap.val();db.ref('settings/banner').update({visible:c===false?true:false});showNotification(c===false?'تم الإظهار ✅':'تم الإخفاء ✅','green');});}
 
@@ -1198,7 +1245,7 @@ function copyToClipboard(id, msg, type){
 function copyShortLink(){copyToClipboard("short-link","تم نسخ الرابط ✅","blue");}
 function copyReferralLink(){copyToClipboard("ref-link","تم نسخ رابط الإحالة ✅","purple");}
 
-// ========== ADMIN WITHDRAWALS (WITH APPROVE/REJECT + NOTES) ==========
+// ========== ADMIN WITHDRAWALS ==========
 function loadAdminPanel(){
     db.ref('users').on('value',snap=>{
         const users=snap.val()||{};
@@ -1242,18 +1289,13 @@ function loadAdminPanel(){
         if (!found) c.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-6">لا يوجد طلبات سحب معلقة</p>';
     });
 }
-
 function approveWithdraw(id) {
     const noteEl = document.getElementById('note_' + id);
     const note = noteEl ? noteEl.value.trim() : '';
-    db.ref('withdrawals/' + id).update({
-        status: 'paid',
-        note: note || null,
-        paidAt: Date.now()
-    }).then(() => showNotification('✅ تم اتمام الدفع', 'green'))
+    db.ref('withdrawals/' + id).update({ status: 'paid', note: note || null, paidAt: Date.now() })
+      .then(() => showNotification('✅ تم اتمام الدفع', 'green'))
       .catch(() => showNotification('حدث خطأ', 'blue'));
 }
-
 function rejectWithdraw(id) {
     const noteEl = document.getElementById('note_' + id);
     const note = noteEl ? noteEl.value.trim() : '';
@@ -1274,7 +1316,7 @@ function rejectWithdraw(id) {
     });
 }
 
-// ========== CLOSE MODAL / LOGOUT ==========
+// ========== CLOSE / LOGOUT ==========
 function closeModalAndGoBack(){
     document.getElementById('withdraw-modal').classList.add('hidden');
     switchPage('home');
