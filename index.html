@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Daring Money | اربح المال من نشر الروابط</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
@@ -20,7 +20,6 @@
             --gold: #b8941f;
             --gold-bright: #d4af37;
             --gold-light: #f5e6a8;
-            --gold-dark: #96781a;
             --navy: #1a1a2e;
             --text-primary: #1a1a2e;
             --text-secondary: #4b5563;
@@ -32,7 +31,6 @@
             --shadow-card: 0 1px 3px rgba(26, 26, 46, 0.04), 0 8px 24px rgba(26, 26, 46, 0.06);
             --shadow-card-hover: 0 4px 12px rgba(26, 26, 46, 0.08), 0 16px 40px rgba(26, 26, 46, 0.1);
             --shadow-gold: 0 8px 24px rgba(212, 175, 55, 0.3);
-            --shadow-gold-strong: 0 12px 32px rgba(212, 175, 55, 0.4);
             --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -51,36 +49,22 @@
 
         /* ================== BACKGROUND ================== */
         .bg-decoration {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            overflow: hidden;
+            position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
             background:
                 radial-gradient(800px 500px at 90% -10%, rgba(245, 230, 168, 0.5), transparent 60%),
                 radial-gradient(700px 500px at 0% 100%, rgba(212, 175, 55, 0.15), transparent 60%),
                 linear-gradient(180deg, #faf8f3 0%, #f5f2eb 100%);
         }
-        .bg-decoration::before,
-        .bg-decoration::after {
-            content: '';
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            filter: blur(100px);
+        .bg-decoration::before, .bg-decoration::after {
+            content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; filter: blur(100px);
         }
         .bg-decoration::before {
             background: radial-gradient(circle, rgba(245, 230, 168, 0.7), transparent 70%);
-            top: -200px;
-            right: -150px;
-            animation: floatOrb1 24s ease-in-out infinite;
+            top: -200px; right: -150px; animation: floatOrb1 24s ease-in-out infinite;
         }
         .bg-decoration::after {
             background: radial-gradient(circle, rgba(212, 175, 55, 0.35), transparent 70%);
-            bottom: -200px;
-            left: -150px;
-            animation: floatOrb2 28s ease-in-out infinite;
+            bottom: -200px; left: -150px; animation: floatOrb2 28s ease-in-out infinite;
         }
         @keyframes floatOrb1 {
             0%, 100% { transform: translate(0, 0) scale(1); }
@@ -91,107 +75,59 @@
             50% { transform: translate(60px, -60px) scale(1.1); }
         }
 
-        /* ================== SCROLLBAR ================== */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 8px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.7); }
         ::selection { background: rgba(212, 175, 55, 0.3); color: #1a1a2e; }
 
-        /* ================== TAILWIND OVERRIDES (LIGHT MODE) ================== */
+        /* ================== TAILWIND OVERRIDES ================== */
         .text-white { color: var(--text-primary) !important; }
-        .text-slate-300 { color: var(--text-secondary) !important; }
-        .text-slate-400 { color: var(--text-secondary) !important; }
+        .text-slate-300, .text-slate-400 { color: var(--text-secondary) !important; }
         .text-slate-500 { color: var(--text-muted) !important; }
         .text-slate-600 { color: #6b7280 !important; }
-
         .text-blue-300 { color: #1e40af !important; }
-        .text-blue-400 { color: var(--blue) !important; }
-        .text-emerald-400 { color: var(--emerald) !important; }
-        .text-purple-400 { color: var(--purple) !important; }
+        .text-blue-400, .text-blue-500 { color: var(--blue) !important; }
+        .text-emerald-400, .text-emerald-500 { color: var(--emerald) !important; }
+        .text-purple-400, .text-purple-500 { color: var(--purple) !important; }
         .text-purple-300 { color: #6d28d9 !important; }
-        .text-amber-400 { color: var(--gold-dark) !important; }
-        .text-amber-500 { color: var(--gold-dark) !important; }
-        .text-cyan-400 { color: #0891b2 !important; }
-        .text-green-400 { color: #16a34a !important; }
+        .text-amber-400, .text-amber-500 { color: var(--gold-dark, #96781a) !important; }
+        .text-amber-600 { color: #96781a !important; }
+        .text-cyan-400, .text-cyan-600 { color: #0891b2 !important; }
+        .text-green-400, .text-green-600 { color: #16a34a !important; }
+        .text-red-400, .text-red-500, .text-red-600 { color: var(--red) !important; }
 
-        .bg-slate-950, .bg-slate-950\/60 {
-            background: #f1f5f9 !important;
-        }
-        .bg-slate-900\/80 {
-            background: rgba(241, 245, 249, 0.9) !important;
-        }
-        .bg-slate-800\/60 {
-            background: #e2e8f0 !important;
-        }
-        .bg-slate-800 {
-            background: #e2e8f0 !important;
-        }
-        .bg-white\/5 {
-            background: rgba(26, 26, 46, 0.03) !important;
-        }
-        .bg-purple-500\/5 {
-            background: rgba(124, 58, 237, 0.05) !important;
-        }
-        .bg-emerald-500\/5, .bg-amber-500\/5 {
-            background: rgba(5, 150, 105, 0.05) !important;
-        }
-        .bg-amber-500\/20, .bg-blue-500\/20, .bg-purple-500\/20, .bg-red-500\/20 {
-            background: rgba(26, 26, 46, 0.05) !important;
-        }
-        .bg-blue-500\/10, .bg-purple-500\/10 {
-            background: rgba(212, 175, 55, 0.08) !important;
-        }
-
-        .border-white\/5, .border-white\/10 {
-            border-color: var(--border-subtle) !important;
-        }
-
-        /* Loading screen override */
-        .bg-\[\#050b1a\]\/95 {
-            background: rgba(250, 248, 243, 0.95) !important;
-        }
+        .bg-slate-950, .bg-slate-950\/60, .bg-slate-950\/80 { background: #f1f5f9 !important; }
+        .bg-slate-900\/80 { background: rgba(241, 245, 249, 0.9) !important; }
+        .bg-slate-800\/60, .bg-slate-800 { background: #e2e8f0 !important; }
+        .bg-white\/5 { background: rgba(26, 26, 46, 0.03) !important; }
+        .bg-purple-500\/5 { background: rgba(124, 58, 237, 0.05) !important; }
+        .bg-emerald-500\/5, .bg-amber-500\/5 { background: rgba(5, 150, 105, 0.05) !important; }
+        .bg-amber-500\/20, .bg-blue-500\/20, .bg-purple-500\/20, .bg-red-500\/20 { background: rgba(26, 26, 46, 0.05) !important; }
+        .bg-blue-500\/10, .bg-purple-500\/10 { background: rgba(212, 175, 55, 0.08) !important; }
+        .border-white\/5, .border-white\/10 { border-color: var(--border-subtle) !important; }
+        .bg-\[\#050b1a\]\/95 { background: rgba(250, 248, 243, 0.95) !important; }
 
         /* ================== CARDS ================== */
         .glass-card {
             background: var(--bg-card);
-            backdrop-filter: blur(16px);
             border: 1px solid var(--border-subtle);
             box-shadow: var(--shadow-card);
             transition: var(--transition);
         }
+        #auth-section > .glass-card { border-top: 4px solid var(--gold-bright) !important; }
 
-        /* Auth card top gold border */
-        #auth-section > .glass-card {
-            border-top: 4px solid var(--gold-bright) !important;
-            position: relative;
-        }
-
-        /* ================== STAT CARDS ================== */
         .stat-card {
-            position: relative;
-            padding: 1rem;
-            border-radius: 1.25rem;
-            overflow: hidden;
-            background: #ffffff;
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-card);
-            transition: var(--transition);
+            position: relative; padding: 1rem; border-radius: 1.25rem; overflow: hidden;
+            background: #ffffff; border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card); transition: var(--transition);
         }
         .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-card-hover);
+            transform: translateY(-3px); box-shadow: var(--shadow-card-hover);
             border-color: var(--accent-border, var(--gold-bright));
         }
         .stat-card .stat-icon {
-            width: 36px;
-            height: 36px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            font-size: 18px;
-            margin-bottom: 6px;
+            width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 10px; font-size: 18px; margin-bottom: 6px;
         }
         .stat-card.blue { --accent-border: #93c5fd; }
         .stat-card.blue .stat-icon { background: #dbeafe; }
@@ -206,66 +142,34 @@
         .stat-card.purple h3 { color: var(--purple); }
         .stat-card.amber { --accent-border: #fcd34d; }
         .stat-card.amber .stat-icon { background: #fef3c7; }
-        .stat-card.amber h3 { color: var(--gold-dark); }
+        .stat-card.amber h3 { color: #96781a; }
 
         /* ================== BUTTONS ================== */
         .btn-primary, .btn-gold, .btn-purple {
-            position: relative;
-            overflow: hidden;
-            transition: var(--transition);
-            font-weight: 900;
-            letter-spacing: 0.3px;
+            position: relative; overflow: hidden; transition: var(--transition); font-weight: 900;
         }
-        /* main CTA → champagne gold */
-        .btn-primary {
-            background: linear-gradient(135deg, #e6c864 0%, #b8941f 100%);
-            color: #ffffff;
-            box-shadow: var(--shadow-gold);
-        }
-        /* bonus button → warm amber */
-        .btn-gold {
-            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-            color: #ffffff;
-            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
-        }
-        /* purple accent */
-        .btn-purple {
-            background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
-            color: #ffffff;
-            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
-        }
+        .btn-primary { background: linear-gradient(135deg, #e6c864 0%, #b8941f 100%); color: #ffffff; box-shadow: var(--shadow-gold); }
+        .btn-gold { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); color: #ffffff; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35); }
+        .btn-purple { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); color: #ffffff; box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3); }
         .btn-primary::before, .btn-gold::before, .btn-purple::before {
-            content: '';
-            position: absolute;
-            inset: 0;
+            content: ''; position: absolute; inset: 0;
             background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
-            transform: translateX(-100%);
-            transition: transform 0.7s ease;
+            transform: translateX(-100%); transition: transform 0.7s ease;
         }
         .btn-primary:hover::before, .btn-gold:hover::before, .btn-purple:hover::before { transform: translateX(100%); }
         .btn-primary:hover, .btn-gold:hover, .btn-purple:hover { transform: translateY(-2px); filter: brightness(1.08); }
-        .btn-primary:active, .btn-gold:active, .btn-purple:active { transform: translateY(0); }
 
-        /* Google button → elegant dark */
         .btn-google {
-            background: var(--navy);
-            color: #ffffff;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-weight: 900;
-            box-shadow: 0 6px 20px rgba(26, 26, 46, 0.25);
+            background: var(--navy); color: #ffffff; transition: var(--transition);
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            font-weight: 900; box-shadow: 0 6px 20px rgba(26, 26, 46, 0.25);
         }
-        .btn-google:hover { background: #2a2a44; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(26, 26, 46, 0.35); }
+        .btn-google:hover { background: #2a2a44; transform: translateY(-2px); }
 
         /* ================== INPUTS ================== */
         input, select {
-            background: #fafaf7 !important;
-            border: 1px solid var(--border-subtle) !important;
-            color: var(--text-primary) !important;
-            transition: var(--transition);
+            background: #fafaf7 !important; border: 1px solid var(--border-subtle) !important;
+            color: var(--text-primary) !important; transition: var(--transition);
         }
         input:focus, select:focus {
             border-color: var(--gold-bright) !important;
@@ -276,181 +180,166 @@
 
         /* ================== UID BADGE ================== */
         .uid-badge {
-            background: linear-gradient(135deg, #e6c864, #b8941f);
-            color: #ffffff;
-            font-size: 10px;
-            font-weight: 900;
-            padding: 3px 12px;
-            border-radius: 20px;
-            letter-spacing: 2px;
-            display: inline-block;
-            margin-top: 4px;
+            background: linear-gradient(135deg, #e6c864, #b8941f); color: #ffffff;
+            font-size: 10px; font-weight: 900; padding: 3px 12px; border-radius: 20px;
+            letter-spacing: 2px; display: inline-block; margin-top: 4px;
             box-shadow: 0 2px 8px rgba(212, 175, 55, 0.35);
         }
         .uid-badge-small {
-            background: linear-gradient(135deg, #e6c864, #b8941f);
-            color: #ffffff;
-            font-size: 9px;
-            font-weight: 900;
-            padding: 2px 10px;
-            border-radius: 20px;
-            letter-spacing: 1px;
-            display: inline-block;
-            box-shadow: 0 2px 6px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(135deg, #e6c864, #b8941f); color: #ffffff;
+            font-size: 9px; font-weight: 900; padding: 2px 10px; border-radius: 20px;
+            letter-spacing: 1px; display: inline-block;
         }
 
-        /* ================== NAV ================== */
-        #nav {
-            backdrop-filter: blur(20px);
-            background: rgba(255, 255, 255, 0.85) !important;
+        /* ================== NAV TOP ================== */
+        #nav-top {
+            backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.9) !important;
             border-bottom: 1px solid var(--border-subtle);
             box-shadow: 0 1px 3px rgba(0,0,0,0.02);
         }
         #logo {
             background: linear-gradient(135deg, #1a1a2e 0%, #b8941f 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
+            -webkit-background-clip: text; background-clip: text;
             -webkit-text-fill-color: transparent;
-            transition: var(--transition);
         }
-        #logo:hover { transform: scale(1.03); }
         #logo span { -webkit-text-fill-color: var(--gold-bright); }
+        #nav-top .bg-purple-500\/20 { background: rgba(124, 58, 237, 0.1) !important; }
+        #nav-top .bg-blue-500\/20 { background: rgba(37, 99, 235, 0.1) !important; }
+        #nav-top .bg-red-500\/20 { background: rgba(220, 38, 38, 0.08) !important; }
+        #nav-top .border-purple-500\/30 { border-color: rgba(124, 58, 237, 0.25) !important; }
+        #nav-top .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25) !important; }
 
-        /* Nav buttons (the small rounded ones) */
-        #nav .bg-purple-500\/20 { background: rgba(124, 58, 237, 0.1) !important; }
-        #nav .bg-blue-500\/20 { background: rgba(37, 99, 235, 0.1) !important; }
-        #nav .bg-red-500\/20 { background: rgba(220, 38, 38, 0.08) !important; }
-
-        #nav .border-purple-500\/30 { border-color: rgba(124, 58, 237, 0.25) !important; }
-        #nav .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25) !important; }
-
-        /* Banner */
         #moving-banner {
             background: linear-gradient(90deg, rgba(245, 230, 168, 0.4), rgba(212, 175, 55, 0.15), rgba(245, 230, 168, 0.4)) !important;
             border-color: rgba(212, 175, 55, 0.35) !important;
         }
-        #moving-banner-text { color: var(--gold-dark) !important; }
+        #moving-banner-text { color: #96781a !important; }
+
+        /* ================== NAV BOTTOM ================== */
+        #nav-bottom {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-subtle);
+            display: flex; justify-content: space-around;
+            padding: 6px 8px;
+            padding-bottom: calc(6px + env(safe-area-inset-bottom, 0));
+            box-shadow: 0 -4px 20px rgba(26, 26, 46, 0.06);
+        }
+        .nav-btn {
+            flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+            padding: 8px 4px; border-radius: 14px;
+            background: transparent; border: none;
+            color: var(--text-muted); font-size: 10px; font-weight: 800;
+            cursor: pointer; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Tajawal', sans-serif;
+            position: relative;
+        }
+        .nav-btn .nav-icon {
+            font-size: 20px; transition: transform 0.25s ease;
+            filter: grayscale(0.3) opacity(0.85);
+        }
+        .nav-btn.active {
+            color: var(--gold-dark, #96781a);
+            background: linear-gradient(135deg, rgba(230, 200, 100, 0.15), rgba(212, 175, 55, 0.08));
+        }
+        .nav-btn.active .nav-icon {
+            transform: scale(1.15) translateY(-1px);
+            filter: none;
+        }
+        .nav-btn.active::before {
+            content: '';
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 20px; height: 2px; border-radius: 2px;
+            background: linear-gradient(90deg, #e6c864, #b8941f);
+        }
+
+        /* ================== PAGES ================== */
+        .page { animation: fadeInUp 0.35s ease; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================== DAILY LOG TABLE ================== */
+        .daily-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        .daily-table th {
+            font-size: 10px; font-weight: 900; color: var(--text-muted);
+            text-transform: uppercase; padding: 10px 8px; text-align: center;
+            border-bottom: 2px solid var(--border-medium);
+        }
+        .daily-table td {
+            font-size: 11px; padding: 12px 8px; text-align: center;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .daily-table tr:last-child td { border-bottom: none; }
+        .daily-table tr:hover td { background: rgba(212, 175, 55, 0.03); }
 
         /* ================== SECRET INDICATOR ================== */
         #secret-indicator {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            z-index: 9999;
-            padding: 8px 14px;
-            border-radius: 12px;
-            background: #ffffff;
-            border: 1px solid rgba(212, 175, 55, 0.4);
+            position: fixed; bottom: 90px; left: 20px; z-index: 9999;
+            padding: 8px 14px; border-radius: 12px;
+            background: #ffffff; border: 1px solid rgba(212, 175, 55, 0.4);
             box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
-            color: var(--gold-dark) !important;
-            animation: pulseGold 1.5s ease-in-out infinite;
-        }
-        @keyframes pulseGold {
-            0%, 100% { box-shadow: 0 0 0 rgba(212, 175, 55, 0.3), 0 8px 24px rgba(212, 175, 55, 0.2); }
-            50% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.5), 0 8px 24px rgba(212, 175, 55, 0.2); }
+            color: #96781a !important;
         }
 
         /* ================== MODALS ================== */
         .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(26, 26, 46, 0.4);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            position: fixed; inset: 0; background: rgba(26, 26, 46, 0.4);
+            backdrop-filter: blur(8px); z-index: 10000;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
             animation: fadeIn 0.3s ease;
         }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
         .modal-box {
-            background: #ffffff;
-            border: 1px solid var(--border-subtle);
-            border-radius: 2rem;
-            padding: 2.25rem 2rem;
-            max-width: 500px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 25px 70px rgba(26, 26, 46, 0.15), 0 0 60px rgba(212, 175, 55, 0.1);
+            background: #ffffff; border: 1px solid var(--border-subtle);
+            border-radius: 2rem; padding: 2.25rem 2rem; max-width: 500px; width: 100%;
+            text-align: center; box-shadow: 0 25px 70px rgba(26, 26, 46, 0.15);
             animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
             position: relative;
         }
         .modal-box::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            padding: 1.5px;
+            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
             background: linear-gradient(135deg, transparent 30%, var(--gold-bright), transparent 70%);
             -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor;
-                    mask-composite: exclude;
-            pointer-events: none;
+            -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
         }
         @keyframes popIn {
             from { transform: scale(0.9) translateY(20px); opacity: 0; }
-            to   { transform: scale(1) translateY(0); opacity: 1; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
         }
 
         /* ================== FAKE NOTIFICATION ================== */
         .fake-notification {
-            position: fixed;
-            bottom: 100px;
-            left: 20px;
-            z-index: 9998;
-            background: #ffffff;
-            border: 1px solid rgba(5, 150, 105, 0.2);
-            border-right: 3px solid var(--emerald);
-            padding: 12px 18px;
-            border-radius: 16px;
-            min-width: 260px;
-            box-shadow: 0 12px 40px rgba(26, 26, 46, 0.12), 0 0 20px rgba(5, 150, 105, 0.08);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--text-primary);
+            position: fixed; bottom: 100px; left: 20px; z-index: 9998;
+            background: #ffffff; border: 1px solid rgba(5, 150, 105, 0.2);
+            border-right: 3px solid var(--emerald); padding: 12px 18px; border-radius: 16px;
+            min-width: 260px; box-shadow: 0 12px 40px rgba(26, 26, 46, 0.12);
+            display: flex; align-items: center; gap: 12px; color: var(--text-primary);
             animation: slideInLeft 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), fadeOut 0.5s ease-in 4.5s forwards;
             overflow: hidden;
         }
         .fake-notification::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            height: 2px;
+            content: ''; position: absolute; bottom: 0; left: 0; height: 2px;
             background: linear-gradient(90deg, var(--emerald), #34d399);
-            animation: progressBar 4.5s linear forwards;
-            width: 100%;
+            animation: progressBar 4.5s linear forwards; width: 100%;
         }
         .fake-notification .text-white { color: var(--text-primary) !important; }
-        .fake-notification .text-emerald-400 { color: var(--emerald) !important; }
-        @keyframes progressBar {
-            from { width: 100%; }
-            to { width: 0%; }
-        }
+        @keyframes progressBar { from { width: 100%; } to { width: 0%; } }
         @keyframes slideInLeft {
             from { transform: translateX(-120%); opacity: 0; }
-            to   { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(0); opacity: 1; }
         }
         @keyframes fadeOut {
             from { opacity: 1; transform: translateY(0); }
-            to   { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 0; transform: translateY(-20px); }
         }
 
         /* ================== MARQUEE ================== */
-        @keyframes marquee {
-            0%   { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
-        }
-        .animate-marquee {
-            animation: marquee 14s linear infinite;
-            will-change: transform;
-        }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .animate-marquee { animation: marquee 14s linear infinite; will-change: transform; }
 
-        /* ================== HERO ================== */
         .hero-gradient {
             position: relative;
             background:
@@ -458,35 +347,22 @@
                 radial-gradient(500px 300px at 80% 80%, rgba(212, 175, 55, 0.15), transparent 70%);
         }
 
-        /* ================== DIVIDER ================== */
         .divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--text-muted);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1px;
+            display: flex; align-items: center; gap: 12px;
+            color: var(--text-muted); font-size: 11px; font-weight: 700;
         }
         .divider::before, .divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
+            content: ''; flex: 1; height: 1px;
             background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
         }
 
         /* ================== WITHDRAW CARD ================== */
         .withdraw-card {
-            transition: var(--transition);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            background: #ffffff !important;
-            border-color: var(--border-medium) !important;
+            transition: var(--transition); cursor: pointer; position: relative; overflow: hidden;
+            background: #ffffff !important; border-color: var(--border-medium) !important;
         }
         .withdraw-card:hover {
-            border-color: var(--gold-bright) !important;
-            transform: translateY(-4px);
+            border-color: var(--gold-bright) !important; transform: translateY(-4px);
             box-shadow: var(--shadow-card-hover), 0 0 0 3px rgba(212, 175, 55, 0.1);
         }
         .withdraw-card.selected {
@@ -495,90 +371,48 @@
             box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
         }
         .withdraw-card.selected::after {
-            content: '✓';
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            width: 20px;
-            height: 20px;
-            background: var(--gold-bright);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 900;
-            animation: popIn 0.3s ease;
+            content: '✓'; position: absolute; top: 8px; right: 8px;
+            width: 20px; height: 20px; background: var(--gold-bright); color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 900;
         }
 
-        /* ================== USER ROW ================== */
-        .user-row {
-            transition: var(--transition);
-            background: #ffffff !important;
-        }
-        .user-row:hover {
-            background: #fdfaf3 !important;
-            transform: translateX(-2px);
-            box-shadow: var(--shadow-card-hover);
-        }
+        .user-row { transition: var(--transition); background: #ffffff !important; }
+        .user-row:hover { background: #fdfaf3 !important; transform: translateX(-2px); box-shadow: var(--shadow-card-hover); }
 
-        /* ================== ADMIN INPUTS ================== */
         .admin-input-sm {
-            background: #fafaf7 !important;
-            border: 1px solid var(--border-subtle) !important;
-            color: var(--text-primary) !important;
-            padding: 8px 12px !important;
-            border-radius: 12px !important;
-            font-size: 10px !important;
-            font-weight: bold !important;
-            outline: none !important;
-            width: 100% !important;
-            transition: var(--transition);
+            background: #fafaf7 !important; border: 1px solid var(--border-subtle) !important;
+            color: var(--text-primary) !important; padding: 8px 12px !important;
+            border-radius: 12px !important; font-size: 10px !important;
+            font-weight: bold !important; outline: none !important; width: 100% !important;
         }
-        .admin-input-sm:focus {
-            border-color: var(--purple) !important;
-            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1) !important;
-            background: #ffffff !important;
-        }
+        .admin-input-sm:focus { border-color: var(--purple) !important; box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1) !important; background: #ffffff !important; }
 
-        /* ================== FILTER BTNS ================== */
         .filter-btn { transition: var(--transition); color: var(--text-secondary); }
         .filter-btn.active {
             background: linear-gradient(135deg, #e6c864, #b8941f) !important;
-            color: white !important;
-            border-color: var(--gold-bright) !important;
+            color: white !important; border-color: var(--gold-bright) !important;
             box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
         }
 
-        /* ================== LINK DISPLAY INPUTS (blue/purple bg overrides) ================== */
         #short-link { color: #1e40af !important; }
         #ref-link { color: #6d28d9 !important; }
-
-        /* ================== STAT CARDS / DASHBOARD GLOW REMOVAL ================== */
-        #dashboard-section .border-blue-500 { border-color: var(--blue) !important; }
-        #dashboard-section .border-purple-500 { border-color: var(--purple) !important; }
-        #dashboard-section .border-emerald-500 { border-color: var(--emerald) !important; }
-        #dashboard-section .border-amber-500\/30 { border-color: rgba(212, 175, 55, 0.3) !important; }
-
-        /* ================== TEXT-BLACK FIXES ================== */
         .text-black { color: #ffffff !important; }
 
         /* ================== RESPONSIVE ================== */
         @media (max-width: 640px) {
             .modal-box { padding: 1.5rem 1.25rem; border-radius: 1.5rem; }
-            .fake-notification { min-width: 0; width: calc(100% - 40px); right: 20px; bottom: 90px; }
-            #secret-indicator { font-size: 10px; padding: 6px 10px; }
+            .fake-notification { min-width: 0; width: calc(100% - 40px); right: 20px; bottom: 100px; }
+            #secret-indicator { font-size: 10px; padding: 6px 10px; bottom: 80px; }
             .stat-card { padding: 0.75rem; }
             .stat-card h3 { font-size: 1.1rem; }
             .stat-card .stat-icon { width: 30px; height: 30px; font-size: 14px; margin-bottom: 2px; }
+            .nav-btn { font-size: 9px; padding: 6px 2px; }
+            .nav-btn .nav-icon { font-size: 18px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
-            }
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
         }
     </style>
 </head>
@@ -586,17 +420,17 @@
 
 <div class="bg-decoration"></div>
 
-<nav id="nav" class="hidden glass-card sticky top-0 z-50 px-6 py-3 flex flex-col border-b border-white/5">
+<!-- ================== NAV TOP ================== -->
+<nav id="nav-top" class="hidden sticky top-0 z-50 px-5 py-3 flex flex-col">
     <div class="flex justify-between items-center w-full">
         <div class="flex flex-col text-right">
-            <h1 id="logo" class="text-xl font-black italic cursor-pointer select-none" onclick="handleSecretTap()">DARING <span class="text-blue-500">MONEY</span></h1>
+            <h1 id="logo" class="text-lg font-black italic cursor-pointer select-none" onclick="handleSecretTap()">DARING <span class="text-blue-500">MONEY</span></h1>
             <p id="welcome-msg" class="text-[10px] text-slate-400 font-bold italic"></p>
             <p id="user-uid-display" class="uid-badge">#00000</p>
         </div>
         <div class="flex gap-2">
-            <button onclick="showThemes()" class="bg-purple-500/20 text-purple-400 px-3 py-2 rounded-xl text-[10px] font-bold border border-purple-500/30 hover:bg-purple-500/30 transition">🎨</button>
-            <a href="https://t.me/eruuiyl" target="_blank" class="bg-blue-500/20 text-blue-400 px-3 py-2 rounded-xl text-[10px] font-bold border border-blue-500/30 hover:bg-blue-500/30 transition">الدعم الفني</a>
-            <button onclick="logout()" class="bg-red-500/20 text-red-400 px-4 py-2 rounded-xl text-xs font-black hover:bg-red-500/30 transition">خروج</button>
+            <a href="https://t.me/eruuiyl" target="_blank" class="bg-blue-500/20 text-blue-400 px-3 py-2 rounded-xl text-[10px] font-bold border border-blue-500/30">الدعم</a>
+            <button onclick="logout()" class="bg-red-500/20 text-red-400 px-4 py-2 rounded-xl text-xs font-black">خروج</button>
         </div>
     </div>
     <div id="moving-banner" class="hidden w-full overflow-hidden mt-2 py-1.5 bg-gradient-to-r from-amber-500/10 via-blue-500/10 to-amber-500/10 rounded-xl border border-amber-500/20 cursor-pointer" onclick="handleBannerClick()">
@@ -604,8 +438,10 @@
     </div>
 </nav>
 
+<!-- ================== SECRET INDICATOR ================== -->
 <div id="secret-indicator" class="hidden text-[10px] font-black text-amber-400"></div>
 
+<!-- ================== LOADING ================== -->
 <div id="loading-screen" class="hidden fixed inset-0 z-[100] bg-[#050b1a]/95 backdrop-blur-lg flex flex-col items-center justify-center text-center p-6">
     <div class="animate-spin rounded-full h-14 w-14 border-t-2 border-r-2 border-amber-500 mb-6"></div>
     <p class="text-amber-600 font-black text-lg">جاري تحويلك للرابط الحصري...</p>
@@ -620,7 +456,7 @@
 
         <div class="relative">
             <div class="text-6xl mb-4 inline-block">💰</div>
-            <h2 class="text-3xl font-black mb-1 italic" id="auth-logo">DARING <span class="text-amber-500">MONEY</span></h2>
+            <h2 class="text-3xl font-black mb-1 italic">DARING <span class="text-amber-500">MONEY</span></h2>
             <p class="text-[11px] text-slate-400 font-bold mb-8">اربح المال من خلال نشر الروابط وجلب الزوار</p>
             
             <button onclick="signInWithGoogle()" id="google-btn" class="btn-google w-full py-4 rounded-2xl text-sm mb-4">
@@ -631,258 +467,312 @@
             <div class="space-y-3">
                 <input type="email" id="email" placeholder="البريد الإلكتروني" class="w-full p-4 rounded-2xl outline-none text-left">
                 <input type="password" id="password" placeholder="كلمة المرور" class="w-full p-4 rounded-2xl outline-none text-left">
-                <button onclick="signInWithEmail()" class="btn-primary w-full py-4 rounded-2xl text-lg text-white">دخول</button>
+                <button onclick="signInWithEmail()" class="btn-primary w-full py-4 rounded-2xl text-lg">دخول</button>
             </div>
             <p class="text-[9px] text-slate-500 mt-5">ليس لديك حساب؟ سجّل دخولك باستخدام Google أعلاه</p>
             <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-white/5">
-                <div><p class="text-emerald-600 font-black text-lg">$12.5K+</p><p class="text-[8px] text-slate-500 mt-0.5">مدفوع للمستخدمين</p></div>
-                <div><p class="text-amber-600 font-black text-lg">8.2K+</p><p class="text-[8px] text-slate-500 mt-0.5">مستخدم نشط</p></div>
-                <div><p class="text-purple-600 font-black text-lg">24/7</p><p class="text-[8px] text-slate-500 mt-0.5">دعم فني</p></div>
+                <div><p class="text-emerald-600 font-black text-lg">$12.5K+</p><p class="text-[8px] text-slate-500 mt-0.5">مدفوع</p></div>
+                <div><p class="text-amber-600 font-black text-lg">8.2K+</p><p class="text-[8px] text-slate-500 mt-0.5">مستخدم</p></div>
+                <div><p class="text-purple-600 font-black text-lg">24/7</p><p class="text-[8px] text-slate-500 mt-0.5">دعم</p></div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- ================== DASHBOARD ================== -->
-<div id="dashboard-section" class="hidden max-w-5xl mx-auto p-4 space-y-5 pb-10">
-    <div class="grid grid-cols-3 gap-3">
-        <div class="stat-card blue text-center">
-            <div class="stat-icon">📈</div>
-            <p class="text-blue-500 text-[10px] font-black italic uppercase">أرباح اليوم</p>
-            <h3 id="stat-today" class="text-2xl font-black tracking-tight">$0.00</h3>
-        </div>
-        <div class="stat-card slate text-center">
-            <div class="stat-icon">💎</div>
-            <p class="text-slate-500 text-[10px] font-black italic uppercase">إجمالي الأرباح</p>
-            <h3 id="stat-total" class="text-2xl font-black tracking-tight">$0.00</h3>
-        </div>
-        <div class="stat-card emerald text-center">
-            <div class="stat-icon">💰</div>
-            <p class="text-emerald-600 text-[10px] font-black italic uppercase">القابل للسحب</p>
-            <h3 id="stat-withdrawable" class="text-2xl font-black tracking-tight">$0.00</h3>
-        </div>
-    </div>
+<!-- ================== MAIN CONTENT ================== -->
+<main id="main-content" class="hidden max-w-5xl mx-auto p-4 pb-32">
 
-    <div class="glass-card p-4 rounded-2xl border border-amber-500/30 flex justify-center relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-amber-500/5 via-transparent to-amber-500/5"></div>
-        <button onclick="claimDailyBonus()" id="bonus-btn" class="btn-gold px-6 py-3 rounded-2xl text-sm text-black relative">🎁 مكافأة اليوم</button>
-    </div>
-
-    <div class="glass-card p-5 rounded-[2rem] border border-purple-500/25">
-        <h4 class="font-black text-xs text-purple-600 mb-4 italic uppercase tracking-widest">👥 فريقك</h4>
-        <div class="grid grid-cols-2 gap-3 text-center">
-            <div class="bg-purple-500/5 rounded-xl p-3 border border-purple-500/10">
-                <p class="text-slate-500 text-[10px] font-bold">عدد المُحالين</p>
-                <h3 id="stat-referrals" class="text-xl font-black text-purple-600">0</h3>
+    <!-- ========== PAGE: HOME ========== -->
+    <div id="page-home" class="page space-y-5">
+        <div class="grid grid-cols-3 gap-3">
+            <div class="stat-card blue text-center">
+                <div class="stat-icon">📈</div>
+                <p class="text-blue-500 text-[10px] font-black italic uppercase">أرباح اليوم</p>
+                <h3 id="stat-today" class="text-2xl font-black tracking-tight">$0.00</h3>
             </div>
-            <div class="bg-purple-500/5 rounded-xl p-3 border border-purple-500/10">
-                <p class="text-slate-500 text-[10px] font-bold">أرباح الإحالة</p>
-                <h3 id="stat-ref-earnings" class="text-xl font-black text-purple-600">$0.00</h3>
+            <div class="stat-card slate text-center">
+                <div class="stat-icon">💎</div>
+                <p class="text-slate-500 text-[10px] font-black italic uppercase">إجمالي الأرباح</p>
+                <h3 id="stat-total" class="text-2xl font-black tracking-tight">$0.00</h3>
+            </div>
+            <div class="stat-card emerald text-center">
+                <div class="stat-icon">💰</div>
+                <p class="text-emerald-600 text-[10px] font-black italic uppercase">قابل للسحب</p>
+                <h3 id="stat-withdrawable" class="text-2xl font-black tracking-tight">$0.00</h3>
             </div>
         </div>
-    </div>
 
-    <div class="glass-card p-6 rounded-[2rem] border-r-4 border-blue-500 relative overflow-hidden">
-        <div class="absolute -top-10 -left-10 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl"></div>
-        <h4 class="font-black text-xs text-blue-600 mb-4 italic uppercase tracking-widest relative">🚀 رابطك التسويقي (للعمليات الناجحة)</h4>
-        <p class="text-[9px] text-slate-500 font-bold mb-2">انشر هذا الرابط واربح من كل عملية ناجحة 💰</p>
-        <div class="flex gap-2 bg-slate-950/60 p-1.5 rounded-2xl border border-blue-500/20 relative">
-            <input id="short-link" readonly class="w-full bg-transparent p-3 text-[10px] outline-none font-bold">
-            <button onclick="copyShortLink()" class="btn-primary px-4 rounded-xl text-xs">نسخ</button>
+        <div class="glass-card p-4 rounded-2xl border border-amber-500/30 flex justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-amber-500/5 via-transparent to-amber-500/5"></div>
+            <button onclick="claimDailyBonus()" id="bonus-btn" class="btn-gold px-6 py-3 rounded-2xl text-sm relative">🎁 مكافأة اليوم</button>
         </div>
-        <p class="text-[8px] text-slate-500 mt-2">كل عملية ناجحة = ربح لك 💰</p>
-    </div>
 
-    <div class="glass-card p-6 rounded-[2rem] border-r-4 border-purple-500 relative overflow-hidden">
-        <div class="absolute -top-10 -left-10 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl"></div>
-        <h4 class="font-black text-xs text-purple-600 mb-4 italic uppercase tracking-widest relative">👥 رابط الإحالة (لدعوة المسوّقين)</h4>
-        <p class="text-[9px] text-slate-500 font-bold mb-2">انشر هذا الرابط لدعوة أصدقائك والربح من أرباحهم (10%)</p>
-        <div class="flex gap-2 bg-slate-950/60 p-1.5 rounded-2xl border border-purple-500/20 relative">
-            <input id="ref-link" readonly class="w-full bg-transparent p-3 text-[10px] outline-none font-bold">
-            <button onclick="copyReferralLink()" class="btn-purple px-4 rounded-xl text-xs">نسخ</button>
-        </div>
-        <p class="text-[8px] text-slate-500 mt-2">المسجلون عن طريقك يظهرون في فريقك 👥 وتربح 10% من أرباحهم</p>
-    </div>
-
-    <div class="glass-card p-6 rounded-[2rem] border-r-4 border-emerald-500 text-center relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 via-transparent to-transparent"></div>
-        <h4 class="font-black text-sm text-emerald-600 mb-2 italic uppercase relative">💰 طلب سحب الأرباح</h4>
-        <p class="text-[10px] text-slate-500 mb-4 relative">الحد الأدنى للسحب: 10$</p>
-        <button onclick="goToWithdrawPage()" class="btn-primary w-full py-4 rounded-2xl text-lg relative">💵 تقديم طلب سحب</button>
-    </div>
-
-    <div class="glass-card p-6 rounded-[2rem]">
-        <h4 class="text-[10px] font-black mb-4 text-slate-500 italic uppercase tracking-widest">📋 آخر السحوبات</h4>
-        <div id="user-withdraw-history" class="space-y-3 min-h-[100px]"></div>
-    </div>
-</div>
-
-<!-- ================== WITHDRAW PAGE ================== -->
-<div id="withdraw-page" class="hidden max-w-2xl mx-auto p-4 space-y-5 pb-10">
-    <div class="flex items-center gap-3 mb-2">
-        <button onclick="goToDashboard()" class="bg-slate-800/60 text-white px-4 py-2 rounded-xl text-xs font-black hover:bg-slate-700 transition border border-white/5">⬅️ العودة</button>
-        <h2 class="text-lg font-black text-emerald-600 italic">💰 صفحة السحب</h2>
-    </div>
-
-    <div class="glass-card p-6 rounded-[2rem] border border-emerald-500/30 text-center relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent"></div>
-        <p class="text-[10px] text-slate-500 font-bold uppercase mb-2 relative">رصيدك القابل للسحب</p>
-        <h2 id="withdraw-balance" class="text-4xl font-black text-emerald-600 relative">$0.00</h2>
-        <p class="text-[9px] text-slate-500 mt-2 relative">الحد الأدنى للسحب: 10$</p>
-    </div>
-
-    <div class="glass-card p-6 rounded-[2rem] border border-blue-500/25">
-        <h4 class="font-black text-sm text-blue-600 mb-4 italic uppercase">💳 اختر طريقة الدفع</h4>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="withdraw-card glass-card p-4 rounded-2xl border-2 border-white/10 text-center selected" onclick="selectPaymentMethod('زين كاش', this)" id="card-zain">
-                <p class="text-3xl mb-2">📱</p>
-                <p class="font-black text-sm text-amber-600">زين كاش</p>
-                <p class="text-[8px] text-slate-500 mt-1">تحويل فوري</p>
+        <div class="glass-card p-5 rounded-[2rem]">
+            <div class="flex justify-between items-center mb-3">
+                <h4 class="text-xs font-black text-slate-500 italic uppercase tracking-widest">📊 جدول أرباح الأيام</h4>
+                <span class="text-[9px] text-slate-500 font-bold">آخر 14 يوم</span>
             </div>
-            <div class="withdraw-card glass-card p-4 rounded-2xl border-2 border-white/10 text-center" onclick="selectPaymentMethod('رصيد آسيا', this)" id="card-asia">
-                <p class="text-3xl mb-2">🌏</p>
-                <p class="font-black text-sm text-purple-600">رصيد آسيا</p>
-                <p class="text-[8px] text-slate-500 mt-1">تحويل فوري</p>
-            </div>
-            <div class="withdraw-card glass-card p-4 rounded-2xl border-2 border-white/10 text-center" onclick="selectPaymentMethod('USDT', this)" id="card-usdt">
-                <p class="text-3xl mb-2">💎</p>
-                <p class="font-black text-sm text-cyan-600">USDT</p>
-                <p class="text-[8px] text-slate-500 mt-1">BEP20</p>
+            <div id="daily-log-container" class="overflow-x-auto">
+                <p class="text-[10px] text-slate-500 text-center py-6">جاري تحميل الأرباح...</p>
             </div>
         </div>
-    </div>
 
-    <div class="glass-card p-6 rounded-[2rem] border-r-4 border-emerald-500">
-        <h4 class="font-black text-sm text-emerald-600 mb-5 italic uppercase">📝 معلومات السحب</h4>
-        <input type="hidden" id="selected-method" value="زين كاش">
-        <div class="space-y-4">
-            <div>
-                <label class="text-[10px] text-slate-500 font-bold block mb-1">رقم الحساب أو المحفظة</label>
-                <input type="text" id="w-account" placeholder="عنوان BEP20 أو رقم الحساب" class="w-full p-4 rounded-2xl text-sm text-right font-bold outline-none">
-            </div>
-            <div>
-                <label class="text-[10px] text-slate-500 font-bold block mb-1">المبلغ المراد سحبه (بالدولار)</label>
-                <input type="number" id="w-amount" placeholder="الحد الأدنى 10$" class="w-full p-4 rounded-2xl text-sm text-right font-bold outline-none">
-            </div>
-            <div>
-                <label class="text-[10px] text-slate-500 font-bold block mb-1">اختر طريقة التواصل</label>
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="withdraw-card glass-card p-3 rounded-2xl border-2 border-white/10 text-center selected" onclick="selectContactMethod('تليجرام', this)" id="contact-telegram">
-                        <p class="text-lg">✈️</p>
-                        <p class="font-black text-[10px] text-blue-600">تليجرام</p>
-                    </div>
-                    <div class="withdraw-card glass-card p-3 rounded-2xl border-2 border-white/10 text-center" onclick="selectContactMethod('واتساب', this)" id="contact-whatsapp">
-                        <p class="text-lg">💬</p>
-                        <p class="font-black text-[10px] text-green-600">واتساب</p>
-                    </div>
-                </div>
-            </div>
-            <div>
-                <label class="text-[10px] text-slate-500 font-bold block mb-1">يوزر التواصل أو رقم الهاتف</label>
-                <input type="text" id="w-contact" placeholder="مثال: @username أو رقم الهاتف" class="w-full p-4 rounded-2xl text-sm text-right font-bold outline-none">
-            </div>
-        </div>
-        <button onclick="confirmWithdraw()" class="btn-primary w-full py-4 mt-6 rounded-2xl text-lg">✅ تأكيد طلب السحب</button>
-        <p class="text-[9px] text-slate-500 mt-3 text-center">بعد تقديم الطلب، سيتم مراجعته من قبل الإدارة</p>
-    </div>
-
-    <div class="glass-card p-6 rounded-[2rem]">
-        <h4 class="text-[10px] font-black mb-4 text-slate-500 italic uppercase tracking-widest">📋 سجل طلبات السحب</h4>
-        <div id="withdraw-history-table" class="min-h-[100px]">
-            <p class="text-[10px] text-slate-500 text-center">لا يوجد طلبات سحب بعد</p>
-        </div>
-    </div>
-</div>
-
-<!-- ================== ADMIN PANEL ================== -->
-<div id="admin-panel" class="hidden max-w-5xl mx-auto p-4 py-10 border-t border-red-500/20 space-y-5">
-
-    <div class="glass-card p-6 rounded-[2rem] border border-amber-500/30">
-        <h2 class="text-xl font-black text-amber-600 mb-4 italic uppercase">📢 إدارة البانر الإعلاني</h2>
-        <div class="flex flex-col gap-4">
-            <p class="text-xs text-slate-500 font-bold">نص الإعلان:</p>
-            <div class="flex gap-2">
-                <input type="text" id="admin-banner-text" placeholder="نص الإعلان..." class="w-full p-4 rounded-2xl text-xs font-bold outline-none">
-                <button onclick="updateBanner()" class="btn-gold text-white px-6 rounded-2xl text-xs">تحديث</button>
-            </div>
-            <input type="text" id="admin-banner-link" placeholder="رابط الإعلان (اختياري)" class="w-full p-4 rounded-2xl text-xs font-bold outline-none">
-            <button onclick="toggleBanner()" class="bg-red-500/20 text-red-600 px-4 py-2 rounded-xl text-[10px] font-black hover:bg-red-500/30 transition">إخفاء / إظهار البانر</button>
-        </div>
-    </div>
-
-    <div class="glass-card p-6 rounded-[2rem] border border-blue-500/30">
-        <h2 class="text-xl font-black text-blue-600 mb-4 italic uppercase">⚙️ إدارة الروابط</h2>
-        <div class="flex flex-col gap-4">
-            <p class="text-xs text-slate-500 font-bold">الرابط الافتراضي (لكل المستخدمين):</p>
-            <div class="flex gap-2">
-                <input type="text" id="admin-new-link" placeholder="ضع الرابط الجديد هنا..." class="w-full p-4 rounded-2xl text-xs font-bold outline-none">
-                <button onclick="updateGlobalLink()" class="btn-primary px-6 rounded-2xl text-xs">تحديث</button>
-            </div>
-            <p id="current-link-display" class="text-[10px] text-emerald-600 font-mono"></p>
-            
-            <div class="border-t border-white/10 pt-4 mt-2">
-                <p class="text-xs text-amber-600 font-bold mb-3">💰 الإعدادات الافتراضية (للمستخدمين الجدد):</p>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="text-[10px] text-slate-500 font-bold block mb-2">السعر الافتراضي ($)</label>
-                        <input type="number" id="admin-base-price" placeholder="مثال: 0.05" step="0.001" min="0.001" class="w-full p-3 rounded-2xl text-xs font-bold outline-none">
-                    </div>
-                    <div>
-                        <label class="text-[10px] text-slate-500 font-bold block mb-2">عدد الضغطات الافتراضي</label>
-                        <input type="number" id="admin-clicks-needed" placeholder="مثال: 9" step="1" min="1" class="w-full p-3 rounded-2xl text-xs font-bold outline-none">
-                    </div>
-                </div>
-                <button onclick="updateDefaultSettings()" class="btn-gold w-full mt-3 px-6 rounded-2xl text-xs py-3">💾 حفظ الافتراضي</button>
-                <div class="grid grid-cols-2 gap-3 mt-3">
-                    <p id="current-base-price-display" class="text-[10px] text-amber-600 font-mono text-center"></p>
-                    <p id="current-clicks-needed-display" class="text-[10px] text-amber-600 font-mono text-center"></p>
+        <div class="glass-card p-5 rounded-[2rem] border border-blue-500/20 bg-blue-500/5">
+            <div class="flex items-start gap-3">
+                <div class="text-2xl">💡</div>
+                <div>
+                    <p class="text-[11px] font-black text-blue-600 mb-1">كيف تربح؟</p>
+                    <p class="text-[10px] text-slate-500 leading-relaxed">انشر رابطك التسويقي من صفحة "الترويج" — كل ما يزور شخص رابطك، ربحت! كل ضغطة تتحسب، وكل عدد معين من الضغطات يضيف أرباح لرصيدك تلقائياً.</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="glass-card p-6 rounded-[2rem] border border-purple-500/30">
-        <div class="flex flex-col md:flex-row justify-between items-center mb-4 gap-3">
-            <div>
-                <h2 class="text-xl font-black text-purple-600 italic uppercase">👤 إدارة المروجين والإحصائيات</h2>
-                <p class="text-[10px] text-slate-500 mt-1">تقدر تضيف رابط مخصص لكل مروج (إذا فارغ، يشتغل الافتراضي)</p>
+    <!-- ========== PAGE: PROMOTE ========== -->
+    <div id="page-promote" class="page hidden space-y-5">
+        <div class="glass-card p-6 rounded-[2rem] border-r-4 border-blue-500 relative overflow-hidden">
+            <div class="absolute -top-10 -left-10 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl"></div>
+            <h4 class="font-black text-xs text-blue-600 mb-3 italic uppercase tracking-widest relative">🚀 رابطك التسويقي</h4>
+            <p class="text-[9px] text-slate-500 font-bold mb-3">انشر هذا الرابط واربح من كل عملية ناجحة 💰</p>
+            <div class="flex gap-2 bg-slate-950/60 p-1.5 rounded-2xl border border-blue-500/20 relative">
+                <input id="short-link" readonly class="w-full bg-transparent p-3 text-[10px] outline-none font-bold">
+                <button onclick="copyShortLink()" class="btn-primary px-4 rounded-xl text-xs">نسخ</button>
             </div>
-            <div class="flex gap-1 bg-slate-950/60 p-1.5 rounded-2xl border border-white/10 text-[10px] font-bold">
-                <button onclick="setFilter('all', this)" class="filter-btn active px-3 py-1.5 rounded-xl">الكل</button>
-                <button onclick="setFilter('active', this)" class="filter-btn px-3 py-1.5 rounded-xl">النشطون ⚡</button>
-                <button onclick="setFilter('inactive', this)" class="filter-btn px-3 py-1.5 rounded-xl">غير النشطين 💤</button>
-                <button onclick="setFilter('top', this)" class="filter-btn px-3 py-1.5 rounded-xl">الأعلى ربحاً 👑</button>
+            <p class="text-[8px] text-slate-500 mt-2">💡 كل زيارة جديدة عبر هذا الرابط = ربح لك</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+            <div class="stat-card blue text-center">
+                <p class="text-blue-500 text-[10px] font-black italic uppercase">ضغطات اليوم</p>
+                <h3 id="promo-today-clicks" class="text-xl font-black">0</h3>
+            </div>
+            <div class="stat-card slate text-center">
+                <p class="text-slate-500 text-[10px] font-black italic uppercase">إجمالي الضغطات</p>
+                <h3 id="promo-total-clicks" class="text-xl font-black">0</h3>
             </div>
         </div>
-        
-        <div class="hidden md:grid grid-cols-12 gap-2 text-[10px] font-bold text-slate-500 mb-3 px-2">
-            <div class="col-span-1">المعرف</div>
-            <div class="col-span-2">الاسم</div>
-            <div class="col-span-1">السعر</div>
-            <div class="col-span-1">الضغطات</div>
-            <div class="col-span-3">الرابط المخصص</div>
-            <div class="col-span-2">المالي</div>
-            <div class="col-span-2 text-center">الإجراءات</div>
+
+        <div class="grid grid-cols-2 gap-3">
+            <div class="stat-card amber text-center">
+                <p class="text-amber-600 text-[10px] font-black italic uppercase">أرباح اليوم</p>
+                <h3 id="promo-today-earn" class="text-xl font-black">$0.00</h3>
+            </div>
+            <div class="stat-card emerald text-center">
+                <p class="text-emerald-600 text-[10px] font-black italic uppercase">إجمالي الأرباح</p>
+                <h3 id="promo-total-earn" class="text-xl font-black">$0.00</h3>
+            </div>
         </div>
-        
-        <div id="admin-users-list" class="space-y-3 max-h-[600px] overflow-y-auto pr-1">
-            <p class="text-[10px] text-slate-500 text-center py-8">جاري تحميل المستخدمين...</p>
+
+        <div class="glass-card p-5 rounded-[2rem] border border-purple-500/25">
+            <h4 class="font-black text-xs text-purple-600 mb-3 italic uppercase tracking-widest">📢 كيف تنشر رابطك؟</h4>
+            <ol class="text-[10px] text-slate-600 space-y-2 list-decimal pr-4">
+                <li>انسخ رابطك التسويقي من الأعلى</li>
+                <li>شاركه على تليجرام، واتساب، فيسبوك، أو أي منصة</li>
+                <li>عندما يزوره شخص، تتحسب ضغطة</li>
+                <li>كل عدد ضغطات معين يضيف أرباحاً تلقائياً لرصيدك 💰</li>
+            </ol>
         </div>
     </div>
 
-    <div class="glass-card p-6 rounded-[2rem] border border-purple-500/30">
-        <h2 class="text-xl font-black text-purple-600 mb-4 italic uppercase">📊 إحصائيات متقدمة</h2>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center text-[10px]">
-            <div class="bg-white/5 p-3 rounded-xl border border-white/5"><p class="text-slate-500 font-bold">مجموع العمليات</p><h3 id="admin-total-clicks" class="text-lg font-black">0</h3></div>
-            <div class="bg-white/5 p-3 rounded-xl border border-white/5"><p class="text-slate-500 font-bold">المسوّقين النشطين</p><h3 id="admin-active-users" class="text-lg font-black text-purple-600">0</h3></div>
-            <div class="bg-white/5 p-3 rounded-xl border border-white/5"><p class="text-slate-500 font-bold">أعلى مسوّق</p><h3 id="admin-top-earner" class="text-lg font-black text-amber-600">-</h3></div>
-            <div class="bg-white/5 p-3 rounded-xl border border-white/5"><p class="text-slate-500 font-bold">طلبات معلقة</p><h3 id="admin-pending-count" class="text-lg font-black text-red-600">0</h3></div>
+    <!-- ========== PAGE: REFERRALS ========== -->
+    <div id="page-referrals" class="page hidden space-y-5">
+        <div class="glass-card p-6 rounded-[2rem] border-r-4 border-purple-500 relative overflow-hidden">
+            <div class="absolute -top-10 -left-10 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl"></div>
+            <h4 class="font-black text-xs text-purple-600 mb-3 italic uppercase tracking-widest relative">👥 رابط الإحالة</h4>
+            <p class="text-[9px] text-slate-500 font-bold mb-3">ادعُ أصدقاءك، واربح 10% من أرباحهم للأبد 💎</p>
+            <div class="flex gap-2 bg-slate-950/60 p-1.5 rounded-2xl border border-purple-500/20 relative">
+                <input id="ref-link" readonly class="w-full bg-transparent p-3 text-[10px] outline-none font-bold">
+                <button onclick="copyReferralLink()" class="btn-purple px-4 rounded-xl text-xs">نسخ</button>
+            </div>
+            <p class="text-[8px] text-slate-500 mt-2">💡 المسجلون عبر رابطك يظهرون في فريقك، وتربح 10% من أرباحهم</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+            <div class="stat-card purple text-center">
+                <div class="stat-icon">👥</div>
+                <p class="text-purple-600 text-[10px] font-black italic uppercase">عدد المُحالين</p>
+                <h3 id="stat-referrals" class="text-2xl font-black">0</h3>
+            </div>
+            <div class="stat-card emerald text-center">
+                <div class="stat-icon">💎</div>
+                <p class="text-emerald-600 text-[10px] font-black italic uppercase">أرباح الإحالة</p>
+                <h3 id="stat-ref-earnings" class="text-2xl font-black">$0.00</h3>
+            </div>
+        </div>
+
+        <div class="glass-card p-5 rounded-[2rem]">
+            <h4 class="text-xs font-black text-slate-500 italic uppercase tracking-widest mb-3">👤 قائمة فريقك</h4>
+            <div id="referrals-list" class="space-y-2">
+                <p class="text-[10px] text-slate-500 text-center py-6">لم تدعُ أحداً بعد — شارك رابطك لتبدأ</p>
+            </div>
         </div>
     </div>
 
-    <div class="glass-card p-6 rounded-[2rem] border border-red-500/30">
-        <h2 class="text-xl font-black text-red-600 mb-6 italic uppercase underline tracking-tighter">طلبات السحب المعلقة</h2>
-        <div id="admin-withdrawals" class="space-y-4"></div>
+    <!-- ========== PAGE: WITHDRAW ========== -->
+    <div id="page-withdraw" class="page hidden space-y-5">
+        <div class="glass-card p-6 rounded-[2rem] border border-emerald-500/30 text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent"></div>
+            <p class="text-[10px] text-slate-500 font-bold uppercase mb-2 relative">رصيدك القابل للسحب</p>
+            <h2 id="withdraw-balance" class="text-4xl font-black text-emerald-600 relative">$0.00</h2>
+            <p class="text-[9px] text-slate-500 mt-2 relative">الحد الأدنى للسحب: 10$</p>
+        </div>
+
+        <div class="glass-card p-6 rounded-[2rem] border border-blue-500/25">
+            <h4 class="font-black text-sm text-blue-600 mb-4 italic uppercase">💳 اختر طريقة الدفع</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="withdraw-card glass-card p-4 rounded-2xl border-2 border-white/10 text-center selected" onclick="selectPaymentMethod('زين كاش', this)" id="card-zain">
+                    <p class="text-3xl mb-2">📱</p>
+                    <p class="font-black text-sm text-amber-600">زين كاش</p>
+                    <p class="text-[8px] text-slate-500 mt-1">تحويل فوري</p>
+                </div>
+                <div class="withdraw-card glass-card p-4 rounded-2xl border-2 border-white/10 text-center" onclick="selectPaymentMethod('رصيد آسيا', this)" id="card-asia">
+                    <p class="text-3xl mb-2">🌏</p>
+                    <p class="font-black text-sm text-purple-600">رصيد آسيا</p>
+                    <p class="text-[8px] text-slate-500 mt-1">تحويل فوري</p>
+                </div>
+                <div class="withdraw-card glass-card p-4 rounded-2xl border-2 border-white/10 text-center" onclick="selectPaymentMethod('USDT', this)" id="card-usdt">
+                    <p class="text-3xl mb-2">💎</p>
+                    <p class="font-black text-sm text-cyan-600">USDT</p>
+                    <p class="text-[8px] text-slate-500 mt-1">BEP20</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-[2rem] border-r-4 border-emerald-500">
+            <h4 class="font-black text-sm text-emerald-600 mb-5 italic uppercase">📝 معلومات السحب</h4>
+            <input type="hidden" id="selected-method" value="زين كاش">
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[10px] text-slate-500 font-bold block mb-1">رقم الحساب أو المحفظة</label>
+                    <input type="text" id="w-account" placeholder="عنوان BEP20 أو رقم الحساب" class="w-full p-4 rounded-2xl text-sm text-right font-bold outline-none">
+                </div>
+                <div>
+                    <label class="text-[10px] text-slate-500 font-bold block mb-1">المبلغ المراد سحبه (بالدولار)</label>
+                    <input type="number" id="w-amount" placeholder="الحد الأدنى 10$" class="w-full p-4 rounded-2xl text-sm text-right font-bold outline-none">
+                </div>
+                <div>
+                    <label class="text-[10px] text-slate-500 font-bold block mb-1">اختر طريقة التواصل</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="withdraw-card glass-card p-3 rounded-2xl border-2 border-white/10 text-center selected" onclick="selectContactMethod('تليجرام', this)" id="contact-telegram">
+                            <p class="text-lg">✈️</p>
+                            <p class="font-black text-[10px] text-blue-600">تليجرام</p>
+                        </div>
+                        <div class="withdraw-card glass-card p-3 rounded-2xl border-2 border-white/10 text-center" onclick="selectContactMethod('واتساب', this)" id="contact-whatsapp">
+                            <p class="text-lg">💬</p>
+                            <p class="font-black text-[10px] text-green-600">واتساب</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] text-slate-500 font-bold block mb-1">يوزر التواصل أو رقم الهاتف</label>
+                    <input type="text" id="w-contact" placeholder="مثال: @username أو رقم الهاتف" class="w-full p-4 rounded-2xl text-sm text-right font-bold outline-none">
+                </div>
+            </div>
+            <button onclick="confirmWithdraw()" class="btn-primary w-full py-4 mt-6 rounded-2xl text-lg">✅ تأكيد طلب السحب</button>
+            <p class="text-[9px] text-slate-500 mt-3 text-center">بعد تقديم الطلب، سيتم مراجعته خلال 24-72 ساعة</p>
+        </div>
+
+        <div class="glass-card p-6 rounded-[2rem]">
+            <h4 class="text-[10px] font-black mb-4 text-slate-500 italic uppercase tracking-widest">📋 سجل طلبات السحب</h4>
+            <div id="withdraw-history-table" class="min-h-[100px]">
+                <p class="text-[10px] text-slate-500 text-center">لا يوجد طلبات سحب بعد</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ================== NAV BOTTOM ================== -->
+<nav id="nav-bottom" class="hidden">
+    <button class="nav-btn active" data-page="home" onclick="switchPage('home')">
+        <span class="nav-icon">🏠</span>
+        <span>الرئيسية</span>
+    </button>
+    <button class="nav-btn" data-page="promote" onclick="switchPage('promote')">
+        <span class="nav-icon">🔗</span>
+        <span>الترويج</span>
+    </button>
+    <button class="nav-btn" data-page="referrals" onclick="switchPage('referrals')">
+        <span class="nav-icon">👥</span>
+        <span>الإحالات</span>
+    </button>
+    <button class="nav-btn" data-page="withdraw" onclick="switchPage('withdraw')">
+        <span class="nav-icon">💰</span>
+        <span>السحب</span>
+    </button>
+</nav>
+
+<!-- ================== ADMIN PANEL (FULL OVERLAY) ================== -->
+<div id="admin-panel" class="hidden fixed inset-0 z-[200] overflow-y-auto" style="background: #faf8f3;">
+    <div class="max-w-5xl mx-auto p-4 py-8 space-y-5">
+        <div class="flex justify-between items-center mb-2">
+            <h1 class="text-xl font-black text-red-600 italic">🔐 لوحة الأدمن</h1>
+            <button onclick="toggleAdminPanel()" class="bg-red-500 text-white px-4 py-2 rounded-xl text-xs font-black hover:bg-red-400 transition">✕ إغلاق</button>
+        </div>
+
+        <div class="glass-card p-6 rounded-[2rem] border border-amber-500/30">
+            <h2 class="text-xl font-black text-amber-600 mb-4 italic uppercase">📢 إدارة البانر</h2>
+            <div class="flex flex-col gap-4">
+                <div class="flex gap-2">
+                    <input type="text" id="admin-banner-text" placeholder="نص الإعلان..." class="w-full p-4 rounded-2xl text-xs font-bold outline-none">
+                    <button onclick="updateBanner()" class="btn-gold text-white px-6 rounded-2xl text-xs">تحديث</button>
+                </div>
+                <input type="text" id="admin-banner-link" placeholder="رابط الإعلان (اختياري)" class="w-full p-4 rounded-2xl text-xs font-bold outline-none">
+                <button onclick="toggleBanner()" class="bg-red-500/20 text-red-600 px-4 py-2 rounded-xl text-[10px] font-black">إخفاء / إظهار</button>
+            </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-[2rem] border border-blue-500/30">
+            <h2 class="text-xl font-black text-blue-600 mb-4 italic uppercase">⚙️ إدارة الروابط</h2>
+            <div class="flex flex-col gap-4">
+                <div class="flex gap-2">
+                    <input type="text" id="admin-new-link" placeholder="الرابط الافتراضي..." class="w-full p-4 rounded-2xl text-xs font-bold outline-none">
+                    <button onclick="updateGlobalLink()" class="btn-primary px-6 rounded-2xl text-xs">تحديث</button>
+                </div>
+                <p id="current-link-display" class="text-[10px] text-emerald-600 font-mono"></p>
+                <div class="border-t border-white/10 pt-4 mt-2">
+                    <p class="text-xs text-amber-600 font-bold mb-3">💰 الإعدادات الافتراضية:</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <input type="number" id="admin-base-price" placeholder="السعر ($)" step="0.001" min="0.001" class="w-full p-3 rounded-2xl text-xs font-bold outline-none">
+                        <input type="number" id="admin-clicks-needed" placeholder="الضغطات" step="1" min="1" class="w-full p-3 rounded-2xl text-xs font-bold outline-none">
+                    </div>
+                    <button onclick="updateDefaultSettings()" class="btn-gold w-full mt-3 px-6 rounded-2xl text-xs py-3">💾 حفظ</button>
+                    <div class="grid grid-cols-2 gap-3 mt-3">
+                        <p id="current-base-price-display" class="text-[10px] text-amber-600 font-mono text-center"></p>
+                        <p id="current-clicks-needed-display" class="text-[10px] text-amber-600 font-mono text-center"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-[2rem] border border-purple-500/30">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-4 gap-3">
+                <h2 class="text-xl font-black text-purple-600 italic uppercase">👤 إدارة المروجين</h2>
+                <div class="flex gap-1 bg-slate-950/60 p-1.5 rounded-2xl border border-white/10 text-[10px] font-bold">
+                    <button onclick="setFilter('all', this)" class="filter-btn active px-3 py-1.5 rounded-xl">الكل</button>
+                    <button onclick="setFilter('active', this)" class="filter-btn px-3 py-1.5 rounded-xl">نشطون ⚡</button>
+                    <button onclick="setFilter('inactive', this)" class="filter-btn px-3 py-1.5 rounded-xl">غير نشطين 💤</button>
+                    <button onclick="setFilter('top', this)" class="filter-btn px-3 py-1.5 rounded-xl">الأعلى 👑</button>
+                </div>
+            </div>
+            <div id="admin-users-list" class="space-y-3 max-h-[600px] overflow-y-auto pr-1">
+                <p class="text-[10px] text-slate-500 text-center py-8">جاري تحميل المستخدمين...</p>
+            </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-[2rem] border border-purple-500/30">
+            <h2 class="text-xl font-black text-purple-600 mb-4 italic uppercase">📊 إحصائيات متقدمة</h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center text-[10px]">
+                <div class="bg-white/5 p-3 rounded-xl border border-white/5"><p class="text-slate-500 font-bold">العمليات</p><h3 id="admin-total-clicks" class="text-lg font-black">0</h3></div>
+                <div class="bg-white/5 p-3 rounded-xl border border-white/5"><p class="text-slate-500 font-bold">نشطون</p><h3 id="admin-active-users" class="text-lg font-black text-purple-600">0</h3></div>
+                <div class="bg-white/5 p-3 rounded-xl border border-white/5"><p class="text-slate-500 font-bold">أعلى مسوّق</p><h3 id="admin-top-earner" class="text-lg font-black text-amber-600">-</h3></div>
+                <div class="bg-white/5 p-3 rounded-xl border border-white/5"><p class="text-slate-500 font-bold">معلقة</p><h3 id="admin-pending-count" class="text-lg font-black text-red-600">0</h3></div>
+            </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-[2rem] border border-red-500/30">
+            <h2 class="text-xl font-black text-red-600 mb-6 italic uppercase">طلبات السحب المعلقة</h2>
+            <div id="admin-withdrawals" class="space-y-4"></div>
+        </div>
     </div>
 </div>
 
@@ -898,7 +788,7 @@
 </div>
 
 <script>
-// ========== Firebase ==========
+// ========== FIREBASE ==========
 const firebaseConfig = {
   apiKey: "AIzaSyBvRamFRmvDEJ114j295jXKHaNvgsRvKXg",
   authDomain: "my-dashboard-f4bf2.firebaseapp.com",
@@ -912,7 +802,6 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const auth = firebase.auth();
-
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(err => console.log("Persistence Error:", err));
 
 const ADMIN_EMAILS = ["xxetali46@gmail.com", "xxetali47@gmail.com"];
@@ -925,460 +814,616 @@ let currentFilter = 'all';
 let allUsersData = {};
 let allWithdrawalsData = {};
 let isLoggingIn = false;
+let currentPage = 'home';
+let dailyLogListener = null;
+let referralsListener = null;
 
-function generateShortUID() {
-    return Math.floor(10000 + Math.random() * 90000).toString();
+// ========== PAGE SWITCHING ==========
+function switchPage(name) {
+    currentPage = name;
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    document.getElementById('page-' + name).classList.remove('hidden');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const btn = document.querySelector(`.nav-btn[data-page="${name}"]`);
+    if (btn) btn.classList.add('active');
+
+    if (!auth.currentUser) return;
+    const uid = auth.currentUser.uid;
+
+    if (name === 'withdraw') { updateWithdrawPage(); loadWithdrawHistory(); }
+    if (name === 'home') { initDailyLogListener(uid); }
+    if (name === 'referrals') { initReferralsListener(uid); }
+    if (name === 'promote') { initPromoteStats(uid); }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// ========== DAILY LOG (HOME) ==========
+function initDailyLogListener(uid) {
+    if (dailyLogListener) dailyLogListener.off();
+    dailyLogListener = db.ref('daily_log/' + uid);
+    dailyLogListener.on('value', snap => {
+        const data = snap.val() || {};
+        const container = document.getElementById('daily-log-container');
+        const days = Object.keys(data).sort().reverse().slice(0, 14);
+        if (days.length === 0) {
+            container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-6">لا يوجد أرباح بعد — ابدأ بنشر رابطك 🚀</p>';
+            return;
+        }
+        let html = `<table class="daily-table">
+            <thead><tr>
+                <th>التاريخ</th>
+                <th>الضغطات</th>
+                <th>الأرباح</th>
+                <th>الإحالات</th>
+            </tr></thead><tbody>`;
+        days.forEach(d => {
+            const e = data[d] || {};
+            let dateFmt = d;
+            try {
+                const dt = new Date(d + 'T00:00:00');
+                dateFmt = dt.toLocaleDateString('ar-IQ', { day: 'numeric', month: 'short' });
+            } catch(_) {}
+            const clicks = e.clicks || 0;
+            const earnings = e.earnings || 0;
+            const refEarnings = e.refEarnings || 0;
+            html += `<tr>
+                <td class="font-bold text-slate-600">${dateFmt}</td>
+                <td class="text-blue-600 font-black">${clicks}</td>
+                <td class="text-emerald-600 font-black">$${earnings.toFixed(2)}</td>
+                <td class="text-purple-600 font-bold">$${refEarnings.toFixed(2)}</td>
+            </tr>`;
+        });
+        html += '</tbody></table>';
+        container.innerHTML = html;
+    });
+}
+
+// ========== PROMOTE STATS ==========
+function initPromoteStats(uid) {
+    db.ref('users/' + uid).once('value').then(snap => {
+        const d = snap.val() || {};
+        document.getElementById('promo-today-clicks').innerText = d.todayClicks || 0;
+        document.getElementById('promo-total-clicks').innerText = d.clicks || 0;
+        document.getElementById('promo-today-earn').innerText = '$' + (d.todayBalance || 0).toFixed(2);
+        document.getElementById('promo-total-earn').innerText = '$' + (d.totalBalance || 0).toFixed(2);
+    });
+}
+
+// ========== REFERRALS LIST ==========
+function initReferralsListener(uid) {
+    if (referralsListener) referralsListener.off();
+    referralsListener = db.ref('referrals/' + uid);
+    referralsListener.on('value', snap => {
+        const refs = snap.val() || {};
+        const list = document.getElementById('referrals-list');
+        const ids = Object.values(refs);
+        if (ids.length === 0) {
+            list.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-6">لم تدعُ أحداً بعد — شارك رابطك لتبدأ 👥</p>';
+            return;
+        }
+        list.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-4">جاري التحميل...</p>';
+        let items = [];
+        let loaded = 0;
+        ids.forEach((refUid, i) => {
+            db.ref('users/' + refUid).once('value').then(s => {
+                const u = s.val() || {};
+                items[i] = `<div class="glass-card p-3 rounded-xl flex justify-between items-center border border-white/5">
+                    <div class="text-right">
+                        <p class="text-[11px] font-bold">${u.username || 'مستخدم'}</p>
+                        <p class="text-[8px] text-slate-500">#${u.shortUID || '-----'} · ${u.clicks || 0} عملية</p>
+                    </div>
+                    <p class="text-[10px] text-purple-600 font-black">$${(u.totalBalance || 0).toFixed(2)}</p>
+                </div>`;
+                loaded++;
+                if (loaded === ids.length) list.innerHTML = items.join('');
+            });
+        });
+    });
+}
+
+// ========== SETTINGS ==========
 function loadSettings() {
     db.ref('settings/basePrice').on('value', snap => {
         if (snap.val()) GLOBAL_BASE_PRICE = snap.val();
-        const display = document.getElementById('current-base-price-display');
-        if (display) display.innerText = '💰 السعر الافتراضي: $' + GLOBAL_BASE_PRICE.toFixed(3);
+        const el = document.getElementById('current-base-price-display');
+        if (el) el.innerText = '💰 $' + GLOBAL_BASE_PRICE.toFixed(3);
     });
-    
     db.ref('settings/clicksNeeded').on('value', snap => {
         if (snap.val()) GLOBAL_CLICKS_NEEDED = snap.val();
-        const display = document.getElementById('current-clicks-needed-display');
-        if (display) display.innerText = '🖱️ كل ' + GLOBAL_CLICKS_NEEDED + ' ضغطات افتراضياً';
+        const el = document.getElementById('current-clicks-needed-display');
+        if (el) el.innerText = '🖱️ ' + GLOBAL_CLICKS_NEEDED + ' ضغطة';
     });
 }
 
 function updateDefaultSettings() {
-    const priceInput = document.getElementById('admin-base-price');
-    const clicksInput = document.getElementById('admin-clicks-needed');
-    const newPrice = parseFloat(priceInput.value);
-    const newClicks = parseInt(clicksInput.value);
-    
-    if (!newPrice || newPrice <= 0) return showNotification("يرجى إدخال سعر صحيح", "blue");
-    if (!newClicks || newClicks < 1) return showNotification("يرجى إدخال عدد ضغطات صحيح", "blue");
-    
-    const updates = {};
-    updates['settings/basePrice'] = newPrice;
-    updates['settings/clicksNeeded'] = newClicks;
-    
-    db.ref().update(updates).then(() => {
-        GLOBAL_BASE_PRICE = newPrice;
-        GLOBAL_CLICKS_NEEDED = newClicks;
-        showNotification("تم حفظ الإعدادات الافتراضية ✅", "green");
-        priceInput.value = "";
-        clicksInput.value = "";
+    const price = parseFloat(document.getElementById('admin-base-price').value);
+    const clicks = parseInt(document.getElementById('admin-clicks-needed').value);
+    if (!price || price <= 0) return showNotification("سعر غير صحيح", "blue");
+    if (!clicks || clicks < 1) return showNotification("عدد ضغطات غير صحيح", "blue");
+    db.ref().update({'settings/basePrice': price, 'settings/clicksNeeded': clicks}).then(() => {
+        GLOBAL_BASE_PRICE = price; GLOBAL_CLICKS_NEEDED = clicks;
+        showNotification("تم الحفظ ✅", "green");
+        document.getElementById('admin-base-price').value = "";
+        document.getElementById('admin-clicks-needed').value = "";
     });
 }
 
+// ========== ADMIN USERS ==========
 function initAdminDataListeners() {
-    db.ref('users').on('value', snap => {
-        allUsersData = snap.val() || {};
-        renderUsersList();
-    });
-    db.ref('withdrawals').on('value', snap => {
-        allWithdrawalsData = snap.val() || {};
-        renderUsersList();
-    });
+    db.ref('users').on('value', snap => { allUsersData = snap.val() || {}; renderUsersList(); });
+    db.ref('withdrawals').on('value', snap => { allWithdrawalsData = snap.val() || {}; renderUsersList(); });
 }
 
-function setFilter(filterType, btnElement) {
-    currentFilter = filterType;
-    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-    btnElement.classList.add('active');
+function setFilter(type, btn) {
+    currentFilter = type;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
     renderUsersList();
 }
 
 function renderUsersList() {
     const container = document.getElementById('admin-users-list');
     if (!allUsersData || Object.keys(allUsersData).length === 0) {
-        container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-8">لا يوجد مستخدمين بعد</p>';
+        container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-8">لا يوجد مستخدمين</p>';
         return;
     }
-
-    const userTotalWithdrawals = {};
+    const totals = {};
     Object.values(allWithdrawalsData).forEach(w => {
-        if (w.status === 'paid' && w.uid) {
-            userTotalWithdrawals[w.uid] = (userTotalWithdrawals[w.uid] || 0) + (w.amount || 0);
-        }
+        if (w.status === 'paid' && w.uid) totals[w.uid] = (totals[w.uid] || 0) + (w.amount || 0);
     });
-
-    let usersArray = Object.keys(allUsersData).map(uid => ({
-        uid: uid,
-        totalWithdrawn: userTotalWithdrawals[uid] || 0,
-        ...allUsersData[uid]
-    }));
-
-    if (currentFilter === 'active') usersArray = usersArray.filter(u => (u.clicks || 0) > 0);
-    else if (currentFilter === 'inactive') usersArray = usersArray.filter(u => (u.clicks || 0) === 0);
-    else if (currentFilter === 'top') usersArray = usersArray.filter(u => (u.totalBalance || 0) > 0);
-
-    usersArray.sort((a, b) => {
-        const balanceA = a.totalBalance || 0;
-        const balanceB = b.totalBalance || 0;
-        if (balanceB !== balanceA) return balanceB - balanceA;
-        return (b.clicks || 0) - (a.clicks || 0);
+    let arr = Object.keys(allUsersData).map(uid => ({ uid, totalWithdrawn: totals[uid] || 0, ...allUsersData[uid] }));
+    if (currentFilter === 'active') arr = arr.filter(u => (u.clicks || 0) > 0);
+    else if (currentFilter === 'inactive') arr = arr.filter(u => (u.clicks || 0) === 0);
+    else if (currentFilter === 'top') arr = arr.filter(u => (u.totalBalance || 0) > 0);
+    arr.sort((a, b) => {
+        if ((b.totalBalance||0) !== (a.totalBalance||0)) return (b.totalBalance||0) - (a.totalBalance||0);
+        return (b.clicks||0) - (a.clicks||0);
     });
-
-    if (usersArray.length === 0) {
-        container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-8">لا توجد نتائج مطابقة لهذه الفلترة</p>';
-        return;
-    }
+    if (arr.length === 0) { container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-8">لا نتائج</p>'; return; }
 
     let html = '';
-    usersArray.forEach((user, index) => {
+    arr.forEach((user, index) => {
         const uid = user.uid;
-        const shortUID = user.shortUID || '-----';
-        const userName = user.username || 'مستخدم';
-        const joinDate = user.joinDate || 'غير متوفر';
-        const userPrice = user.customPrice !== undefined ? user.customPrice : GLOBAL_BASE_PRICE;
-        const userClicks = user.customClicksNeeded !== undefined ? user.customClicksNeeded : GLOBAL_CLICKS_NEEDED;
-        const userCustomLink = user.customRedirectLink || '';
-        const hasCustom = user.customPrice !== undefined || user.customClicksNeeded !== undefined || userCustomLink !== '';
+        const price = user.customPrice !== undefined ? user.customPrice : GLOBAL_BASE_PRICE;
+        const clicks = user.customClicksNeeded !== undefined ? user.customClicksNeeded : GLOBAL_CLICKS_NEEDED;
+        const customLink = user.customRedirectLink || '';
+        const hasCustom = user.customPrice !== undefined || user.customClicksNeeded !== undefined || customLink !== '';
         const isTop = index === 0 && (user.totalBalance || 0) > 0 && currentFilter === 'all';
-        
-        html += `
-        <div class="user-row glass-card p-3 rounded-2xl border ${isTop ? 'border-amber-500/60' : hasCustom ? 'border-purple-500/50' : 'border-white/5'}">
+        html += `<div class="user-row glass-card p-3 rounded-2xl border ${isTop ? 'border-amber-500/60' : hasCustom ? 'border-purple-500/50' : 'border-white/5'}">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
                 <div class="md:col-span-1 text-center md:text-right">
-                    <span class="uid-badge-small">#${shortUID}</span>
-                    <p class="text-[8px] text-slate-500 mt-1">📅 ${joinDate}</p>
+                    <span class="uid-badge-small">#${user.shortUID || '-----'}</span>
+                    <p class="text-[8px] text-slate-500 mt-1">📅 ${user.joinDate || '-'}</p>
                 </div>
                 <div class="md:col-span-2 text-center md:text-right">
-                    <p class="text-[11px] font-bold truncate flex items-center justify-center md:justify-start gap-1">
-                        ${isTop ? '👑 ' : ''}${userName}
-                    </p>
-                    <p class="text-[8px] text-slate-500 truncate">${user.email||''}</p>
+                    <p class="text-[11px] font-bold truncate">${isTop ? '👑 ' : ''}${user.username || 'مستخدم'}</p>
+                    <p class="text-[8px] text-slate-500 truncate">${user.email || ''}</p>
                 </div>
-                <div class="md:col-span-1">
-                    <input type="number" id="price_${uid}" value="${userPrice}" step="0.001" min="0.001" class="admin-input-sm" placeholder="السعر">
-                </div>
-                <div class="md:col-span-1">
-                    <input type="number" id="clicks_${uid}" value="${userClicks}" step="1" min="1" class="admin-input-sm" placeholder="الضغطات">
-                </div>
-                <div class="md:col-span-3">
-                    <input type="url" id="link_${uid}" value="${userCustomLink}" class="admin-input-sm" placeholder="رابط مخصص (اختياري)">
-                </div>
+                <div class="md:col-span-1"><input type="number" id="price_${uid}" value="${price}" step="0.001" min="0.001" class="admin-input-sm"></div>
+                <div class="md:col-span-1"><input type="number" id="clicks_${uid}" value="${clicks}" step="1" min="1" class="admin-input-sm"></div>
+                <div class="md:col-span-3"><input type="url" id="link_${uid}" value="${customLink}" class="admin-input-sm" placeholder="رابط مخصص"></div>
                 <div class="md:col-span-2 text-center">
                     <p class="text-[9px] text-slate-600 font-bold">${user.clicks||0} عملية (${(user.totalBalance||0).toFixed(2)}$)</p>
-                    <p class="text-[8px] text-amber-600 font-bold">💸 مسحوبات: $${user.totalWithdrawn.toFixed(2)}</p>
+                    <p class="text-[8px] text-amber-600 font-bold">💸 $${user.totalWithdrawn.toFixed(2)}</p>
                 </div>
                 <div class="md:col-span-2 flex gap-1 justify-center">
-                    <button onclick="saveUserSettings('${uid}')" class="bg-purple-600 text-white px-2 py-2 rounded-xl text-[10px] font-black hover:bg-purple-500 transition" title="حفظ">💾</button>
-                    ${hasCustom ? `<button onclick="resetUserSettings('${uid}')" class="bg-amber-500/30 text-amber-600 px-2 py-2 rounded-xl text-[9px] font-black hover:bg-amber-500/50 transition" title="إعادة للافتراضي">↩️</button>` : ''}
-                    <button onclick="deleteUserAccount('${uid}', '${userName}')" class="bg-red-500/30 text-red-600 px-2 py-2 rounded-xl text-[10px] font-black hover:bg-red-500/60 transition" title="حذف">🗑️</button>
+                    <button onclick="saveUserSettings('${uid}')" class="bg-purple-600 text-white px-2 py-2 rounded-xl text-[10px] font-black">💾</button>
+                    ${hasCustom ? `<button onclick="resetUserSettings('${uid}')" class="bg-amber-500/30 text-amber-600 px-2 py-2 rounded-xl text-[9px] font-black">↩️</button>` : ''}
+                    <button onclick="deleteUserAccount('${uid}','${user.username||''}')" class="bg-red-500/30 text-red-600 px-2 py-2 rounded-xl text-[10px] font-black">🗑️</button>
                 </div>
             </div>
         </div>`;
     });
-    
     container.innerHTML = html;
 }
 
 function saveUserSettings(uid) {
-    const priceInput = document.getElementById('price_' + uid);
-    const clicksInput = document.getElementById('clicks_' + uid);
-    const linkInput = document.getElementById('link_' + uid);
-    const price = parseFloat(priceInput.value);
-    const clicks = parseInt(clicksInput.value);
-    const customLink = linkInput.value.trim();
-    
-    if (!price || price <= 0) return showNotification("يرجى إدخال سعر صحيح للمستخدم", "blue");
-    if (!clicks || clicks < 1) return showNotification("يرجى إدخال عدد ضغطات صحيح للمستخدم", "blue");
-    
-    db.ref('users/' + uid).update({
-        customPrice: price,
-        customClicksNeeded: clicks,
-        customRedirectLink: customLink || null
-    }).then(() => showNotification("تم حفظ إعدادات المروج ✅", "green"));
+    const price = parseFloat(document.getElementById('price_' + uid).value);
+    const clicks = parseInt(document.getElementById('clicks_' + uid).value);
+    const link = document.getElementById('link_' + uid).value.trim();
+    if (!price || price <= 0) return showNotification("سعر غير صحيح", "blue");
+    if (!clicks || clicks < 1) return showNotification("ضغطات غير صحيحة", "blue");
+    db.ref('users/' + uid).update({ customPrice: price, customClicksNeeded: clicks, customRedirectLink: link || null })
+      .then(() => showNotification("تم الحفظ ✅", "green"));
 }
 
 function resetUserSettings(uid) {
-    db.ref('users/' + uid).update({
-        customPrice: null, customClicksNeeded: null, customRedirectLink: null
-    }).then(() => showNotification("تم إعادة المروج للإعدادات الافتراضية ✅", "green"));
+    db.ref('users/' + uid).update({ customPrice: null, customClicksNeeded: null, customRedirectLink: null })
+      .then(() => showNotification("تم الإرجاع للافتراضي ✅", "green"));
 }
 
 function deleteUserAccount(uid, name) {
-    if (confirm(`هل أنت متأكد من حذف حساب المروج "${name}" نهائياً؟`)) {
-        const updates = {};
-        updates['users/' + uid] = null;
-        updates['clicks_log/' + uid] = null;
-        updates['daily_log/' + uid] = null;
-        updates['referrals/' + uid] = null;
-        db.ref().update(updates).then(() => showNotification("تم حذف الحساب بنجاح 🗑️", "green"))
-        .catch(err => showNotification("حدث خطأ أثناء الحذف: " + err.message, "blue"));
+    if (confirm(`حذف حساب "${name}" نهائياً؟`)) {
+        db.ref().update({
+            ['users/'+uid]: null,
+            ['clicks_log/'+uid]: null,
+            ['daily_log/'+uid]: null,
+            ['referrals/'+uid]: null
+        }).then(() => showNotification("تم الحذف 🗑️", "green"))
+        .catch(err => showNotification("خطأ: " + err.message, "blue"));
     }
 }
 
-function getUserSettings(uid, callback) {
+// ========== USER SETTINGS HELPER ==========
+function getUserSettings(uid, cb) {
     db.ref('users/' + uid).once('value', snap => {
-        const user = snap.val();
-        if (user) {
-            callback(
-                user.customPrice !== undefined ? user.customPrice : GLOBAL_BASE_PRICE,
-                user.customClicksNeeded !== undefined ? user.customClicksNeeded : GLOBAL_CLICKS_NEEDED,
-                user.customRedirectLink || null
-            );
-        } else callback(GLOBAL_BASE_PRICE, GLOBAL_CLICKS_NEEDED, null);
+        const u = snap.val();
+        if (u) cb(
+            u.customPrice !== undefined ? u.customPrice : GLOBAL_BASE_PRICE,
+            u.customClicksNeeded !== undefined ? u.customClicksNeeded : GLOBAL_CLICKS_NEEDED,
+            u.customRedirectLink || null
+        );
+        else cb(GLOBAL_BASE_PRICE, GLOBAL_CLICKS_NEEDED, null);
     });
 }
 
+// ========== FINGERPRINT ==========
 function getDeviceFingerprint() {
     const data = [navigator.userAgent, navigator.language, screen.width+'x'+screen.height, screen.colorDepth, new Date().getTimezoneOffset(), !!navigator.cookieEnabled, navigator.hardwareConcurrency||'unknown', navigator.deviceMemory||'unknown', navigator.platform||'unknown'].join('|');
-    let hash=0; for(let i=0;i<data.length;i++){const c=data.charCodeAt(i);hash=((hash<<5)-hash)+c;hash=hash&hash;} return 'fp_'+Math.abs(hash).toString(36);
+    let hash=0; for(let i=0;i<data.length;i++){const c=data.charCodeAt(i);hash=((hash<<5)-hash)+c;hash=hash&hash;}
+    return 'fp_'+Math.abs(hash).toString(36);
 }
 
-function generateRandomUser(){const l='abcdefghijklmnopqrstuvwxyz',n='0123456789';let nm='';for(let i=0;i<Math.floor(Math.random()*6)+4;i++)nm+=l.charAt(Math.floor(Math.random()*l.length));for(let i=0;i<Math.floor(Math.random()*4)+2;i++)nm+=n.charAt(Math.floor(Math.random()*n.length));return nm;}
-const fakeActions=["ربح","سحب","حقق","جمع","كسب"],fakeAmounts=["$96.6","$101.4","$7.25","$10.00","$12.50","$15.00","$20.00","$25.00","$357.3","$8.30","$550.5","$89.7","$11.20","$13.80","$16.50","$18.00","$22.00","$27.50","$30.00","$35.00","$40.00","$50.00"];
+// ========== FAKE NOTIFICATIONS ==========
+function genRandomUser(){const l='abcdefghijklmnopqrstuvwxyz',n='0123456789';let nm='';for(let i=0;i<Math.floor(Math.random()*6)+4;i++)nm+=l.charAt(Math.floor(Math.random()*l.length));for(let i=0;i<Math.floor(Math.random()*4)+2;i++)nm+=n.charAt(Math.floor(Math.random()*n.length));return nm;}
+const fakeActions=["ربح","سحب","حقق","جمع","كسب"], fakeAmounts=["$96.6","$101.4","$7.25","$10.00","$12.50","$15.00","$20.00","$25.00","$357.3","$8.30","$550.5","$89.7","$11.20","$13.80","$16.50","$18.00","$22.00","$27.50","$30.00","$35.00","$40.00","$50.00"];
+function showFakeNotification(){const u=genRandomUser(),a=fakeActions[Math.floor(Math.random()*fakeActions.length)],am=fakeAmounts[Math.floor(Math.random()*fakeAmounts.length)],d=document.createElement('div');d.className='fake-notification';d.innerHTML=`<div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white font-black text-sm shadow-lg">💰</div><div><p class="text-xs font-bold">${u} ${a} <span class="text-emerald-600 font-black">${am}</span></p><p class="text-[8px] text-slate-500">منذ لحظات 🕐</p></div>`;document.body.appendChild(d);setTimeout(()=>{if(d.parentNode)d.parentNode.removeChild(d);},5000);}
+let fakeInt=null;
+function startFakeNotifications(){if(fakeInt)return;setTimeout(showFakeNotification,3000);fakeInt=setInterval(()=>{setTimeout(showFakeNotification,Math.random()*5000);},12000);}
+function stopFakeNotifications(){if(fakeInt){clearInterval(fakeInt);fakeInt=null;}}
 
-function showFakeNotification(){const u=generateRandomUser(),a=fakeActions[Math.floor(Math.random()*fakeActions.length)],am=fakeAmounts[Math.floor(Math.random()*fakeAmounts.length)],d=document.createElement('div');d.className='fake-notification';d.innerHTML=`<div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white font-black text-sm shadow-lg">💰</div><div><p class="text-xs font-bold">${u} ${a} <span class="text-emerald-600 font-black">${am}</span></p><p class="text-[8px] text-slate-500">منذ لحظات 🕐</p></div>`;document.body.appendChild(d);setTimeout(()=>{if(d.parentNode)d.parentNode.removeChild(d);},5000);}
-let fakeNotifInterval=null;
-function startFakeNotifications(){if(fakeNotifInterval)return;setTimeout(showFakeNotification,3000);fakeNotifInterval=setInterval(()=>{setTimeout(showFakeNotification,Math.random()*5000);},12000);}
-function stopFakeNotifications(){if(fakeNotifInterval){clearInterval(fakeNotifInterval);fakeNotifInterval=null;}}
+// ========== WITHDRAW HELPERS ==========
+function selectPaymentMethod(m, el){selectedPaymentMethod=m;document.getElementById('selected-method').value=m;document.querySelectorAll('.withdraw-card').forEach(c=>{if(c.id.startsWith('card-'))c.classList.remove('selected');});el.classList.add('selected');}
+function selectContactMethod(m, el){selectedContactMethod=m;document.querySelectorAll('#contact-telegram, #contact-whatsapp').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
 
-function selectPaymentMethod(method, element){selectedPaymentMethod=method;document.getElementById('selected-method').value=method;document.querySelectorAll('.withdraw-card').forEach(card=>{if(card.id.startsWith('card-'))card.classList.remove('selected');});element.classList.add('selected');}
-function selectContactMethod(method, element){selectedContactMethod=method;document.querySelectorAll('#contact-telegram, #contact-whatsapp').forEach(card=>{card.classList.remove('selected');});element.classList.add('selected');}
+function updateWithdrawPage(){const u=auth.currentUser;if(!u)return;db.ref('users/'+u.uid).once('value',s=>{const d=s.val();if(d)document.getElementById('withdraw-balance').innerText='$'+(d.withdrawableBalance||0).toFixed(2);});}
 
-function goToWithdrawPage(){document.getElementById('dashboard-section').classList.add('hidden');document.getElementById('withdraw-page').classList.remove('hidden');document.getElementById('admin-panel').classList.add('hidden');updateWithdrawPage();loadWithdrawHistory();}
-function goToDashboard(){document.getElementById('withdraw-page').classList.add('hidden');document.getElementById('dashboard-section').classList.remove('hidden');}
-
-function updateWithdrawPage(){const u=auth.currentUser;if(!u)return;db.ref('users/'+u.uid).once('value',snap=>{const d=snap.val();if(d){document.getElementById('withdraw-balance').innerText='$'+(d.withdrawableBalance||0).toFixed(2);}});}
-
-function loadWithdrawHistory(){const u=auth.currentUser;if(!u)return;db.ref('withdrawals').once('value',snap=>{const data=snap.val();const container=document.getElementById('withdraw-history-table');if(!data){container.innerHTML='<p class="text-[10px] text-slate-500 text-center">لا يوجد طلبات سحب بعد</p>';return;}const withdrawals=Object.keys(data).reverse().map(k=>({id:k,...data[k]})).filter(w=>w.uid===u.uid);if(withdrawals.length===0){container.innerHTML='<p class="text-[10px] text-slate-500 text-center">لا يوجد طلبات سحب بعد</p>';return;}let html='<div class="overflow-x-auto"><table class="w-full text-[10px] text-right border-collapse"><thead><tr class="text-slate-500 border-b border-white/10"><th class="p-2">التاريخ</th><th class="p-2">المبلغ</th><th class="p-2">الطريقة</th><th class="p-2">التواصل</th><th class="p-2">الحالة</th></tr></thead><tbody>';withdrawals.forEach(w=>{const date=new Date(w.timestamp).toLocaleDateString('ar-IQ');const sc=w.status==='paid'?'text-emerald-600':'text-amber-600';const st=w.status==='paid'?'✅ تم الدفع':'⏳ قيد المراجعة';html+=`<tr class="border-b border-white/5 hover:bg-white/5 transition"><td class="p-2 font-bold">${date}</td><td class="p-2 text-emerald-600 font-black">$${w.amount}</td><td class="p-2 text-blue-600 font-bold">${w.method}</td><td class="p-2 text-purple-600 font-bold">${w.contact||'-'}</td><td class="p-2 font-black ${sc}">${st}</td></tr>`;});html+='</tbody></table></div>';container.innerHTML=html;});}
-
-function signInWithGoogle(){
-    if (isLoggingIn) return;
-    isLoggingIn = true;
-    const provider = new firebase.auth.GoogleAuthProvider();
-    auth.signInWithPopup(provider).then(result => {
-        isLoggingIn = false;
-        const user = result.user;
-        db.ref('users/'+user.uid).once('value').then(snap => {
-            if(!snap.val()){
-                const params=new URLSearchParams(window.location.search);
-                const ref=params.get("r")||"";
-                const shortUID = generateShortUID();
-                const currentDate = new Date().toLocaleDateString('ar-IQ');
-                db.ref('users/'+user.uid).set({
-                    username: user.displayName || user.email.split('@')[0], email: user.email, shortUID: shortUID, joinDate: currentDate,
-                    clicks: 0, todayClicks: 0, todayBalance: 0, totalBalance: 0, withdrawableBalance: 0,
-                    lastResetDay: "", referralCount: 0, refEarnings: 0, referredBy: ref || null,
-                    lastBonusDay: "", isGoogle: true
-                });
-                if(ref){
-                    db.ref('users/'+ref).transaction(d=>{ if(d){ d.referralCount = (d.referralCount||0) + 1; } return d; });
-                    db.ref('referrals/'+ref).push(user.uid);
-                }
-            }
+function loadWithdrawHistory(){
+    const u=auth.currentUser; if(!u) return;
+    db.ref('withdrawals').once('value',snap=>{
+        const data=snap.val(); const c=document.getElementById('withdraw-history-table');
+        if(!data){c.innerHTML='<p class="text-[10px] text-slate-500 text-center">لا يوجد طلبات سحب</p>';return;}
+        const ws=Object.keys(data).reverse().map(k=>({id:k,...data[k]})).filter(w=>w.uid===u.uid);
+        if(ws.length===0){c.innerHTML='<p class="text-[10px] text-slate-500 text-center">لا يوجد طلبات سحب</p>';return;}
+        let html='<div class="overflow-x-auto"><table class="w-full text-[10px] text-right border-collapse"><thead><tr class="text-slate-500 border-b border-white/10"><th class="p-2">التاريخ</th><th class="p-2">المبلغ</th><th class="p-2">الطريقة</th><th class="p-2">الحالة</th></tr></thead><tbody>';
+        ws.forEach(w=>{
+            const dt=new Date(w.timestamp).toLocaleDateString('ar-IQ');
+            const sc=w.status==='paid'?'text-emerald-600':'text-amber-600';
+            const st=w.status==='paid'?'✅ مدفوع':'⏳ مراجعة';
+            html+=`<tr class="border-b border-white/5"><td class="p-2 font-bold">${dt}</td><td class="p-2 text-emerald-600 font-black">$${w.amount}</td><td class="p-2 text-blue-600 font-bold">${w.method}</td><td class="p-2 font-black ${sc}">${st}</td></tr>`;
         });
-    }).catch(err => {
-        isLoggingIn = false;
-        if(err.code === 'auth/cancelled-popup-request' || err.code === 'auth/popup-closed-by-user') return;
-        showNotification(err.message, "blue");
+        html+='</tbody></table></div>';
+        c.innerHTML=html;
     });
 }
-
-function signInWithEmail(){
-    const e=document.getElementById('email').value;
-    const p=document.getElementById('password').value;
-    if(!e||!p)return showNotification("يرجى إدخال البريد وكلمة المرور","blue");
-    auth.signInWithEmailAndPassword(e,p).catch(err => {
-        if(err.code === 'auth/user-not-found') {
-            auth.createUserWithEmailAndPassword(e, p).then(cred => {
-                const user = cred.user;
-                const shortUID = generateShortUID();
-                const currentDate = new Date().toLocaleDateString('ar-IQ');
-                db.ref('users/'+user.uid).set({
-                    username: e.split('@')[0], email: e, shortUID: shortUID, joinDate: currentDate,
-                    clicks: 0, todayClicks: 0, todayBalance: 0, totalBalance: 0, withdrawableBalance: 0,
-                    lastResetDay: "", referralCount: 0, refEarnings: 0, referredBy: null,
-                    lastBonusDay: "", isGoogle: false
-                });
-                showNotification("تم إنشاء الحساب وتسجيل الدخول بنجاح ✅", "green");
-            }).catch(createErr => showNotification(createErr.message, "blue"));
-        } else showNotification(err.message, "blue");
-    });
-}
-
-let bannerLink="";
-function loadBanner(){db.ref('settings/banner').on('value',snap=>{const d=snap.val();const mb=document.getElementById('moving-banner');const mt=document.getElementById('moving-banner-text');if(d&&d.text&&d.visible!==false){mb.classList.remove('hidden');mt.innerText='📢 '+d.text+' 📢';bannerLink=d.link||"";}else{mb.classList.add('hidden');}});}
-function handleBannerClick(){if(bannerLink&&bannerLink.startsWith('http'))window.open(bannerLink,'_blank');}
-function updateBanner(){const t=document.getElementById('admin-banner-text').value.trim(),l=document.getElementById('admin-banner-link').value.trim();if(!t)return showNotification("يرجى كتابة نص الإعلان","blue");db.ref('settings/banner').set({text:t,link:l||"",visible:true}).then(()=>{showNotification("تم تحديث البانر ✅","green");document.getElementById('admin-banner-text').value="";document.getElementById('admin-banner-link').value="";});}
-function toggleBanner(){db.ref('settings/banner/visible').once('value',snap=>{const c=snap.val();db.ref('settings/banner').update({visible:c===false?true:false});showNotification(c===false?'تم إظهار البانر ✅':'تم إخفاء البانر ✅','green');});}
-
-let secretTapCount=0,secretTapTimer=null;
-function handleSecretTap(){secretTapCount++;const ind=document.getElementById('secret-indicator');ind.classList.remove('hidden');ind.innerText=`🔒 ${secretTapCount}/7`;clearTimeout(secretTapTimer);secretTapTimer=setTimeout(()=>{secretTapCount=0;ind.classList.add('hidden');},3000);if(secretTapCount===7){secretTapCount=0;ind.classList.add('hidden');const u=auth.currentUser;if(u&&ADMIN_EMAILS.includes(u.email)){const p=document.getElementById('admin-panel');p.classList.toggle('hidden');if(!p.classList.contains('hidden')){loadAdminPanel();initAdminDataListeners();showNotification('🔓 تم فتح لوحة التحكم السرية','purple');}else{showNotification('🔒 تم إغلاق لوحة التحكم','blue');}}else{showNotification('⛔ ليس لديك صلاحية الوصول','blue');}}}
-
-let GLOBAL_REDIRECT_LINK="https://ucloudykyz.com/s/2126195321808887809";
-db.ref('settings/redirectLink').on('value',snap=>{if(snap.val()){GLOBAL_REDIRECT_LINK=snap.val();const d=document.getElementById('current-link-display');if(d)d.innerText="الرابط النشط: "+GLOBAL_REDIRECT_LINK;}});
-function updateGlobalLink(){const l=document.getElementById('admin-new-link').value.trim();if(!l.startsWith('http'))return showNotification("يرجى إدخال رابط صحيح يبدأ بـ http","blue");db.ref('settings').update({redirectLink:l}).then(()=>{showNotification("تم تحديث رابط التحويل بنجاح ✅","green");document.getElementById('admin-new-link').value="";});}
-
-function checkAndRedirect(){
-    const p = new URLSearchParams(window.location.search);
-    const refId = p.get("ref");
-    if(!refId) return;
-    getUserSettings(refId, (userPrice, userClicksNeeded, userCustomLink) => {
-        let finalRedirectLink = GLOBAL_REDIRECT_LINK;
-        if (userCustomLink && userCustomLink.startsWith('http')) finalRedirectLink = userCustomLink;
-        if(sessionStorage.getItem('redirecting')){window.location.replace(finalRedirectLink);return;}
-        sessionStorage.setItem('redirecting','true');
-        document.getElementById('loading-screen').classList.remove('hidden');
-        const fp = getDeviceFingerprint();
-        fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(data=>{
-            const ip = data.ip;
-            const uk = ip + '_' + fp;
-            db.ref('clicks_log/'+refId).once('value').then(snap => {
-                const log = snap.val() || {};
-                if(Object.values(log).some(e => e === uk)){window.location.replace(finalRedirectLink); return;}
-                const currentUniqueIPs = new Set();
-                Object.values(log).forEach(entry => { const ipPart = entry.split('_')[0]; currentUniqueIPs.add(ipPart); });
-                const currentUniqueCount = currentUniqueIPs.size;
-                currentUniqueIPs.add(ip);
-                const newUniqueCount = currentUniqueIPs.size;
-                const currentGroups = Math.floor(currentUniqueCount / userClicksNeeded);
-                const newGroups = Math.floor(newUniqueCount / userClicksNeeded);
-                const shouldCountEarning = (newGroups > currentGroups);
-                db.ref('clicks_log/'+refId).push(uk);
-                db.ref('users/'+refId).once('value').then(us => {
-                    const ud = us.val() || {};
-                    const com = userPrice;
-                    const today = new Date().toISOString().split('T')[0];
-                    const updates = {};
-                    updates['users/'+refId+'/clicks'] = (ud.clicks || 0) + 1;
-                    updates['users/'+refId+'/todayClicks'] = (ud.todayClicks || 0) + 1;
-                    updates['daily_log/'+refId+'/'+today+'/clicks'] = firebase.database.ServerValue.increment(1);
-                    if(shouldCountEarning){
-                        updates['users/'+refId+'/todayBalance'] = firebase.database.ServerValue.increment(com);
-                        updates['users/'+refId+'/totalBalance'] = firebase.database.ServerValue.increment(com);
-                        updates['daily_log/'+refId+'/'+today+'/earnings'] = firebase.database.ServerValue.increment(com);
-                        updates['daily_log/'+refId+'/'+today+'/clickRate'] = com;
-                        if(ud.referredBy){
-                            const refCommission = Number((com * 0.1).toFixed(3));
-                            updates['users/'+ud.referredBy+'/refEarnings'] = firebase.database.ServerValue.increment(refCommission);
-                            updates['users/'+ud.referredBy+'/todayBalance'] = firebase.database.ServerValue.increment(refCommission);
-                            updates['users/'+ud.referredBy+'/totalBalance'] = firebase.database.ServerValue.increment(refCommission);
-                            updates['daily_log/'+ud.referredBy+'/'+today+'/refEarnings'] = firebase.database.ServerValue.increment(refCommission);
-                        }
-                    }
-                    db.ref().update(updates).then(() => { window.location.replace(finalRedirectLink); });
-                }).catch(() => { window.location.replace(finalRedirectLink); });
-            }).catch(() => { window.location.replace(finalRedirectLink); });
-        }).catch(() => {
-            const uk = 'nofetch_' + fp;
-            db.ref('clicks_log/'+refId).push(uk);
-            window.location.replace(finalRedirectLink);
-        });
-    });
-}
-
-function checkDailyReset(uid){
-    const now=new Date();
-    let resetTime=new Date();
-    resetTime.setHours(3,0,0,0);
-    if(now.getHours()<3)resetTime.setDate(resetTime.getDate()-1);
-    const currentResetDay=resetTime.toDateString();
-    db.ref('users/'+uid).once('value').then(snapshot=>{
-        const freshData=snapshot.val();
-        if(!freshData)return;
-        const lastResetDay=freshData.lastResetDay||"";
-        if(lastResetDay!==currentResetDay){
-            const todayAmount=freshData.todayBalance||0;
-            const updates = { todayBalance: 0, todayClicks: 0, lastResetDay: currentResetDay };
-            if (todayAmount > 0) updates.withdrawableBalance = Number(((freshData.withdrawableBalance||0) + todayAmount).toFixed(2));
-            db.ref('users/'+uid).update(updates).catch(err => console.log("Reset Error: ", err));
-        }
-    });
-}
-
-function claimDailyBonus(){const u=auth.currentUser;if(!u)return;const today=new Date().toDateString();db.ref('users/'+u.uid+'/lastBonusDay').once('value',snap=>{if(snap.val()===today)return showNotification("لقد حصلت على مكافأتك اليومية مسبقاً ⏰","blue");const bonus=Math.floor(Math.random()*10)+1;db.ref('users/'+u.uid).update({lastBonusDay:today,todayBalance:firebase.database.ServerValue.increment(bonus/100),totalBalance:firebase.database.ServerValue.increment(bonus/100)}).then(()=>{document.getElementById('bonus-btn').classList.add('hidden');showNotification(`🎁 مبروك! ربحت ${bonus} سنت مكافأة يومية`,"green");});});}
-function showThemes(){const t=['#faf8f3','#fef6f6','#f2fbf5','#f7f4ff'],c=document.body.style.background||'#faf8f3',n=t[(t.indexOf(c)+1)%t.length];document.body.style.background=n;localStorage.setItem('theme',n);showNotification('تم تغيير الثيم ✅','purple');}
-const savedTheme=localStorage.getItem('theme');if(savedTheme)document.body.style.background=savedTheme;
-
-function showNotification(msg,type="blue"){const bg=type==='green'?'bg-emerald-600':type==='purple'?'bg-purple-600':'bg-blue-600',d=document.createElement("div");d.className=`fixed bottom-10 left-1/2 -translate-x-1/2 z-[9999] px-6 py-4 rounded-2xl text-white font-black text-sm shadow-2xl ${bg}`;d.style.color='#fff';d.innerText=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),4000);}
-function closeModalAndGoBack(){document.getElementById('withdraw-modal').classList.add('hidden');goToDashboard();}
-
-auth.onAuthStateChanged(u=>{
-    if(u){
-        document.getElementById('auth-section').classList.add('hidden');
-        document.getElementById('dashboard-section').classList.remove('hidden');
-        document.getElementById('withdraw-page').classList.add('hidden');
-        document.getElementById('nav').classList.remove('hidden');
-        startFakeNotifications();
-        loadSettings();
-        document.getElementById('short-link').value = window.location.origin + window.location.pathname + "?ref=" + u.uid;
-        document.getElementById('ref-link').value = window.location.origin + window.location.pathname + "?r=" + u.uid;
-        db.ref('users/'+u.uid).on('value',snap=>{
-            const d=snap.val();if(!d)return;
-            if(!d.shortUID) { const newUID = generateShortUID(); db.ref('users/'+u.uid).update({shortUID: newUID}); d.shortUID = newUID; }
-            if(!d.joinDate) { const currentDate = new Date().toLocaleDateString('ar-IQ'); db.ref('users/'+u.uid).update({joinDate: currentDate}); d.joinDate = currentDate; }
-            checkDailyReset(u.uid);
-            document.getElementById('welcome-msg').innerText=`أهلاً بك، ${d.username||'مروجنا'} ✨`;
-            document.getElementById('user-uid-display').innerText = '#' + (d.shortUID || '00000');
-            document.getElementById('stat-today').innerText=`$${(d.todayBalance||0).toFixed(2)}`;
-            document.getElementById('stat-total').innerText=`$${(d.totalBalance||0).toFixed(2)}`;
-            document.getElementById('stat-withdrawable').innerText=`$${(d.withdrawableBalance||0).toFixed(2)}`;
-            document.getElementById('stat-referrals').innerText=d.referralCount||0;
-            document.getElementById('stat-ref-earnings').innerText=`$${(d.refEarnings||0).toFixed(2)}`;
-            const today=new Date().toDateString();
-            if(d.lastBonusDay===today){document.getElementById('bonus-btn').classList.add('hidden');}else{document.getElementById('bonus-btn').classList.remove('hidden');}
-        });
-        renderHistory(u.uid);loadBanner();}else{
-        document.getElementById('auth-section').classList.remove('hidden');
-        document.getElementById('dashboard-section').classList.add('hidden');
-        document.getElementById('withdraw-page').classList.add('hidden');
-        document.getElementById('nav').classList.add('hidden');
-        document.getElementById('admin-panel').classList.add('hidden');
-        stopFakeNotifications();
-    }
-});
-
-function renderHistory(uid){db.ref('withdrawals').on('value',snap=>{const list=document.getElementById('user-withdraw-history'),data=snap.val();list.innerHTML="";if(!data)return;const withdrawals=Object.keys(data).reverse().map(k=>({id:k,...data[k]})).filter(w=>w.uid===uid);if(withdrawals.length===0){list.innerHTML='<p class="text-[10px] text-slate-500 text-center">لا يوجد سحوبات بعد</p>';return;}withdrawals.slice(0,5).forEach(w=>{const paid=w.status==="paid";list.innerHTML+=`<div class="glass-card p-4 rounded-2xl flex justify-between items-center border border-white/5"><div class="text-right"><p class="text-lg font-black">$${w.amount}</p><p class="text-[9px] text-slate-500 font-bold italic">${w.method} | ${w.contact||'-'}</p></div><div class="text-[10px] font-black ${paid?'text-emerald-600':'text-amber-600'}">${paid?'تم الدفع ✅':'قيد المراجعة'}</div></div>`;});});}
 
 function confirmWithdraw(){
     const amt=parseFloat(document.getElementById('w-amount').value);
     const acc=document.getElementById('w-account').value.trim();
     const con=document.getElementById('w-contact').value.trim();
-    const met=selectedPaymentMethod;
-    const contactMethod=selectedContactMethod;
-    const fullContact=contactMethod+': '+con;
-    if(!amt||amt<10)return showNotification("الحد الأدنى للسحب 10$","blue");
-    if(!acc)return showNotification("يرجى إدخال رقم الحساب أو المحفظة","blue");
-    if(!con)return showNotification("يرجى إدخال معلومات التواصل","blue");
+    if(!amt||amt<10) return showNotification("الحد الأدنى 10$","blue");
+    if(!acc) return showNotification("أدخل رقم الحساب","blue");
+    if(!con) return showNotification("أدخل معلومات التواصل","blue");
     const uRef=db.ref('users/'+auth.currentUser.uid);
     uRef.once('value',snap=>{
-        const ud = snap.val();
-        const bal = ud.withdrawableBalance || 0;
-        if(amt > bal) return showNotification("رصيدك غير كافٍ","blue");
-        const updates = {};
-        updates['users/'+auth.currentUser.uid+'/withdrawableBalance'] = Number((bal-amt).toFixed(2));
-        const newWithdrawRef = db.ref('withdrawals').push();
-        updates['withdrawals/'+newWithdrawRef.key] = {
-            uid: auth.currentUser.uid, username: ud.username, amount: amt,
-            method: met, account: acc, contact: fullContact, status: "pending", timestamp: Date.now()
+        const ud=snap.val(); const bal=ud.withdrawableBalance||0;
+        if(amt>bal) return showNotification("رصيدك غير كافٍ","blue");
+        const updates={};
+        updates['users/'+auth.currentUser.uid+'/withdrawableBalance']=Number((bal-amt).toFixed(2));
+        const nr=db.ref('withdrawals').push();
+        updates['withdrawals/'+nr.key]={
+            uid:auth.currentUser.uid, username:ud.username, amount:amt,
+            method:selectedPaymentMethod, account:acc,
+            contact:selectedContactMethod+': '+con, status:"pending", timestamp:Date.now()
         };
         db.ref().update(updates).then(()=>{
             document.getElementById('withdraw-modal').classList.remove('hidden');
             document.getElementById('w-amount').value="";
             document.getElementById('w-account').value="";
             document.getElementById('w-contact').value="";
-            updateWithdrawPage();
-            loadWithdrawHistory();
-        }).catch(err => showNotification("حدث خطأ، حاول مرة أخرى", "blue"));
+            updateWithdrawPage(); loadWithdrawHistory();
+        }).catch(()=>showNotification("حدث خطأ","blue"));
     });
 }
 
-function loadAdminPanel(){db.ref('users').on('value',snap=>{const users=snap.val()||{};let tc=0,au=0,te={name:'-',total:0},pc=0;Object.values(users).forEach(u=>{tc+=u.clicks||0;if(u.clicks>0)au++;if((u.totalBalance||0)>te.total){te={name:u.username,total:u.totalBalance};}});document.getElementById('admin-total-clicks').innerText=tc;document.getElementById('admin-active-users').innerText=au;document.getElementById('admin-top-earner').innerText=te.name+' ($'+te.total.toFixed(2)+')';db.ref('withdrawals').on('value',ws=>{const wd=ws.val()||{};pc=Object.values(wd).filter(w=>w.status==='pending').length;document.getElementById('admin-pending-count').innerText=pc;});});db.ref('withdrawals').on('value',snap=>{const cont=document.getElementById('admin-withdrawals');cont.innerHTML="";const data=snap.val();if(!data)return;Object.keys(data).reverse().forEach(key=>{const w=data[key];if(w.status==="paid")return;cont.innerHTML+=`<div class="glass-card p-4 rounded-2xl flex justify-between items-center border-r-4 border-amber-500"><div class="text-right"><h4 class="font-black">${w.username}</h4><p class="text-xs text-amber-600 font-bold">$${w.amount}</p><p class="text-[10px] text-slate-500 uppercase">${w.method} - ${w.account} | ${w.contact||'-'}</p></div><button onclick="markAsPaid('${key}')" class="bg-emerald-500 text-white px-4 py-2 rounded-xl text-[10px] font-black shadow-lg hover:bg-emerald-400 transition">إتمام</button></div>`;});});}
-function markAsPaid(id){db.ref('withdrawals/'+id).update({status:"paid"});}
-
-function copyToClipboard(elementId, successMessage, type = "blue") {
-    const inputElement = document.getElementById(elementId);
-    if (!inputElement) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(inputElement.value).then(() => showNotification(successMessage, type))
-        .catch(() => { inputElement.select(); document.execCommand("copy"); showNotification(successMessage, type); });
-    } else { inputElement.select(); document.execCommand("copy"); showNotification(successMessage, type); }
+// ========== AUTH ==========
+function signInWithGoogle(){
+    if(isLoggingIn) return; isLoggingIn=true;
+    const provider=new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).then(result=>{
+        isLoggingIn=false;
+        const user=result.user;
+        db.ref('users/'+user.uid).once('value').then(snap=>{
+            if(!snap.val()){
+                const ref=new URLSearchParams(window.location.search).get("r")||"";
+                const shortUID=Math.floor(10000+Math.random()*90000).toString();
+                const date=new Date().toLocaleDateString('ar-IQ');
+                db.ref('users/'+user.uid).set({
+                    username:user.displayName||user.email.split('@')[0], email:user.email, shortUID, joinDate:date,
+                    clicks:0, todayClicks:0, todayBalance:0, totalBalance:0, withdrawableBalance:0,
+                    lastResetDay:"", referralCount:0, refEarnings:0, referredBy:ref||null,
+                    lastBonusDay:"", isGoogle:true
+                });
+                if(ref){
+                    db.ref('users/'+ref).transaction(d=>{ if(d){ d.referralCount=(d.referralCount||0)+1; } return d; });
+                    db.ref('referrals/'+ref).push(user.uid);
+                }
+            }
+        });
+    }).catch(err=>{
+        isLoggingIn=false;
+        if(err.code==='auth/cancelled-popup-request'||err.code==='auth/popup-closed-by-user') return;
+        showNotification(err.message,"blue");
+    });
 }
 
-function copyShortLink(){ copyToClipboard("short-link", "تم نسخ الرابط التسويقي ✅", "blue"); }
-function copyReferralLink(){ copyToClipboard("ref-link", "تم نسخ رابط الإحالة ✅", "purple"); }
+function signInWithEmail(){
+    const e=document.getElementById('email').value;
+    const p=document.getElementById('password').value;
+    if(!e||!p) return showNotification("أدخل البريد وكلمة المرور","blue");
+    auth.signInWithEmailAndPassword(e,p).catch(err=>{
+        if(err.code==='auth/user-not-found'){
+            auth.createUserWithEmailAndPassword(e,p).then(cred=>{
+                const user=cred.user;
+                const shortUID=Math.floor(10000+Math.random()*90000).toString();
+                const date=new Date().toLocaleDateString('ar-IQ');
+                db.ref('users/'+user.uid).set({
+                    username:e.split('@')[0], email:e, shortUID, joinDate:date,
+                    clicks:0, todayClicks:0, todayBalance:0, totalBalance:0, withdrawableBalance:0,
+                    lastResetDay:"", referralCount:0, refEarnings:0, referredBy:null,
+                    lastBonusDay:"", isGoogle:false
+                });
+                showNotification("تم إنشاء الحساب ✅","green");
+            }).catch(ce=>showNotification(ce.message,"blue"));
+        } else showNotification(err.message,"blue");
+    });
+}
 
-function logout(){auth.signOut();document.getElementById('admin-panel').classList.add('hidden');document.getElementById('withdraw-page').classList.add('hidden');secretTapCount=0;stopFakeNotifications();}
+// ========== BANNER ==========
+let bannerLink="";
+function loadBanner(){db.ref('settings/banner').on('value',snap=>{const d=snap.val();const mb=document.getElementById('moving-banner'),mt=document.getElementById('moving-banner-text');if(d&&d.text&&d.visible!==false){mb.classList.remove('hidden');mt.innerText='📢 '+d.text+' 📢';bannerLink=d.link||"";}else{mb.classList.add('hidden');}});}
+function handleBannerClick(){if(bannerLink&&bannerLink.startsWith('http'))window.open(bannerLink,'_blank');}
+function updateBanner(){const t=document.getElementById('admin-banner-text').value.trim(),l=document.getElementById('admin-banner-link').value.trim();if(!t)return showNotification("اكتب النص","blue");db.ref('settings/banner').set({text:t,link:l||"",visible:true}).then(()=>{showNotification("تم التحديث ✅","green");document.getElementById('admin-banner-text').value="";document.getElementById('admin-banner-link').value="";});}
+function toggleBanner(){db.ref('settings/banner/visible').once('value',snap=>{const c=snap.val();db.ref('settings/banner').update({visible:c===false?true:false});showNotification(c===false?'تم الإظهار ✅':'تم الإخفاء ✅','green');});}
+
+// ========== SECRET TAP (7x on logo) ==========
+let secretTapCount=0, secretTimer=null;
+function handleSecretTap(){
+    secretTapCount++;
+    const ind=document.getElementById('secret-indicator');
+    ind.classList.remove('hidden');
+    ind.innerText=`🔒 ${secretTapCount}/7`;
+    clearTimeout(secretTimer);
+    secretTimer=setTimeout(()=>{secretTapCount=0;ind.classList.add('hidden');},3000);
+    if(secretTapCount===7){
+        secretTapCount=0;ind.classList.add('hidden');
+        const u=auth.currentUser;
+        if(u && ADMIN_EMAILS.includes(u.email)){ toggleAdminPanel(true); }
+        else showNotification('⛔ ليس لديك صلاحية',"blue");
+    }
+}
+function toggleAdminPanel(force){
+    const p=document.getElementById('admin-panel');
+    const open = force===true ? false : !p.classList.contains('hidden');
+    if(open){p.classList.add('hidden');showNotification('🔒 تم الإغلاق',"blue");}
+    else {p.classList.remove('hidden');loadAdminPanel();initAdminDataListeners();showNotification('🔓 لوحة الأدمن',"purple");window.scrollTo(0,0);}
+}
+
+// ========== GLOBAL LINK ==========
+let GLOBAL_REDIRECT_LINK="https://ucloudykyz.com/s/2126195321808887809";
+db.ref('settings/redirectLink').on('value',snap=>{if(snap.val()){GLOBAL_REDIRECT_LINK=snap.val();const d=document.getElementById('current-link-display');if(d)d.innerText="الرابط النشط: "+GLOBAL_REDIRECT_LINK;}});
+function updateGlobalLink(){const l=document.getElementById('admin-new-link').value.trim();if(!l.startsWith('http'))return showNotification("رابط غير صحيح","blue");db.ref('settings').update({redirectLink:l}).then(()=>{showNotification("تم التحديث ✅","green");document.getElementById('admin-new-link').value="";});}
+
+// ========== REDIRECT LOGIC ==========
+function checkAndRedirect(){
+    const refId=new URLSearchParams(window.location.search).get("ref");
+    if(!refId) return;
+    getUserSettings(refId,(price,clicks,customLink)=>{
+        let finalLink=GLOBAL_REDIRECT_LINK;
+        if(customLink&&customLink.startsWith('http')) finalLink=customLink;
+        if(sessionStorage.getItem('redirecting')){window.location.replace(finalLink);return;}
+        sessionStorage.setItem('redirecting','true');
+        document.getElementById('loading-screen').classList.remove('hidden');
+        const fp=getDeviceFingerprint();
+        fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(data=>{
+            const ip=data.ip, uk=ip+'_'+fp;
+            db.ref('clicks_log/'+refId).once('value').then(snap=>{
+                const log=snap.val()||{};
+                if(Object.values(log).some(e=>e===uk)){window.location.replace(finalLink);return;}
+                const ips=new Set();
+                Object.values(log).forEach(e=>ips.add(e.split('_')[0]));
+                const cc=ips.size; ips.add(ip); const nc=ips.size;
+                const cg=Math.floor(cc/clicks), ng=Math.floor(nc/clicks);
+                const earn=(ng>cg);
+                db.ref('clicks_log/'+refId).push(uk);
+                db.ref('users/'+refId).once('value').then(us=>{
+                    const ud=us.val()||{}; const com=price;
+                    const today=new Date().toISOString().split('T')[0];
+                    const u={};
+                    u['users/'+refId+'/clicks']=(ud.clicks||0)+1;
+                    u['users/'+refId+'/todayClicks']=(ud.todayClicks||0)+1;
+                    u['daily_log/'+refId+'/'+today+'/clicks']=firebase.database.ServerValue.increment(1);
+                    if(earn){
+                        u['users/'+refId+'/todayBalance']=firebase.database.ServerValue.increment(com);
+                        u['users/'+refId+'/totalBalance']=firebase.database.ServerValue.increment(com);
+                        u['daily_log/'+refId+'/'+today+'/earnings']=firebase.database.ServerValue.increment(com);
+                        u['daily_log/'+refId+'/'+today+'/clickRate']=com;
+                        if(ud.referredBy){
+                            const rc=Number((com*0.1).toFixed(3));
+                            u['users/'+ud.referredBy+'/refEarnings']=firebase.database.ServerValue.increment(rc);
+                            u['users/'+ud.referredBy+'/todayBalance']=firebase.database.ServerValue.increment(rc);
+                            u['users/'+ud.referredBy+'/totalBalance']=firebase.database.ServerValue.increment(rc);
+                            u['daily_log/'+ud.referredBy+'/'+today+'/refEarnings']=firebase.database.ServerValue.increment(rc);
+                        }
+                    }
+                    db.ref().update(u).then(()=>window.location.replace(finalLink));
+                }).catch(()=>window.location.replace(finalLink));
+            }).catch(()=>window.location.replace(finalLink));
+        }).catch(()=>{
+            db.ref('clicks_log/'+refId).push('nofetch_'+fp);
+            window.location.replace(finalLink);
+        });
+    });
+}
+
+// ========== DAILY RESET ==========
+function checkDailyReset(uid){
+    const now=new Date(); let rt=new Date(); rt.setHours(3,0,0,0);
+    if(now.getHours()<3) rt.setDate(rt.getDate()-1);
+    const crd=rt.toDateString();
+    db.ref('users/'+uid).once('value').then(snap=>{
+        const d=snap.val(); if(!d) return;
+        if((d.lastResetDay||"")!==crd){
+            const ta=d.todayBalance||0;
+            const u={ todayBalance:0, todayClicks:0, lastResetDay:crd };
+            if(ta>0) u.withdrawableBalance=Number(((d.withdrawableBalance||0)+ta).toFixed(2));
+            db.ref('users/'+uid).update(u);
+        }
+    });
+}
+
+// ========== BONUS ==========
+function claimDailyBonus(){
+    const u=auth.currentUser; if(!u) return;
+    const today=new Date().toDateString();
+    db.ref('users/'+u.uid+'/lastBonusDay').once('value',snap=>{
+        if(snap.val()===today) return showNotification("حصلت على مكافأتك اليوم ⏰","blue");
+        const b=Math.floor(Math.random()*10)+1;
+        db.ref('users/'+u.uid).update({
+            lastBonusDay:today,
+            todayBalance:firebase.database.ServerValue.increment(b/100),
+            totalBalance:firebase.database.ServerValue.increment(b/100)
+        }).then(()=>{
+            document.getElementById('bonus-btn').classList.add('hidden');
+            showNotification(`🎁 ربحت ${b} سنت!`,"green");
+        });
+    });
+}
+
+// ========== NOTIFICATIONS ==========
+function showNotification(msg,type="blue"){
+    const bg=type==='green'?'bg-emerald-600':type==='purple'?'bg-purple-600':'bg-blue-600';
+    const d=document.createElement("div");
+    d.className=`fixed bottom-32 left-1/2 -translate-x-1/2 z-[9999] px-6 py-4 rounded-2xl text-white font-black text-sm shadow-2xl ${bg}`;
+    d.style.color='#fff';
+    d.innerText=msg;
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),4000);
+}
+
+// ========== COPY ==========
+function copyToClipboard(id, msg, type){
+    const el=document.getElementById(id); if(!el) return;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(el.value).then(()=>showNotification(msg,type))
+        .catch(()=>{el.select();document.execCommand("copy");showNotification(msg,type);});
+    } else {el.select();document.execCommand("copy");showNotification(msg,type);}
+}
+function copyShortLink(){copyToClipboard("short-link","تم نسخ الرابط ✅","blue");}
+function copyReferralLink(){copyToClipboard("ref-link","تم نسخ رابط الإحالة ✅","purple");}
+
+// ========== ADMIN PANEL DATA ==========
+function loadAdminPanel(){
+    db.ref('users').on('value',snap=>{
+        const users=snap.val()||{};
+        let tc=0,au=0,te={name:'-',total:0};
+        Object.values(users).forEach(u=>{
+            tc+=u.clicks||0;
+            if(u.clicks>0) au++;
+            if((u.totalBalance||0)>te.total) te={name:u.username,total:u.totalBalance};
+        });
+        document.getElementById('admin-total-clicks').innerText=tc;
+        document.getElementById('admin-active-users').innerText=au;
+        document.getElementById('admin-top-earner').innerText=te.name+' ($'+te.total.toFixed(2)+')';
+        db.ref('withdrawals').on('value',ws=>{
+            const wd=ws.val()||{};
+            document.getElementById('admin-pending-count').innerText=Object.values(wd).filter(w=>w.status==='pending').length;
+        });
+    });
+    db.ref('withdrawals').on('value',snap=>{
+        const c=document.getElementById('admin-withdrawals');
+        c.innerHTML="";
+        const data=snap.val(); if(!data) return;
+        Object.keys(data).reverse().forEach(key=>{
+            const w=data[key]; if(w.status==="paid") return;
+            c.innerHTML+=`<div class="glass-card p-4 rounded-2xl flex justify-between items-center border-r-4 border-amber-500">
+                <div class="text-right">
+                    <h4 class="font-black">${w.username}</h4>
+                    <p class="text-xs text-amber-600 font-bold">$${w.amount}</p>
+                    <p class="text-[10px] text-slate-500 uppercase">${w.method} - ${w.account} | ${w.contact||'-'}</p>
+                </div>
+                <button onclick="markAsPaid('${key}')" class="bg-emerald-500 text-white px-4 py-2 rounded-xl text-[10px] font-black">إتمام</button>
+            </div>`;
+        });
+    });
+}
+function markAsPaid(id){db.ref('withdrawals/'+id).update({status:"paid"});}
+
+// ========== CLOSE MODAL ==========
+function closeModalAndGoBack(){
+    document.getElementById('withdraw-modal').classList.add('hidden');
+    switchPage('home');
+}
+
+// ========== LOGOUT ==========
+function logout(){
+    auth.signOut();
+    document.getElementById('admin-panel').classList.add('hidden');
+    secretTapCount=0;
+    stopFakeNotifications();
+}
+
+// ========== AUTH STATE ==========
+auth.onAuthStateChanged(u=>{
+    if(u){
+        document.getElementById('auth-section').classList.add('hidden');
+        document.getElementById('main-content').classList.remove('hidden');
+        document.getElementById('nav-top').classList.remove('hidden');
+        document.getElementById('nav-bottom').classList.remove('hidden');
+        startFakeNotifications();
+        loadSettings();
+
+        document.getElementById('short-link').value = window.location.origin + window.location.pathname + "?ref=" + u.uid;
+        document.getElementById('ref-link').value = window.location.origin + window.location.pathname + "?r=" + u.uid;
+
+        db.ref('users/'+u.uid).on('value',snap=>{
+            const d=snap.val(); if(!d) return;
+            if(!d.shortUID){const id=Math.floor(10000+Math.random()*90000).toString();db.ref('users/'+u.uid).update({shortUID:id});d.shortUID=id;}
+            if(!d.joinDate){const dt=new Date().toLocaleDateString('ar-IQ');db.ref('users/'+u.uid).update({joinDate:dt});d.joinDate=dt;}
+            checkDailyReset(u.uid);
+            document.getElementById('welcome-msg').innerText=`أهلاً ${d.username||'مروجنا'} ✨`;
+            document.getElementById('user-uid-display').innerText = '#' + (d.shortUID || '00000');
+            document.getElementById('stat-today').innerText=`$${(d.todayBalance||0).toFixed(2)}`;
+            document.getElementById('stat-total').innerText=`$${(d.totalBalance||0).toFixed(2)}`;
+            document.getElementById('stat-withdrawable').innerText=`$${(d.withdrawableBalance||0).toFixed(2)}`;
+            document.getElementById('stat-referrals').innerText=d.referralCount||0;
+            document.getElementById('stat-ref-earnings').innerText=`$${(d.refEarnings||0).toFixed(2)}`;
+            // Promote page values
+            document.getElementById('promo-today-clicks').innerText = d.todayClicks || 0;
+            document.getElementById('promo-total-clicks').innerText = d.clicks || 0;
+            document.getElementById('promo-today-earn').innerText = '$' + (d.todayBalance || 0).toFixed(2);
+            document.getElementById('promo-total-earn').innerText = '$' + (d.totalBalance || 0).toFixed(2);
+
+            const today=new Date().toDateString();
+            const btn=document.getElementById('bonus-btn');
+            if(d.lastBonusDay===today) btn.classList.add('hidden');
+            else btn.classList.remove('hidden');
+        });
+
+        loadBanner();
+        switchPage('home');
+    } else {
+        document.getElementById('auth-section').classList.remove('hidden');
+        document.getElementById('main-content').classList.add('hidden');
+        document.getElementById('nav-top').classList.add('hidden');
+        document.getElementById('nav-bottom').classList.add('hidden');
+        document.getElementById('admin-panel').classList.add('hidden');
+        if(dailyLogListener) { dailyLogListener.off(); dailyLogListener=null; }
+        if(referralsListener) { referralsListener.off(); referralsListener=null; }
+        stopFakeNotifications();
+    }
+});
 
 checkAndRedirect();
 </script>
