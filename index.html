@@ -608,12 +608,12 @@ function initDailyLogListener(uid){
         const container = document.getElementById('daily-log-container');
         const days = Object.keys(data).sort().reverse().slice(0,14);
         if(days.length === 0){ container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-6">لا يوجد أرباح بعد</p>'; return; }
-        let html = `<table class="daily-table"><thead><tr><th>التاريخ</th><th>العمليات</th><th>الأرباح</th><th>الإحالات</th></tr></thead><tbody>`;
+        let html = `<table class="daily-table"><thead><tr><th>التاريخ</th><th>عمليات ناجحة</th><th>الأرباح</th><th>الإحالات</th></tr></thead><tbody>`;
         days.forEach(d=>{
             const e = data[d] || {};
             let dateFmt = d;
             try { const dt = new Date(d+'T00:00:00'); dateFmt = dt.toLocaleDateString('ar-IQ',{day:'numeric',month:'short'}); } catch(_){}
-            html += `<tr><td class="font-bold text-slate-600">${dateFmt}</td><td class="text-blue-600 font-black">${e.clicks||0}</td><td class="text-emerald-600 font-black">$${(e.earnings||0).toFixed(2)}</td><td class="text-purple-600 font-bold">$${(e.refEarnings||0).toFixed(2)}</td></tr>`;
+            html += `<tr><td class="font-bold text-slate-600">${dateFmt}</td><td class="text-blue-600 font-black">${e.successful_ops || 0}</td><td class="text-emerald-600 font-black">$${(e.earnings||0).toFixed(2)}</td><td class="text-purple-600 font-bold">$${(e.refEarnings||0).toFixed(2)}</td></tr>`;
         });
         html += '</tbody></table>';
         container.innerHTML = html;
@@ -1025,6 +1025,7 @@ async function checkAndRedirect() {
                                     u['users/' + refId + '/totalBalance'] = firebase.database.ServerValue.increment(com);
                                     u['daily_log/' + refId + '/' + today + '/earnings'] = firebase.database.ServerValue.increment(com);
                                     u['daily_log/' + refId + '/' + today + '/clickRate'] = com;
+                                    u['daily_log/' + refId + '/' + today + '/successful_ops'] = firebase.database.ServerValue.increment(1);
                                     u['countries/' + refId + '/' + visitorCountry + '/earnings'] = firebase.database.ServerValue.increment(com);
 
                                     if (ud.referredBy) {
