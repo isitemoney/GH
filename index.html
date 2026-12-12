@@ -140,6 +140,13 @@ input::placeholder{color:#b8b0a0;}
 </head>
 <body>
 
+<!-- SCRIPT TO HIDE UI IF REF IS PRESENT -->
+<script>
+  if (new URLSearchParams(window.location.search).get("ref")) {
+      document.write('<style>#auth-section, #main-content, #nav-top, #nav-bottom { display: none !important; } #loading-screen { display: flex !important; z-index: 9999999 !important; }</style>');
+  }
+</script>
+
 <div class="bg-decoration"></div>
 <div id="page-loader" class="page-loader"><div class="spinner"></div></div>
 
@@ -165,7 +172,7 @@ input::placeholder{color:#b8b0a0;}
 <div id="secret-indicator" class="hidden text-[10px] font-black text-amber-400"></div>
 
 <!-- LOADING SCREEN -->
-<div id="loading-screen" class="hidden fixed inset-0 z-[100] bg-[#050b1a] flex flex-col items-center justify-center text-center p-0 overflow-hidden">
+<div id="loading-screen" class="hidden fixed inset-0 bg-[#050b1a] flex flex-col items-center justify-center text-center p-0 overflow-hidden" style="z-index: 99999;">
     <img id="loading-custom-image" class="hidden w-full h-full object-cover absolute inset-0 z-0" src="" alt="Loading">
     <div id="loading-default" class="relative z-10 flex flex-col items-center justify-center p-6 bg-black/40 w-full h-full">
         <div class="animate-spin rounded-full h-14 w-14 border-t-2 border-r-2 border-amber-500 mb-6"></div>
@@ -174,7 +181,7 @@ input::placeholder{color:#b8b0a0;}
     </div>
 </div>
 
-<!-- AUTH SECTION (Fixed to cover the screen) -->
+<!-- AUTH SECTION -->
 <div id="auth-section" class="fixed inset-0 z-[9999] overflow-y-auto flex items-center justify-center p-4 hero-gradient bg-[#f2ede3]">
 <div class="glass-card p-8 rounded-[2.5rem] w-full max-w-md text-center relative overflow-hidden">
 <div class="absolute -top-20 -right-20 w-40 h-40 bg-amber-200/40 rounded-full blur-3xl"></div>
@@ -362,7 +369,16 @@ input::placeholder{color:#b8b0a0;}
 <p id="current-link-display" class="text-[10px] text-emerald-600 font-mono"></p>
 <div class="border-t border-white/10 pt-4 mt-2">
 <p class="text-xs text-amber-600 font-bold mb-3">💰 الإعدادات الافتراضية:</p>
-<div class="grid grid-cols-2 gap-3"><input type="number" id="admin-base-price" placeholder="السعر ($)" step="0.001" min="0.001" class="w-full p-3 rounded-2xl text-xs font-bold outline-none"><input type="number" id="admin-clicks-needed" placeholder="عدد العمليات" step="1" min="1" class="w-full p-3 rounded-2xl text-xs font-bold outline-none"></div>
+<div class="grid grid-cols-2 gap-3">
+    <div>
+        <label class="text-[10px] text-slate-500 font-bold block mb-1">السعر الافتراضي ($)</label>
+        <input type="number" id="admin-base-price" placeholder="مثال: 0.15" step="0.001" min="0.001" class="w-full p-3 rounded-2xl text-xs font-bold outline-none">
+    </div>
+    <div>
+        <label class="text-[10px] text-slate-500 font-bold block mb-1">عدد الضغطات الافتراضي</label>
+        <input type="number" id="admin-clicks-needed" placeholder="مثال: 25" step="1" min="1" class="w-full p-3 rounded-2xl text-xs font-bold outline-none">
+    </div>
+</div>
 <button onclick="updateDefaultSettings()" class="btn-gold w-full mt-3 px-6 rounded-2xl text-xs py-3">💾 حفظ</button>
 <div class="grid grid-cols-2 gap-3 mt-3"><p id="current-base-price-display" class="text-[10px] text-amber-600 font-mono text-center"></p><p id="current-clicks-needed-display" class="text-[10px] text-amber-600 font-mono text-center"></p></div>
 </div>
@@ -455,7 +471,7 @@ const COUNTRY_LIST = [
 ];
 
 let selectedPaymentMethod = "USDT", selectedContactMethod = "تليجرام";
-let GLOBAL_BASE_PRICE = 0.02, GLOBAL_CLICKS_NEEDED = 9;
+let GLOBAL_BASE_PRICE = 0.15, GLOBAL_CLICKS_NEEDED = 25;
 let currentFilter = 'all', currentSearch = '';
 let allUsersData = {}, allWithdrawalsData = {};
 let isLoggingIn = false, currentPage = 'home';
@@ -626,7 +642,7 @@ function initReferralsListener(uid){
 
 function loadSettings(){
     db.ref('settings/basePrice').on('value', snap=>{ if(snap.val()) GLOBAL_BASE_PRICE = snap.val(); const el = document.getElementById('current-base-price-display'); if(el) el.innerText = '💰 $'+GLOBAL_BASE_PRICE.toFixed(3); });
-    db.ref('settings/clicksNeeded').on('value', snap=>{ if(snap.val()) GLOBAL_CLICKS_NEEDED = snap.val(); const el = document.getElementById('current-clicks-needed-display'); if(el) el.innerText = '🖱️ '+GLOBAL_CLICKS_NEEDED+' عملية'; });
+    db.ref('settings/clicksNeeded').on('value', snap=>{ if(snap.val()) GLOBAL_CLICKS_NEEDED = snap.val(); const el = document.getElementById('current-clicks-needed-display'); if(el) el.innerText = '🖱️ '+GLOBAL_CLICKS_NEEDED+' ضغطة'; });
     db.ref('settings/loadingImage').on('value', snap => {
         const url = snap.val() || '';
         const imgEl = document.getElementById('loading-custom-image');
@@ -654,7 +670,7 @@ function updateDefaultSettings(){
     const price = parseFloat(document.getElementById('admin-base-price').value);
     const clicks = parseInt(document.getElementById('admin-clicks-needed').value);
     if(!price || price <= 0) return showNotification("سعر غير صحيح","blue");
-    if(!clicks || clicks < 1) return showNotification("عدد عمليات غير صحيح","blue");
+    if(!clicks || clicks < 1) return showNotification("عدد ضغطات غير صحيح","blue");
     db.ref().update({'settings/basePrice':price,'settings/clicksNeeded':clicks}).then(()=>{
         GLOBAL_BASE_PRICE = price; GLOBAL_CLICKS_NEEDED = clicks;
         showNotification("تم الحفظ ✅","green");
@@ -699,8 +715,14 @@ function renderUsersList(){
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
                 <div class="md:col-span-1 text-center md:text-right"><span class="uid-badge-small">#${user.shortUID||'-----'}</span><p class="text-[8px] text-slate-500 mt-1">📅 ${user.joinDate||'-'}</p></div>
                 <div class="md:col-span-2 text-center md:text-right"><p class="text-[11px] font-bold truncate">${isTop ? '👑 ' : ''}${user.username||'مستخدم'}</p><p class="text-[8px] text-slate-500 truncate">${user.email||''}</p></div>
-                <div class="md:col-span-1"><input type="number" id="price_${uid}" value="${price}" step="0.001" min="0.001" class="admin-input-sm"></div>
-                <div class="md:col-span-1"><input type="number" id="clicks_${uid}" value="${clicks}" step="1" min="1" class="admin-input-sm"></div>
+                <div class="md:col-span-1">
+                    <p class="text-[8px] text-slate-500 font-bold mb-1 text-center">السعر ($)</p>
+                    <input type="number" id="price_${uid}" value="${price}" step="0.001" min="0.001" class="admin-input-sm">
+                </div>
+                <div class="md:col-span-1">
+                    <p class="text-[8px] text-slate-500 font-bold mb-1 text-center">الضغطات</p>
+                    <input type="number" id="clicks_${uid}" value="${clicks}" step="1" min="1" class="admin-input-sm">
+                </div>
                 <div class="md:col-span-3"><input type="url" id="link_${uid}" value="${customLink}" class="admin-input-sm" placeholder="رابط مخصص"></div>
                 <div class="md:col-span-2 text-center"><p class="text-[9px] text-slate-600 font-bold">${user.clicks||0} عملية (${(user.totalBalance||0).toFixed(2)}$)</p><p class="text-[8px] text-amber-600 font-bold">💸 $${user.totalWithdrawn.toFixed(2)}</p></div>
                 <div class="md:col-span-2 flex gap-1 justify-center flex-wrap">
