@@ -159,10 +159,14 @@ input::placeholder{color:#b8b0a0;}
 
 <div id="secret-indicator" class="hidden text-[10px] font-black text-amber-400"></div>
 
-<div id="loading-screen" class="hidden fixed inset-0 z-[100] bg-[#050b1a]/95 backdrop-blur-lg flex flex-col items-center justify-center text-center p-6">
-<div class="animate-spin rounded-full h-14 w-14 border-t-2 border-r-2 border-amber-500 mb-6"></div>
-<p class="text-amber-600 font-black text-lg">جاري تحويلك...</p>
-<p class="text-slate-500 text-xs mt-2">ثواني فقط ⏳</p>
+<!-- LOADING SCREEN -->
+<div id="loading-screen" class="hidden fixed inset-0 z-[100] bg-[#050b1a] flex flex-col items-center justify-center text-center p-0 overflow-hidden">
+    <img id="loading-custom-image" class="hidden w-full h-full object-cover absolute inset-0 z-0" src="" alt="Loading">
+    <div id="loading-default" class="relative z-10 flex flex-col items-center justify-center p-6 bg-black/40 w-full h-full">
+        <div class="animate-spin rounded-full h-14 w-14 border-t-2 border-r-2 border-amber-500 mb-6"></div>
+        <p class="text-amber-500 font-black text-lg">جاري تحويلك...</p>
+        <p class="text-slate-300 text-xs mt-2">ثواني فقط ⏳</p>
+    </div>
 </div>
 
 <!-- AUTH -->
@@ -287,6 +291,17 @@ input::placeholder{color:#b8b0a0;}
 </div>
 </div>
 
+<div class="glass-card p-6 rounded-[2rem] border border-pink-500/30">
+<h2 class="text-xl font-black text-pink-600 mb-4 italic uppercase">🖼️ صورة شاشة التحميل</h2>
+<div class="flex flex-col gap-4">
+    <p class="text-xs text-slate-500 font-bold">ضع رابط صورة متحركة (GIF) أو صورة عادية. (اتركه فارغاً لاستخدام الشاشة الافتراضية).</p>
+    <div class="flex gap-2">
+        <input type="url" id="admin-loading-image" placeholder="https://example.com/image.gif" class="w-full p-4 rounded-2xl text-xs font-bold outline-none">
+        <button onclick="updateLoadingImage()" class="btn-primary px-6 rounded-2xl text-xs">تحديث</button>
+    </div>
+</div>
+</div>
+
 <div class="glass-card p-6 rounded-[2rem] border border-blue-500/30">
 <h2 class="text-xl font-black text-blue-600 mb-4 italic uppercase">⚙️ إدارة الروابط</h2>
 <div class="flex flex-col gap-4">
@@ -359,7 +374,7 @@ input::placeholder{color:#b8b0a0;}
 </div>
 
 <script>
-// ========== Firebase (تم تحديث القاعدة الجديدة) ==========
+// ========== Firebase ==========
 const firebaseConfig = {
   apiKey: "AIzaSyCsyuSU5Gc1a5djiP2-h6k_BR11MAMK9v4",
   authDomain: "edit-new.firebaseapp.com",
@@ -368,7 +383,7 @@ const firebaseConfig = {
   messagingSenderId: "1097661218666",
   appId: "1:1097661218666:web:a349bf0051ec2a84f06f13",
   measurementId: "G-RD9MB4XWB0",
-  databaseURL: "https://edit-new-default-rtdb.firebaseio.com" // تأكد من هذا الرابط في Firebase
+  databaseURL: "https://edit-new-default-rtdb.firebaseio.com" 
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
@@ -377,7 +392,6 @@ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e=>console.log(e
 
 const ADMIN_EMAILS = ["xxetali46@gmail.com", "xxetali47@gmail.com"];
 
-// ========== Country List ==========
 const COUNTRY_LIST = [
 {code:'IQ',name:'العراق'},{code:'SA',name:'السعودية'},{code:'AE',name:'الإمارات'},{code:'KW',name:'الكويت'},
 {code:'QA',name:'قطر'},{code:'BH',name:'البحرين'},{code:'OM',name:'عمان'},{code:'JO',name:'الأردن'},
@@ -387,7 +401,6 @@ const COUNTRY_LIST = [
 {code:'US',name:'أمريكا'},{code:'GB',name:'بريطانيا'},{code:'DE',name:'ألمانيا'},{code:'FR',name:'فرنسا'}
 ];
 
-// ========== State ==========
 let selectedPaymentMethod = "زين كاش", selectedContactMethod = "تليجرام";
 let GLOBAL_BASE_PRICE = 0.02, GLOBAL_CLICKS_NEEDED = 9;
 let currentFilter = 'all', currentSearch = '';
@@ -396,9 +409,7 @@ let isLoggingIn = false, currentPage = 'home';
 let dailyLogListener = null, referralsListener = null;
 let bannerText = '', bannerLink = '';
 let notifIndex = 0, notifIntervalId = null, notifRefreshId = null, notifQueue = [], realNotifs = {};
-let countrySettingsGlobal = {};
 
-// ========== Helpers ==========
 function maskName(name){ if(!name || name.length<3) return name||'???'; return name[0]+'*'.repeat(Math.max(2,name.length-2))+name[name.length-1]; }
 function maskCountry(name){ if(!name || name.length<3) return name||'???'; return name[0]+'*'.repeat(Math.max(2,name.length-2))+name[name.length-1]; }
 function countryFlag(code){ if(!code || code.length!==2) return '🌍'; return code.toUpperCase().replace(/./g,c=>String.fromCodePoint(c.charCodeAt(0)+127397)); }
@@ -442,10 +453,17 @@ function switchPage(name){
     }, 200);
 }
 
-// ========== Notifications ==========
+// ================= NOTIFICATIONS =================
 function genRandomUser(){const l='abcdefghijklmnopqrstuvwxyz',n='0123456789';let nm='';for(let i=0;i<Math.floor(Math.random()*6)+4;i++)nm+=l.charAt(Math.floor(Math.random()*l.length));for(let i=0;i<Math.floor(Math.random()*4)+2;i++)nm+=n.charAt(Math.floor(Math.random()*n.length));return nm;}
 const fakeActions=["ربح","حقق","كسب","جمع"], fakeAmounts=["$7.25","$10.00","$12.50","$15.00","$20.00","$25.00","$8.30","$11.20","$13.80","$16.50","$18.00","$22.00","$27.50","$30.00"];
-function makeFakeNotif(){ const u=genRandomUser(), a=fakeActions[Math.floor(Math.random()*fakeActions.length)], am=fakeAmounts[Math.floor(Math.random()*fakeAmounts.length)]; return {type:'fake', html:`<span class="notif-name">${u}</span> ${a} <span class="notif-amount">${am}</span>`}; }
+
+function makeFakeNotif(){ 
+    const rawName = genRandomUser(); 
+    const masked = maskName(rawName); // تم إضافة هذا السطر لإخفاء الاسم
+    const a=fakeActions[Math.floor(Math.random()*fakeActions.length)], 
+          am=fakeAmounts[Math.floor(Math.random()*fakeAmounts.length)]; 
+    return {type:'fake', html:`<span class="notif-name">${masked}</span> ${a} <span class="notif-amount">${am}</span>`}; 
+}
 
 async function loadRealNotifs(){
     try {
@@ -496,7 +514,7 @@ function stopNotifStrip(){
     const strip = document.getElementById('notif-strip'); if(strip) strip.classList.add('hidden');
 }
 
-// ========== Daily Reset (احتياطي من المتصفح) ==========
+// ========== باقي الكود ==========
 function getResetDayString(){
     const now = new Date();
     let rt = new Date(); rt.setHours(3,0,0,0);
@@ -516,7 +534,6 @@ function checkDailyReset(uid){
     });
 }
 
-// ========== Daily Log ==========
 function initDailyLogListener(uid){
     if(dailyLogListener) dailyLogListener.off();
     dailyLogListener = db.ref('daily_log/'+uid);
@@ -557,10 +574,31 @@ function initReferralsListener(uid){
     });
 }
 
-// ========== Settings ==========
 function loadSettings(){
     db.ref('settings/basePrice').on('value', snap=>{ if(snap.val()) GLOBAL_BASE_PRICE = snap.val(); const el = document.getElementById('current-base-price-display'); if(el) el.innerText = '💰 $'+GLOBAL_BASE_PRICE.toFixed(3); });
     db.ref('settings/clicksNeeded').on('value', snap=>{ if(snap.val()) GLOBAL_CLICKS_NEEDED = snap.val(); const el = document.getElementById('current-clicks-needed-display'); if(el) el.innerText = '🖱️ '+GLOBAL_CLICKS_NEEDED+' عملية'; });
+    db.ref('settings/loadingImage').on('value', snap => {
+        const url = snap.val() || '';
+        const imgEl = document.getElementById('loading-custom-image');
+        const defaultEl = document.getElementById('loading-default');
+        const adminInput = document.getElementById('admin-loading-image');
+        if (adminInput) adminInput.value = url;
+        if (url) {
+            imgEl.src = url;
+            imgEl.classList.remove('hidden');
+            defaultEl.classList.add('hidden');
+        } else {
+            imgEl.src = '';
+            imgEl.classList.add('hidden');
+            defaultEl.classList.remove('hidden');
+        }
+    });
+}
+function updateLoadingImage() {
+    const url = document.getElementById('admin-loading-image').value.trim();
+    db.ref('settings/loadingImage').set(url || null).then(() => {
+        showNotification("تم تحديث صورة التحميل ✅", "green");
+    });
 }
 function updateDefaultSettings(){
     const price = parseFloat(document.getElementById('admin-base-price').value);
@@ -574,11 +612,9 @@ function updateDefaultSettings(){
     });
 }
 
-// ========== Search Users ==========
 function searchUsers(){ currentSearch = document.getElementById('admin-search-uid').value.trim().toLowerCase(); renderUsersList(); }
 function clearUserSearch(){ currentSearch = ''; document.getElementById('admin-search-uid').value = ''; renderUsersList(); }
 
-// ========== Admin Data ==========
 function initAdminDataListeners(){
     db.ref('users').on('value', snap=>{ allUsersData = snap.val() || {}; renderUsersList(); });
     db.ref('withdrawals').on('value', snap=>{ allWithdrawalsData = snap.val() || {}; renderUsersList(); });
@@ -630,7 +666,6 @@ function renderUsersList(){
     container.innerHTML = html;
 }
 
-// ========== Show User Countries (TOP 5 + SETTINGS) ==========
 async function showUserCountries(uid) {
     const container = document.getElementById('user-countries-' + uid);
     if (!container) return;
@@ -686,7 +721,6 @@ async function showUserCountries(uid) {
         html += '</div>';
         container.innerHTML = html;
     } catch(e) {
-        console.error(e);
         container.innerHTML = '<p class="text-[10px] text-red-500 text-center py-3">خطأ في التحميل</p>';
     }
 }
@@ -719,7 +753,6 @@ function deleteUserAccount(uid, name){
     }
 }
 
-// ========== Withdraw Helpers ==========
 function selectPaymentMethod(m, el){selectedPaymentMethod=m;document.getElementById('selected-method').value=m;document.querySelectorAll('.withdraw-card').forEach(c=>{if(c.id.startsWith('card-'))c.classList.remove('selected');});el.classList.add('selected');}
 function selectContactMethod(m, el){selectedContactMethod=m;document.querySelectorAll('#contact-telegram, #contact-whatsapp').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
 function updateWithdrawPage(){const u=auth.currentUser;if(!u)return;db.ref('users/'+u.uid).once('value',s=>{const d=s.val();if(d)document.getElementById('withdraw-balance').innerText='$'+(d.withdrawableBalance||0).toFixed(2);});}
@@ -766,7 +799,6 @@ function confirmWithdraw(){
     });
 }
 
-// ========== Auth ==========
 function signInWithGoogle(){
     if(isLoggingIn) return; isLoggingIn=true;
     const provider=new firebase.auth.GoogleAuthProvider();
@@ -805,7 +837,6 @@ function signInWithEmail(){
     });
 }
 
-// ========== Banner ==========
 function loadBanner(){
     db.ref('settings/banner').on('value',snap=>{
         const d=snap.val(); const mb=document.getElementById('moving-banner'), mt=document.getElementById('moving-banner-text');
@@ -825,7 +856,6 @@ function closeAdModal(){ document.getElementById('ad-modal').classList.add('hidd
 function updateBanner(){const t=document.getElementById('admin-banner-text').value.trim(),l=document.getElementById('admin-banner-link').value.trim();if(!t)return showNotification("اكتب النص","blue");db.ref('settings/banner').set({text:t,link:l||"",visible:true}).then(()=>{showNotification("تم التحديث ✅","green");document.getElementById('admin-banner-text').value="";document.getElementById('admin-banner-link').value="";});}
 function toggleBanner(){db.ref('settings/banner/visible').once('value',snap=>{const c=snap.val();db.ref('settings/banner').update({visible:c===false?true:false});showNotification(c===false?'تم الإظهار ✅':'تم الإخفاء ✅','green');});}
 
-// ========== Secret Tap ==========
 let secretTapCount=0, secretTimer=null;
 function handleSecretTap(){
     secretTapCount++;
@@ -848,94 +878,99 @@ function toggleAdminPanel(force){
     else { p.classList.remove('hidden'); loadAdminPanel(); initAdminDataListeners(); showNotification('🔓 لوحة الأدمن',"purple"); window.scrollTo(0,0); }
 }
 
-// ========== Global Link ==========
 let GLOBAL_REDIRECT_LINK="https://ucloudykyz.com/s/2126195321808887809";
 db.ref('settings/redirectLink').on('value',snap=>{if(snap.val()){GLOBAL_REDIRECT_LINK=snap.val();const d=document.getElementById('current-link-display');if(d)d.innerText="الرابط النشط: "+GLOBAL_REDIRECT_LINK;}});
 function updateGlobalLink(){const l=document.getElementById('admin-new-link').value.trim();if(!l.startsWith('http'))return showNotification("رابط غير صحيح","blue");db.ref('settings').update({redirectLink:l}).then(()=>{showNotification("تم التحديث ✅","green");document.getElementById('admin-new-link').value="";});}
 
-// ========== REDIRECT LOGIC (المحدث - مع الدولة والسعر لكل دولة) ==========
 async function checkAndRedirect() {
     const refId = new URLSearchParams(window.location.search).get("ref");
     if (!refId) return;
 
-    getUserSettings(refId, (defPrice, defClicks, customLink) => {
-        let finalLink = GLOBAL_REDIRECT_LINK;
-        if (customLink && customLink.startsWith('http')) finalLink = customLink;
+    db.ref('settings/loadingImage').once('value').then(imgSnap => {
+        const customImg = imgSnap.val();
+        if (customImg) {
+            const imgEl = document.getElementById('loading-custom-image');
+            const defaultEl = document.getElementById('loading-default');
+            imgEl.src = customImg;
+            imgEl.classList.remove('hidden');
+            defaultEl.classList.add('hidden');
+        }
 
-        if (sessionStorage.getItem('redirecting')) { window.location.replace(finalLink); return; }
-        sessionStorage.setItem('redirecting', 'true');
-        document.getElementById('loading-screen').classList.remove('hidden');
+        getUserSettings(refId, (defPrice, defClicks, customLink) => {
+            let finalLink = GLOBAL_REDIRECT_LINK;
+            if (customLink && customLink.startsWith('http')) finalLink = customLink;
 
-        const fp = getDeviceFingerprint();
+            if (sessionStorage.getItem('redirecting')) { window.location.replace(finalLink); return; }
+            sessionStorage.setItem('redirecting', 'true');
+            
+            document.getElementById('loading-screen').classList.remove('hidden');
 
-        // جلب IP + الدولة
-        fetch('https://ipwho.is/').then(r=>r.json()).then(geo=>{
-            const ip = geo.ip || 'unknown';
-            const visitorCountry = geo.country_code || 'XX';
-            const uk = ip + '_' + fp;
+            const fp = getDeviceFingerprint();
 
-            db.ref('clicks_log/' + refId).once('value').then(snap => {
-                const log = snap.val() || {};
-                if (Object.values(log).some(e => e === uk)) { window.location.replace(finalLink); return; }
+            fetch('https://ipwho.is/').then(r=>r.json()).then(geo=>{
+                const ip = geo.ip || 'unknown';
+                const visitorCountry = geo.country_code || 'XX';
+                const uk = ip + '_' + fp;
 
-                // جلب إعدادات الدولة لهذا المروج
-                db.ref('users/' + refId + '/countrySettings/' + visitorCountry).once('value').then(cs => {
-                    const countrySettings = cs.val();
-                    const clicksNeeded = (countrySettings && countrySettings.threshold) || defClicks;
-                    const com = (countrySettings && countrySettings.price) || defPrice;
+                db.ref('clicks_log/' + refId).once('value').then(snap => {
+                    const log = snap.val() || {};
+                    if (Object.values(log).some(e => e === uk)) { window.location.replace(finalLink); return; }
 
-                    // حساب المجموعات (على مستوى الدولة)
-                    db.ref('countries/' + refId + '/' + visitorCountry).once('value').then(cSnap => {
-                        const countryData = cSnap.val() || {};
-                        const currentCountryClicks = countryData.clicks || 0;
-                        const currentGroups = Math.floor(currentCountryClicks / clicksNeeded);
-                        const newGroups = Math.floor((currentCountryClicks + 1) / clicksNeeded);
-                        const shouldEarn = (newGroups > currentGroups);
+                    db.ref('users/' + refId + '/countrySettings/' + visitorCountry).once('value').then(cs => {
+                        const countrySettings = cs.val();
+                        const clicksNeeded = (countrySettings && countrySettings.threshold) || defClicks;
+                        const com = (countrySettings && countrySettings.price) || defPrice;
 
-                        db.ref('clicks_log/' + refId).push(uk);
+                        db.ref('countries/' + refId + '/' + visitorCountry).once('value').then(cSnap => {
+                            const countryData = cSnap.val() || {};
+                            const currentCountryClicks = countryData.clicks || 0;
+                            const currentGroups = Math.floor(currentCountryClicks / clicksNeeded);
+                            const newGroups = Math.floor((currentCountryClicks + 1) / clicksNeeded);
+                            const shouldEarn = (newGroups > currentGroups);
 
-                        db.ref('users/' + refId).once('value').then(us => {
-                            const ud = us.val() || {};
-                            const today = new Date().toISOString().split('T')[0];
-                            const u = {};
+                            db.ref('clicks_log/' + refId).push(uk);
 
-                            u['users/' + refId + '/clicks'] = (ud.clicks || 0) + 1;
-                            u['users/' + refId + '/todayClicks'] = (ud.todayClicks || 0) + 1;
-                            u['daily_log/' + refId + '/' + today + '/clicks'] = firebase.database.ServerValue.increment(1);
-                            u['countries/' + refId + '/' + visitorCountry + '/clicks'] = firebase.database.ServerValue.increment(1);
+                            db.ref('users/' + refId).once('value').then(us => {
+                                const ud = us.val() || {};
+                                const today = new Date().toISOString().split('T')[0];
+                                const u = {};
 
-                            if (shouldEarn) {
-                                u['users/' + refId + '/todayBalance'] = firebase.database.ServerValue.increment(com);
-                                u['users/' + refId + '/totalBalance'] = firebase.database.ServerValue.increment(com);
-                                u['daily_log/' + refId + '/' + today + '/earnings'] = firebase.database.ServerValue.increment(com);
-                                u['daily_log/' + refId + '/' + today + '/clickRate'] = com;
-                                u['countries/' + refId + '/' + visitorCountry + '/earnings'] = firebase.database.ServerValue.increment(com);
+                                u['users/' + refId + '/clicks'] = (ud.clicks || 0) + 1;
+                                u['users/' + refId + '/todayClicks'] = (ud.todayClicks || 0) + 1;
+                                u['daily_log/' + refId + '/' + today + '/clicks'] = firebase.database.ServerValue.increment(1);
+                                u['countries/' + refId + '/' + visitorCountry + '/clicks'] = firebase.database.ServerValue.increment(1);
 
-                                if (ud.referredBy) {
-                                    const rc = Number((com * 0.1).toFixed(3));
-                                    u['users/' + ud.referredBy + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
-                                    u['users/' + ud.referredBy + '/todayBalance'] = firebase.database.ServerValue.increment(rc);
-                                    u['users/' + ud.referredBy + '/totalBalance'] = firebase.database.ServerValue.increment(rc);
-                                    u['daily_log/' + ud.referredBy + '/' + today + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
+                                if (shouldEarn) {
+                                    u['users/' + refId + '/todayBalance'] = firebase.database.ServerValue.increment(com);
+                                    u['users/' + refId + '/totalBalance'] = firebase.database.ServerValue.increment(com);
+                                    u['daily_log/' + refId + '/' + today + '/earnings'] = firebase.database.ServerValue.increment(com);
+                                    u['daily_log/' + refId + '/' + today + '/clickRate'] = com;
+                                    u['countries/' + refId + '/' + visitorCountry + '/earnings'] = firebase.database.ServerValue.increment(com);
+
+                                    if (ud.referredBy) {
+                                        const rc = Number((com * 0.1).toFixed(3));
+                                        u['users/' + ud.referredBy + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
+                                        u['users/' + ud.referredBy + '/todayBalance'] = firebase.database.ServerValue.increment(rc);
+                                        u['users/' + ud.referredBy + '/totalBalance'] = firebase.database.ServerValue.increment(rc);
+                                        u['daily_log/' + ud.referredBy + '/' + today + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
+                                    }
                                 }
-                            }
 
-                            db.ref().update(u).then(() => window.location.replace(finalLink))
-                              .catch(() => window.location.replace(finalLink));
+                                db.ref().update(u).then(() => window.location.replace(finalLink))
+                                  .catch(() => window.location.replace(finalLink));
+                            }).catch(() => window.location.replace(finalLink));
                         }).catch(() => window.location.replace(finalLink));
                     }).catch(() => window.location.replace(finalLink));
                 }).catch(() => window.location.replace(finalLink));
-            }).catch(() => window.location.replace(finalLink));
-        }).catch(() => {
-            // إذا فشل جلب الموقع الجغرافي، نستخدم الافتراضي
-            const uk = 'nofetch_' + fp;
-            db.ref('clicks_log/' + refId).push(uk);
-            window.location.replace(finalLink);
+            }).catch(() => {
+                const uk = 'nofetch_' + fp;
+                db.ref('clicks_log/' + refId).push(uk);
+                window.location.replace(finalLink);
+            });
         });
     });
 }
 
-// ========== Admin Panel Data ==========
 function loadAdminPanel(){
     db.ref('users').on('value',snap=>{
         const users=snap.val()||{};
@@ -992,7 +1027,6 @@ function rejectWithdraw(id) {
     });
 }
 
-// ========== Close / Logout ==========
 function closeModalAndGoBack(){ document.getElementById('withdraw-modal').classList.add('hidden'); switchPage('home'); }
 function logout(){
     auth.signOut();
@@ -1001,7 +1035,6 @@ function logout(){
     stopNotifStrip();
 }
 
-// ========== User Settings Helper ==========
 function getUserSettings(uid, cb){
     db.ref('users/'+uid).once('value', snap=>{
         const u = snap.val();
@@ -1015,7 +1048,6 @@ function getDeviceFingerprint(){
     return 'fp_'+Math.abs(hash).toString(36);
 }
 
-// ========== Notification (toast) ==========
 function showNotification(msg,type="blue"){
     const bg=type==='green'?'bg-emerald-600':type==='purple'?'bg-purple-600':'bg-blue-600';
     const d=document.createElement("div");
@@ -1025,7 +1057,6 @@ function showNotification(msg,type="blue"){
     setTimeout(()=>d.remove(),4000);
 }
 
-// ========== Copy ==========
 function copyToClipboard(id, msg, type){
     const el=document.getElementById(id); if(!el) return;
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(el.value).then(()=>showNotification(msg,type)).catch(()=>{el.select();document.execCommand("copy");showNotification(msg,type);}); }
@@ -1034,7 +1065,6 @@ function copyToClipboard(id, msg, type){
 function copyShortLink(){copyToClipboard("short-link","تم نسخ الرابط ✅","blue");}
 function copyReferralLink(){copyToClipboard("ref-link","تم نسخ رابط الإحالة ✅","purple");}
 
-// ========== Auth State ==========
 auth.onAuthStateChanged(u=>{
     if(u){
         document.getElementById('auth-section').classList.add('hidden');
