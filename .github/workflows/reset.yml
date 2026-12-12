@@ -1,0 +1,27 @@
+name: Daily Balance Reset
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # الساعة 3 صباحاً بتوقيت بغداد
+  workflow_dispatch: # للتشغيل اليدوي
+
+jobs:
+  reset-job:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+
+    - name: Install dependencies
+      run: npm install firebase-admin
+
+    - name: Run reset script
+      env:
+        FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      run: node reset.js
