@@ -103,10 +103,15 @@ input::placeholder{color:#b8b0a0;}
 .hero-gradient{position:relative;background:radial-gradient(700px 400px at 50% 0%,rgba(245,230,168,0.35),transparent 70%),radial-gradient(500px 300px at 80% 80%,rgba(212,175,55,0.1),transparent 70%);}
 .divider{display:flex;align-items:center;gap:12px;color:var(--text-muted);font-size:11px;font-weight:700;}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border-medium),transparent);}
-.withdraw-card{transition:var(--transition);cursor:pointer;position:relative;overflow:hidden;background:var(--bg-card)!important;border-color:var(--border-medium)!important;}
-.withdraw-card:hover{border-color:var(--gold-bright)!important;transform:translateY(-4px);box-shadow:var(--shadow-card-hover),0 0 0 3px rgba(212,175,55,0.1);}
-.withdraw-card.selected{border-color:var(--gold-bright)!important;background:linear-gradient(135deg,#faf5e1,#f2ecc8)!important;box-shadow:0 8px 24px rgba(212,175,55,0.22);}
-.withdraw-card.selected::after{content:'✓';position:absolute;top:8px;right:8px;width:20px;height:20px;background:var(--gold-bright);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;}
+
+/* ===== NEW WITHDRAW CARD STYLES ===== */
+.withdraw-card { transition:var(--transition); cursor:pointer; position:relative; overflow:hidden; background: var(--bg-card) !important; border: 2px solid var(--border-subtle) !important; }
+.withdraw-card.selected { border-color: #10b981 !important; background: #ffffff !important; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15); }
+.withdraw-card .radio-circle { border-color: #cbd5e1; transition: all 0.2s; }
+.withdraw-card.selected .radio-circle { border-color: #10b981 !important; }
+.withdraw-card.selected .radio-circle::after { content: ''; width: 12px; height: 12px; background-color: #10b981; border-radius: 50%; }
+/* ==================================== */
+
 .user-row{transition:var(--transition);background:var(--bg-card)!important;}
 .user-row:hover{background:var(--bg-input)!important;transform:translateX(-2px);box-shadow:var(--shadow-card-hover);}
 .admin-input-sm{background:var(--bg-input)!important;border:1px solid var(--border-subtle)!important;color:var(--text-primary)!important;padding:8px 12px!important;border-radius:12px!important;font-size:10px!important;font-weight:bold!important;outline:none!important;width:100%!important;font-family:'Tajawal',sans-serif;}
@@ -169,8 +174,8 @@ input::placeholder{color:#b8b0a0;}
     </div>
 </div>
 
-<!-- AUTH -->
-<div id="auth-section" class="min-h-screen flex items-center justify-center p-4 hero-gradient">
+<!-- AUTH SECTION (Fixed to cover the screen) -->
+<div id="auth-section" class="fixed inset-0 z-[9999] overflow-y-auto flex items-center justify-center p-4 hero-gradient bg-[#f2ede3]">
 <div class="glass-card p-8 rounded-[2.5rem] w-full max-w-md text-center relative overflow-hidden">
 <div class="absolute -top-20 -right-20 w-40 h-40 bg-amber-200/40 rounded-full blur-3xl"></div>
 <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-amber-300/30 rounded-full blur-3xl"></div>
@@ -238,21 +243,56 @@ input::placeholder{color:#b8b0a0;}
 </div>
 
 <div id="page-withdraw" class="page hidden space-y-5">
-<div class="glass-card p-6 rounded-[2rem] border border-emerald-500/30 text-center"><p class="text-[10px] text-slate-500 font-bold uppercase mb-2">رصيدك القابل للسحب</p><h2 id="withdraw-balance" class="text-4xl font-black text-emerald-600">$0.00</h2><p class="text-[9px] text-slate-500 mt-2">الحد الأدنى للسحب: 10$</p></div>
+<div class="glass-card p-6 rounded-[2rem] border border-emerald-500/30 text-center"><p class="text-[10px] text-slate-500 font-bold uppercase mb-2">رصيدك القابل للسحب</p><h2 id="withdraw-balance" class="text-4xl font-black text-emerald-600">$0.00</h2></div>
 <div class="glass-card p-6 rounded-[2rem] border border-blue-500/25">
 <h4 class="font-black text-sm text-blue-600 mb-4 italic uppercase">💳 اختر طريقة الدفع</h4>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-<div class="withdraw-card glass-card p-4 rounded-2xl border-2 border-white/10 text-center selected" onclick="selectPaymentMethod('زين كاش', this)" id="card-zain"><p class="text-3xl mb-2">📱</p><p class="font-black text-sm text-amber-600">زين كاش</p></div>
-<div class="withdraw-card glass-card p-4 rounded-2xl border-2 border-white/10 text-center" onclick="selectPaymentMethod('رصيد آسيا', this)" id="card-asia"><p class="text-3xl mb-2">🌏</p><p class="font-black text-sm text-purple-600">رصيد آسيا</p></div>
-<div class="withdraw-card glass-card p-4 rounded-2xl border-2 border-white/10 text-center" onclick="selectPaymentMethod('USDT', this)" id="card-usdt"><p class="text-3xl mb-2">💎</p><p class="font-black text-sm text-cyan-600">USDT</p></div>
+<div class="flex flex-col gap-3">
+    <!-- USDT -->
+    <div class="withdraw-card glass-card rounded-2xl overflow-hidden selected" onclick="selectPaymentMethod('USDT', this)" id="card-usdt">
+        <div class="p-4 flex items-center justify-between relative">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-[#26A17B]/10 flex items-center justify-center text-[#26A17B] font-bold text-xl">₮</div>
+                <span class="font-black text-lg text-gray-800">USDT</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="bg-[#8b5cf6] text-white text-[10px] font-bold px-2 py-0.5 rounded-md absolute top-0 right-0 rounded-bl-lg rounded-tr-lg">Low fee</span>
+                <div class="radio-circle w-6 h-6 rounded-full border-2 flex items-center justify-center"></div>
+            </div>
+        </div>
+        <div class="bg-gray-50 p-2 text-center text-sm text-gray-500 font-bold border-t border-gray-100">الحد الأدنى: USD 12</div>
+    </div>
+
+    <!-- Bank Account -->
+    <div class="withdraw-card glass-card rounded-2xl overflow-hidden" onclick="selectPaymentMethod('حساب بنكي', this)" id="card-bank">
+        <div class="p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xl">🏦</div>
+                <span class="font-black text-lg text-gray-800">حساب بنكي</span>
+            </div>
+            <div class="radio-circle w-6 h-6 rounded-full border-2 flex items-center justify-center"></div>
+        </div>
+        <div class="bg-gray-50 p-2 text-center text-sm text-gray-500 font-bold border-t border-gray-100">الحد الأدنى: USD 12</div>
+    </div>
+
+    <!-- Zain Cash -->
+    <div class="withdraw-card glass-card rounded-2xl overflow-hidden" onclick="selectPaymentMethod('زين كاش', this)" id="card-zain">
+        <div class="p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-black flex items-center justify-center text-white font-bold text-[10px]">Zain</div>
+                <span class="font-black text-lg text-gray-800">زين كاش</span>
+            </div>
+            <div class="radio-circle w-6 h-6 rounded-full border-2 flex items-center justify-center"></div>
+        </div>
+        <div class="bg-gray-50 p-2 text-center text-sm text-gray-500 font-bold border-t border-gray-100">الحد الأدنى: USD 12</div>
+    </div>
 </div>
 </div>
 <div class="glass-card p-6 rounded-[2rem] border-r-4 border-emerald-500">
 <h4 class="font-black text-sm text-emerald-600 mb-5 italic uppercase">📝 معلومات السحب</h4>
-<input type="hidden" id="selected-method" value="زين كاش">
+<input type="hidden" id="selected-method" value="USDT">
 <div class="space-y-4">
-<div><label class="text-[10px] text-slate-500 font-bold block mb-1">رقم الحساب أو المحفظة</label><input type="text" id="w-account" placeholder="عنوان BEP20 أو رقم الحساب" class="w-full p-4 rounded-2xl text-sm text-right font-bold outline-none"></div>
-<div><label class="text-[10px] text-slate-500 font-bold block mb-1">المبلغ المراد سحبه (بالدولار)</label><input type="number" id="w-amount" placeholder="الحد الأدنى 10$" class="w-full p-4 rounded-2xl text-sm text-right font-bold outline-none"></div>
+<div><label class="text-[10px] text-slate-500 font-bold block mb-1">رقم الحساب أو المحفظة</label><input type="text" id="w-account" placeholder="عنوان BEP20 أو رقم الحساب البنكي" class="w-full p-4 rounded-2xl text-sm text-right font-bold outline-none"></div>
+<div><label class="text-[10px] text-slate-500 font-bold block mb-1">المبلغ المراد سحبه (بالدولار)</label><input type="number" id="w-amount" placeholder="المبلغ" class="w-full p-4 rounded-2xl text-sm text-right font-bold outline-none"></div>
 <div><label class="text-[10px] text-slate-500 font-bold block mb-1">اختر طريقة التواصل</label>
 <div class="grid grid-cols-2 gap-3">
 <div class="withdraw-card glass-card p-3 rounded-2xl border-2 border-white/10 text-center selected" onclick="selectContactMethod('تليجرام', this)" id="contact-telegram"><p class="text-lg">✈️</p><p class="font-black text-[10px] text-blue-600">تليجرام</p></div>
@@ -414,7 +454,7 @@ const COUNTRY_LIST = [
 {code:'US',name:'أمريكا'},{code:'GB',name:'بريطانيا'},{code:'DE',name:'ألمانيا'},{code:'FR',name:'فرنسا'}
 ];
 
-let selectedPaymentMethod = "زين كاش", selectedContactMethod = "تليجرام";
+let selectedPaymentMethod = "USDT", selectedContactMethod = "تليجرام";
 let GLOBAL_BASE_PRICE = 0.02, GLOBAL_CLICKS_NEEDED = 9;
 let currentFilter = 'all', currentSearch = '';
 let allUsersData = {}, allWithdrawalsData = {};
@@ -763,7 +803,12 @@ function deleteUserAccount(uid, name){
     }
 }
 
-function selectPaymentMethod(m, el){selectedPaymentMethod=m;document.getElementById('selected-method').value=m;document.querySelectorAll('.withdraw-card').forEach(c=>{if(c.id.startsWith('card-'))c.classList.remove('selected');});el.classList.add('selected');}
+function selectPaymentMethod(m, el){
+    selectedPaymentMethod = m;
+    document.getElementById('selected-method').value = m;
+    document.querySelectorAll('#card-usdt, #card-bank, #card-zain').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+}
 function selectContactMethod(m, el){selectedContactMethod=m;document.querySelectorAll('#contact-telegram, #contact-whatsapp').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
 function updateWithdrawPage(){const u=auth.currentUser;if(!u)return;db.ref('users/'+u.uid).once('value',s=>{const d=s.val();if(d)document.getElementById('withdraw-balance').innerText='$'+(d.withdrawableBalance||0).toFixed(2);});}
 function loadWithdrawHistory(){
@@ -791,9 +836,12 @@ function confirmWithdraw(){
     const amt=parseFloat(document.getElementById('w-amount').value);
     const acc=document.getElementById('w-account').value.trim();
     const con=document.getElementById('w-contact').value.trim();
-    if(!amt||amt<10) return showNotification("الحد الأدنى 10$","blue");
+    
+    const minAmount = 12;
+    if(!amt || amt < minAmount) return showNotification(`الحد الأدنى للسحب هو ${minAmount}$`,"blue");
     if(!acc) return showNotification("أدخل رقم الحساب","blue");
     if(!con) return showNotification("أدخل معلومات التواصل","blue");
+    
     db.ref('users/'+auth.currentUser.uid).once('value',snap=>{
         const ud=snap.val(); const bal=ud.withdrawableBalance||0;
         if(amt>bal) return showNotification("رصيدك غير كافٍ","blue");
