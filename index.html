@@ -486,6 +486,7 @@ let userListener = null, dailyLogListener = null, referralsListener = null;
 let adminUsersListener = null, adminWithdrawalsListener = null;
 let bannerText = '', bannerLink = '';
 let notifIndex = 0, notifIntervalId = null, notifRefreshId = null, notifQueue = [], realNotifs = {};
+const creatingUsers = new Set();
 
 function maskName(name){ if(!name || name.length<3) return name||'???'; return name[0]+'*'.repeat(Math.max(2,name.length-2))+name[name.length-1]; }
 function maskCountry(name){ if(!name || name.length<3) return name||'???'; return name[0]+'*'.repeat(Math.max(2,name.length-2))+name[name.length-1]; }
@@ -966,7 +967,11 @@ function confirmWithdraw(){
 // ========== AUTH (FIXED) ==========
 function ensureUserRecord(user, isGoogle = false) {
     if (!user) return Promise.resolve();
+    if (creatingUsers.has(user.uid)) return Promise.resolve();
+
     const userRef = db.ref('users/' + user.uid);
+    creatingUsers.add(user.uid);
+
     return userRef.once('value').then(snap => {
         if (!snap.exists()) {
             const ref = new URLSearchParams(window.location.search).get("r") || "";
@@ -999,6 +1004,8 @@ function ensureUserRecord(user, isGoogle = false) {
                 }
             });
         }
+    }).finally(() => {
+        creatingUsers.delete(user.uid);
     });
 }
 
