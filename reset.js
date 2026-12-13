@@ -1,5 +1,10 @@
 const admin = require("firebase-admin");
 
+if (!process.env.FIREBASE_SERVICE_ACCOUNT) {
+  console.error("❌ خطأ: لم يتم العثور على متغير البيئة FIREBASE_SERVICE_ACCOUNT. تأكد من إضافته في إعدادات المستودع (Secrets).");
+  process.exit(1);
+}
+
 const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
 
 admin.initializeApp({
@@ -10,11 +15,13 @@ admin.initializeApp({
 const db = admin.database();
 
 async function resetBalances() {
+  console.log("⏳ بدء عملية التصفير اليومي...");
   try {
-    console.log("Starting daily reset...");
     const usersRef = db.ref("users");
     const snapshot = await usersRef.once("value");
     const users = snapshot.val() || {};
+    
+    console.log(`📊 عدد المستخدمين: ${Object.keys(users).length}`);
 
     const updates = {};
     const resetDayString = new Date().toDateString();
@@ -35,15 +42,16 @@ async function resetBalances() {
     }
 
     if (Object.keys(updates).length > 0) {
+      console.log(`✍️ جاري حفظ ${Object.keys(updates).length} تحديث...`);
       await db.ref().update(updates);
-      console.log(`✅ Successfully reset balances for ${Object.keys(users).length} users.`);
+      console.log(`✅ تم تصفير ${Object.keys(users).length} مستخدم بنجاح.`);
     } else {
-      console.log("No users found to reset.");
+      console.log("ℹ️ لا توجد تحديثات مطلوبة (ربما لا يوجد مستخدمين أو الأرباح صفر).");
     }
     
     process.exit(0);
   } catch (error) {
-    console.error("❌ Error during reset:", error);
+    console.error("❌ حدث خطأ أثناء التصفير:", error);
     process.exit(1);
   }
 }
