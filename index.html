@@ -104,13 +104,11 @@ input::placeholder{color:#b8b0a0;}
 .divider{display:flex;align-items:center;gap:12px;color:var(--text-muted);font-size:11px;font-weight:700;}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border-medium),transparent);}
 
-/* ===== NEW WITHDRAW CARD STYLES ===== */
 .withdraw-card { transition:var(--transition); cursor:pointer; position:relative; overflow:hidden; background: var(--bg-card) !important; border: 2px solid var(--border-subtle) !important; }
 .withdraw-card.selected { border-color: #10b981 !important; background: #ffffff !important; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15); }
 .withdraw-card .radio-circle { border-color: #cbd5e1; transition: all 0.2s; }
 .withdraw-card.selected .radio-circle { border-color: #10b981 !important; }
 .withdraw-card.selected .radio-circle::after { content: ''; width: 12px; height: 12px; background-color: #10b981; border-radius: 50%; }
-/* ==================================== */
 
 .user-row{transition:var(--transition);background:var(--bg-card)!important;}
 .user-row:hover{background:var(--bg-input)!important;transform:translateX(-2px);box-shadow:var(--shadow-card-hover);}
@@ -266,7 +264,6 @@ input::placeholder{color:#b8b0a0;}
 <div class="glass-card p-6 rounded-[2rem] border border-blue-500/25">
 <h4 class="font-black text-sm text-blue-600 mb-4 italic uppercase">💳 اختر طريقة الدفع</h4>
 <div class="flex flex-col gap-3">
-    <!-- USDT -->
     <div class="withdraw-card glass-card rounded-2xl overflow-hidden selected" onclick="selectPaymentMethod('USDT', this)" id="card-usdt">
         <div class="p-4 flex items-center justify-between relative">
             <div class="flex items-center gap-3">
@@ -281,7 +278,6 @@ input::placeholder{color:#b8b0a0;}
         <div class="bg-gray-50 p-2 text-center text-sm text-gray-500 font-bold border-t border-gray-100">الحد الأدنى: USD 12</div>
     </div>
 
-    <!-- Bank Account -->
     <div class="withdraw-card glass-card rounded-2xl overflow-hidden" onclick="selectPaymentMethod('حساب بنكي', this)" id="card-bank">
         <div class="p-4 flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -293,7 +289,6 @@ input::placeholder{color:#b8b0a0;}
         <div class="bg-gray-50 p-2 text-center text-sm text-gray-500 font-bold border-t border-gray-100">الحد الأدنى: USD 12</div>
     </div>
 
-    <!-- Zain Cash -->
     <div class="withdraw-card glass-card rounded-2xl overflow-hidden" onclick="selectPaymentMethod('زين كاش', this)" id="card-zain">
         <div class="p-4 flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -469,7 +464,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const auth = firebase.auth();
-auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e=>console.log(e));
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e => console.log("Persistence:", e));
 
 const ADMIN_EMAILS = ["xxetali46@gmail.com", "xxetali47@gmail.com"];
 
@@ -487,7 +482,8 @@ let GLOBAL_BASE_PRICE = 0.15, GLOBAL_CLICKS_NEEDED = 25;
 let currentFilter = 'all', currentSearch = '';
 let allUsersData = {}, allWithdrawalsData = {};
 let isLoggingIn = false, currentPage = 'home';
-let dailyLogListener = null, referralsListener = null;
+let userListener = null, dailyLogListener = null, referralsListener = null;
+let adminUsersListener = null, adminWithdrawalsListener = null;
 let bannerText = '', bannerLink = '';
 let notifIndex = 0, notifIntervalId = null, notifRefreshId = null, notifQueue = [], realNotifs = {};
 
@@ -616,7 +612,7 @@ function startNotifStrip(){
 function stopNotifStrip(){
     if(notifIntervalId){ clearInterval(notifIntervalId); notifIntervalId = null; }
     if(notifRefreshId){ clearInterval(notifRefreshId); notifRefreshId = null; }
-    notifQueue = []; notifIndex = 0; realNotifs = [];
+    notifQueue = []; notifIndex = 0; realNotifs = {};
     const strip = document.getElementById('notif-strip'); if(strip) strip.classList.add('hidden');
 }
 
@@ -726,8 +722,51 @@ function searchUsers(){ currentSearch = document.getElementById('admin-search-ui
 function clearUserSearch(){ currentSearch = ''; document.getElementById('admin-search-uid').value = ''; renderUsersList(); }
 
 function initAdminDataListeners(){
-    db.ref('users').on('value', snap=>{ allUsersData = snap.val() || {}; renderUsersList(); });
-    db.ref('withdrawals').on('value', snap=>{ allWithdrawalsData = snap.val() || {}; renderUsersList(); });
+    if(adminUsersListener) adminUsersListener.off();
+    if(adminWithdrawalsListener) adminWithdrawalsListener.off();
+
+    adminUsersListener = db.ref('users');
+    adminUsersListener.on('value', snap=>{
+        allUsersData = snap.val() || {};
+        renderUsersList();
+
+        let tc=0, au=0, te={name:'-',total:0};
+        Object.values(allUsersData).forEach(u=>{
+            tc += u.clicks||0;
+            if((u.clicks||0) > 0) au++;
+            if((u.totalBalance||0) > te.total) te = {name:u.username||'مستخدم', total:u.totalBalance};
+        });
+        document.getElementById('admin-total-clicks').innerText = tc;
+        document.getElementById('admin-active-users').innerText = au;
+        document.getElementById('admin-top-earner').innerText = te.name + ' ($' + te.total.toFixed(2) + ')';
+    });
+
+    adminWithdrawalsListener = db.ref('withdrawals');
+    adminWithdrawalsListener.on('value', snap=>{
+        allWithdrawalsData = snap.val() || {};
+        renderUsersList();
+
+        document.getElementById('admin-pending-count').innerText = Object.values(allWithdrawalsData).filter(w=>w.status==='pending').length;
+
+        const c = document.getElementById('admin-withdrawals');
+        c.innerHTML = "";
+        if(!Object.keys(allWithdrawalsData).length) {
+            c.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-6">لا يوجد طلبات معلقة</p>';
+            return;
+        }
+        let found = false;
+        Object.keys(allWithdrawalsData).reverse().forEach(key=>{
+            const w = allWithdrawalsData[key];
+            if(w.status !== "pending") return;
+            found = true;
+            c.innerHTML += `<div class="glass-card p-4 rounded-2xl border-r-4 border-amber-500">
+                <div class="flex justify-between items-start mb-3"><div class="text-right flex-1"><h4 class="font-black">${w.username}</h4><p class="text-sm text-amber-600 font-black">$${w.amount}</p><p class="text-[10px] text-slate-500">${w.method} · ${w.account}</p><p class="text-[10px] text-slate-500">${w.contact||'-'}</p></div></div>
+                <input type="text" id="note_${key}" placeholder="📝 ملاحظة (اختياري)..." class="admin-input-sm mb-2">
+                <div class="flex gap-2"><button onclick="approveWithdraw('${key}')" class="bg-emerald-500 text-white flex-1 py-2 rounded-xl text-[11px] font-black">✅ اتمام</button><button onclick="rejectWithdraw('${key}')" class="bg-red-500 text-white flex-1 py-2 rounded-xl text-[11px] font-black">❌ رفض</button></div>
+            </div>`;
+        });
+        if (!found) c.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-6">لا يوجد طلبات معلقة</p>';
+    });
 }
 function setFilter(type, btn){ currentFilter = type; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderUsersList(); }
 
@@ -924,68 +963,107 @@ function confirmWithdraw(){
     });
 }
 
-// ========== AUTH (GOOGLE FIX) ==========
-const handleGoogleUser = (result) => {
-    isLoggingIn = false;
-    const user = result.user;
-    db.ref('users/' + user.uid).once('value').then(snap => {
-        if(!snap.val()){
+// ========== AUTH (FIXED) ==========
+function ensureUserRecord(user, isGoogle = false) {
+    if (!user) return Promise.resolve();
+    const userRef = db.ref('users/' + user.uid);
+    return userRef.once('value').then(snap => {
+        if (!snap.exists()) {
             const ref = new URLSearchParams(window.location.search).get("r") || "";
             const shortUID = Math.floor(10000 + Math.random() * 90000).toString();
             const date = new Date().toLocaleDateString('ar-IQ');
-            db.ref('users/' + user.uid).set({ 
-                username: user.displayName || user.email.split('@')[0], 
-                email: user.email, shortUID, joinDate: date, 
-                clicks: 0, todayClicks: 0, todayBalance: 0, totalBalance: 0, 
-                withdrawableBalance: 0, lastResetDay: "", referralCount: 0, 
-                refEarnings: 0, referredBy: ref || null, lastBonusDay: "", isGoogle: true 
+            const defaultName = user.displayName || (user.email ? user.email.split('@')[0] : 'مستخدم');
+            return userRef.set({
+                username: defaultName,
+                email: user.email || '',
+                shortUID,
+                joinDate: date,
+                clicks: 0,
+                todayClicks: 0,
+                todayBalance: 0,
+                totalBalance: 0,
+                withdrawableBalance: 0,
+                lastResetDay: "",
+                referralCount: 0,
+                refEarnings: 0,
+                referredBy: ref || null,
+                lastBonusDay: "",
+                isGoogle: isGoogle
+            }).then(() => {
+                if (ref && ref !== user.uid) {
+                    db.ref('users/' + ref).transaction(d => {
+                        if (d) d.referralCount = (d.referralCount || 0) + 1;
+                        return d;
+                    });
+                    db.ref('referrals/' + ref).push(user.uid);
+                }
             });
-            if(ref){ 
-                db.ref('users/' + ref).transaction(d => { if(d){ d.referralCount = (d.referralCount || 0) + 1; } return d; }); 
-                db.ref('referrals/' + ref).push(user.uid); 
-            }
         }
     });
-};
-
-function signInWithGoogle(){
-    if(isLoggingIn) return; 
-    isLoggingIn = true;
-    const provider = new firebase.auth.GoogleAuthProvider();
-    const isSafariOrIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes('Safari') && !navigator.userAgent.includes('Chrome'));
-
-    if (isSafariOrIOS) {
-        auth.signInWithRedirect(provider).catch(err => {
-            isLoggingIn = false;
-            if(err.code !== 'auth/cancelled-popup-request' && err.code !== 'auth/popup-closed-by-user') {
-                showNotification(err.message, "blue");
-            }
-        });
-    } else {
-        auth.signInWithPopup(provider).then(handleGoogleUser).catch(err => {
-            isLoggingIn = false;
-            if(err.code !== 'auth/cancelled-popup-request' && err.code !== 'auth/popup-closed-by-user') {
-                showNotification(err.message, "blue");
-            }
-        });
-    }
 }
 
-function signInWithEmail(){
-    const e=document.getElementById('email').value;
-    const p=document.getElementById('password').value;
-    if(!e||!p) return showNotification("أدخل البريد وكلمة المرور","blue");
-    auth.signInWithEmailAndPassword(e,p).catch(err=>{
-        if(err.code==='auth/user-not-found'){
-            auth.createUserWithEmailAndPassword(e,p).then(cred=>{
-                const user=cred.user;
-                const shortUID=Math.floor(10000+Math.random()*90000).toString();
-                const date=new Date().toLocaleDateString('ar-IQ');
-                db.ref('users/'+user.uid).set({ username:e.split('@')[0], email:e, shortUID, joinDate:date, clicks:0, todayClicks:0, todayBalance:0, totalBalance:0, withdrawableBalance:0, lastResetDay:"", referralCount:0, refEarnings:0, referredBy:null, lastBonusDay:"", isGoogle:false });
-                showNotification("تم إنشاء الحساب ✅","green");
-            }).catch(ce=>showNotification(ce.message,"blue"));
-        } else showNotification(err.message,"blue");
-    });
+function getAuthErrorMessage(err) {
+    const code = err && err.code ? err.code : '';
+    if (code === 'auth/unauthorized-domain') return 'هذا الدومين غير مضاف في Firebase Authorized Domains';
+    if (code === 'auth/popup-blocked') return 'المتصفح حظر نافذة الدخول، جاري التحويل...';
+    if (code === 'auth/network-request-failed') return 'مشكلة في الاتصال بالإنترنت';
+    if (code === 'auth/invalid-email') return 'صيغة البريد الإلكتروني غير صحيحة';
+    if (code === 'auth/weak-password') return 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+    if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') return 'البريد أو كلمة المرور غير صحيحة';
+    if (code === 'auth/too-many-requests') return 'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة';
+    return err.message || 'حدث خطأ أثناء تسجيل الدخول';
+}
+
+function signInWithGoogle() {
+    if (isLoggingIn) return;
+    isLoggingIn = true;
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    auth.signInWithPopup(provider)
+        .then(result => {
+            isLoggingIn = false;
+            if (result && result.user) {
+                return ensureUserRecord(result.user, true);
+            }
+        })
+        .catch(err => {
+            isLoggingIn = false;
+            if (!err) return;
+            if (err.code === 'auth/cancelled-popup-request' || err.code === 'auth/popup-closed-by-user') return;
+            if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+                showNotification('جاري التحويل لصفحة Google...', 'blue');
+                auth.signInWithRedirect(provider).catch(re => showNotification(getAuthErrorMessage(re), 'blue'));
+            } else {
+                showNotification(getAuthErrorMessage(err), 'blue');
+            }
+        });
+}
+
+function signInWithEmail() {
+    const e = document.getElementById('email').value.trim();
+    const p = document.getElementById('password').value;
+    if (!e || !p) return showNotification("أدخل البريد وكلمة المرور", "blue");
+    if (p.length < 6) return showNotification("كلمة المرور يجب أن تكون 6 أحرف على الأقل", "blue");
+
+    auth.signInWithEmailAndPassword(e, p)
+        .then(cred => ensureUserRecord(cred.user, false))
+        .catch(err => {
+            if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
+                auth.createUserWithEmailAndPassword(e, p)
+                    .then(cred => ensureUserRecord(cred.user, false))
+                    .then(() => showNotification("تم إنشاء الحساب والدخول ✅", "green"))
+                    .catch(ce => {
+                        if (ce.code === 'auth/email-already-in-use') {
+                            showNotification("كلمة المرور غير صحيحة لهذا الحساب", "blue");
+                        } else {
+                            showNotification(getAuthErrorMessage(ce), "blue");
+                        }
+                    });
+            } else {
+                showNotification(getAuthErrorMessage(err), "blue");
+            }
+        });
 }
 
 // ========== BANNER ==========
@@ -1027,8 +1105,17 @@ function handleSecretTap(){
 function toggleAdminPanel(force){
     const p=document.getElementById('admin-panel');
     const open = force===true ? false : !p.classList.contains('hidden');
-    if(open){ p.classList.add('hidden'); showNotification('🔒 تم الإغلاق',"blue"); }
-    else { p.classList.remove('hidden'); loadAdminPanel(); initAdminDataListeners(); showNotification('🔓 لوحة الأدمن',"purple"); window.scrollTo(0,0); }
+    if(open){
+        p.classList.add('hidden');
+        if(adminUsersListener) { adminUsersListener.off(); adminUsersListener = null; }
+        if(adminWithdrawalsListener) { adminWithdrawalsListener.off(); adminWithdrawalsListener = null; }
+        showNotification('🔒 تم الإغلاق',"blue");
+    } else {
+        p.classList.remove('hidden');
+        initAdminDataListeners();
+        showNotification('🔓 لوحة الأدمن',"purple");
+        window.scrollTo(0,0);
+    }
 }
 
 // ========== GLOBAL LINK & REDIRECT ==========
@@ -1126,40 +1213,6 @@ async function checkAndRedirect() {
     });
 }
 
-// ========== ADMIN WITHDRAWALS ==========
-function loadAdminPanel(){
-    db.ref('users').on('value',snap=>{
-        const users=snap.val()||{};
-        let tc=0,au=0,te={name:'-',total:0};
-        Object.values(users).forEach(u=>{
-            tc+=u.clicks||0; if(u.clicks>0) au++;
-            if((u.totalBalance||0)>te.total) te={name:u.username,total:u.totalBalance};
-        });
-        document.getElementById('admin-total-clicks').innerText=tc;
-        document.getElementById('admin-active-users').innerText=au;
-        document.getElementById('admin-top-earner').innerText=te.name+' ($'+te.total.toFixed(2)+')';
-        db.ref('withdrawals').on('value',ws=>{
-            const wd=ws.val()||{};
-            document.getElementById('admin-pending-count').innerText=Object.values(wd).filter(w=>w.status==='pending').length;
-        });
-    });
-    db.ref('withdrawals').on('value',snap=>{
-        const c=document.getElementById('admin-withdrawals');
-        c.innerHTML="";
-        const data=snap.val(); if(!data) { c.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-6">لا يوجد طلبات معلقة</p>'; return; }
-        let found = false;
-        Object.keys(data).reverse().forEach(key=>{
-            const w=data[key]; if(w.status!=="pending") return;
-            found = true;
-            c.innerHTML+=`<div class="glass-card p-4 rounded-2xl border-r-4 border-amber-500">
-                <div class="flex justify-between items-start mb-3"><div class="text-right flex-1"><h4 class="font-black">${w.username}</h4><p class="text-sm text-amber-600 font-black">$${w.amount}</p><p class="text-[10px] text-slate-500">${w.method} · ${w.account}</p><p class="text-[10px] text-slate-500">${w.contact||'-'}</p></div></div>
-                <input type="text" id="note_${key}" placeholder="📝 ملاحظة (اختياري)..." class="admin-input-sm mb-2">
-                <div class="flex gap-2"><button onclick="approveWithdraw('${key}')" class="bg-emerald-500 text-white flex-1 py-2 rounded-xl text-[11px] font-black">✅ اتمام</button><button onclick="rejectWithdraw('${key}')" class="bg-red-500 text-white flex-1 py-2 rounded-xl text-[11px] font-black">❌ رفض</button></div>
-            </div>`;
-        });
-        if (!found) c.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-6">لا يوجد طلبات معلقة</p>';
-    });
-}
 function approveWithdraw(id) {
     const note = (document.getElementById('note_' + id)?.value || '').trim();
     db.ref('withdrawals/' + id).update({ status: 'paid', note: note || null, paidAt: Date.now() })
@@ -1223,8 +1276,10 @@ function copyShortLink(){copyToClipboard("short-link","تم نسخ الرابط 
 function copyReferralLink(){copyToClipboard("ref-link","تم نسخ رابط الإحالة ✅","purple");}
 
 // ========== AUTH STATE ==========
-auth.onAuthStateChanged(u=>{
-    if(u){
+auth.onAuthStateChanged(async u => {
+    if (u) {
+        await ensureUserRecord(u, u.providerData && u.providerData.some(p => p.providerId === 'google.com'));
+
         document.getElementById('auth-section').classList.add('hidden');
         document.getElementById('main-content').classList.remove('hidden');
         document.getElementById('nav-top').classList.remove('hidden');
@@ -1235,18 +1290,20 @@ auth.onAuthStateChanged(u=>{
         document.getElementById('short-link').value = window.location.origin + window.location.pathname + "?ref=" + u.uid;
         document.getElementById('ref-link').value = window.location.origin + window.location.pathname + "?r=" + u.uid;
 
-        db.ref('users/'+u.uid).on('value',snap=>{
-            const d=snap.val(); if(!d) return;
-            if(!d.shortUID){const id=Math.floor(10000+Math.random()*90000).toString();db.ref('users/'+u.uid).update({shortUID:id});d.shortUID=id;}
-            if(!d.joinDate){const dt=new Date().toLocaleDateString('ar-IQ');db.ref('users/'+u.uid).update({joinDate:dt});d.joinDate=dt;}
+        if (userListener) userListener.off();
+        userListener = db.ref('users/' + u.uid);
+        userListener.on('value', snap => {
+            const d = snap.val(); if (!d) return;
+            if (!d.shortUID) { const id = Math.floor(10000 + Math.random() * 90000).toString(); db.ref('users/' + u.uid).update({ shortUID: id }); d.shortUID = id; }
+            if (!d.joinDate) { const dt = new Date().toLocaleDateString('ar-IQ'); db.ref('users/' + u.uid).update({ joinDate: dt }); d.joinDate = dt; }
             checkDailyReset(u.uid);
-            document.getElementById('welcome-msg').innerText=`أهلاً ${d.username||'مروجنا'} ✨`;
+            document.getElementById('welcome-msg').innerText = `أهلاً ${d.username || 'مروجنا'} ✨`;
             document.getElementById('user-uid-display').innerText = '#' + (d.shortUID || '00000');
-            document.getElementById('stat-today').innerText=`$${(d.todayBalance||0).toFixed(2)}`;
-            document.getElementById('stat-total').innerText=`$${(d.totalBalance||0).toFixed(2)}`;
-            document.getElementById('stat-withdrawable').innerText=`$${(d.withdrawableBalance||0).toFixed(2)}`;
-            document.getElementById('stat-referrals').innerText=d.referralCount||0;
-            document.getElementById('stat-ref-earnings').innerText=`$${(d.refEarnings||0).toFixed(2)}`;
+            document.getElementById('stat-today').innerText = `$${(d.todayBalance || 0).toFixed(2)}`;
+            document.getElementById('stat-total').innerText = `$${(d.totalBalance || 0).toFixed(2)}`;
+            document.getElementById('stat-withdrawable').innerText = `$${(d.withdrawableBalance || 0).toFixed(2)}`;
+            document.getElementById('stat-referrals').innerText = d.referralCount || 0;
+            document.getElementById('stat-ref-earnings').innerText = `$${(d.refEarnings || 0).toFixed(2)}`;
             document.getElementById('promo-today-earn').innerText = '$' + (d.todayBalance || 0).toFixed(2);
             document.getElementById('promo-total-earn').innerText = '$' + (d.totalBalance || 0).toFixed(2);
         });
@@ -1259,14 +1316,23 @@ auth.onAuthStateChanged(u=>{
         document.getElementById('nav-top').classList.add('hidden');
         document.getElementById('nav-bottom').classList.add('hidden');
         document.getElementById('admin-panel').classList.add('hidden');
-        if(dailyLogListener) { dailyLogListener.off(); dailyLogListener=null; }
-        if(referralsListener) { referralsListener.off(); referralsListener=null; }
+        if (userListener) { userListener.off(); userListener = null; }
+        if (dailyLogListener) { dailyLogListener.off(); dailyLogListener = null; }
+        if (referralsListener) { referralsListener.off(); referralsListener = null; }
         stopNotifStrip();
     }
 });
 
-// Handle redirect result for Google Login
-auth.getRedirectResult().then(handleGoogleUser).catch(err => console.log(err));
+// Handle redirect result safely
+auth.getRedirectResult()
+    .then(result => {
+        if (result && result.user) {
+            return ensureUserRecord(result.user, true);
+        }
+    })
+    .catch(err => {
+        if (err && err.code) showNotification(getAuthErrorMessage(err), 'blue');
+    });
 
 checkAndRedirect();
 </script>
