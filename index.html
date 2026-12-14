@@ -795,6 +795,9 @@ function renderUsersList(){
         const customLink = user.customRedirectLink || '';
         const hasCustom = user.customPrice !== undefined || user.customClicksNeeded !== undefined || customLink !== '';
         const isTop = index === 0 && (user.totalBalance||0) > 0 && currentFilter === 'all' && !currentSearch;
+        const poolCount = user.poolClicks || 0;
+        const poolTarget = clicks;
+        const poolPct = Math.min(100, Math.round((poolCount / poolTarget) * 100));
         html += `<div class="user-row glass-card p-3 rounded-2xl border ${isTop ? 'border-amber-500/60' : hasCustom ? 'border-purple-500/50' : 'border-white/5'}">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
                 <div class="md:col-span-1 text-center md:text-right"><span class="uid-badge-small">#${user.shortUID||'-----'}</span><p class="text-[8px] text-slate-500 mt-1">📅 ${user.joinDate||'-'}</p></div>
@@ -808,7 +811,12 @@ function renderUsersList(){
                     <input type="number" id="clicks_${uid}" value="${clicks}" step="1" min="1" class="admin-input-sm">
                 </div>
                 <div class="md:col-span-3"><input type="url" id="link_${uid}" value="${customLink}" class="admin-input-sm" placeholder="رابط مخصص"></div>
-                <div class="md:col-span-2 text-center"><p class="text-[9px] text-slate-600 font-bold">${user.clicks||0} عملية (${(user.totalBalance||0).toFixed(2)}$)</p><p class="text-[8px] text-amber-600 font-bold">💸 $${user.totalWithdrawn.toFixed(2)}</p></div>
+                <div class="md:col-span-2 text-center space-y-0.5">
+                    <p class="text-[9px] text-slate-600 font-bold">🖱️ ${user.clicks||0} عملية</p>
+                    <p class="text-[9px] text-cyan-600 font-bold">📊 المجمع: ${poolCount} / ${poolTarget} (${poolPct}%)</p>
+                    <p class="text-[8px] text-emerald-600 font-bold">💰 $${(user.totalBalance||0).toFixed(2)}</p>
+                    <p class="text-[8px] text-amber-600 font-bold">💸 مسحوب: $${user.totalWithdrawn.toFixed(2)}</p>
+                </div>
                 <div class="md:col-span-2 flex gap-1 justify-center flex-wrap">
                     <button onclick="saveUserSettings('${uid}')" class="bg-purple-600 text-white px-2 py-2 rounded-xl text-[10px] font-black">💾</button>
                     <button onclick="showUserCountries('${uid}')" class="bg-cyan-600 text-white px-2 py-2 rounded-xl text-[10px] font-black" title="دول الزوار">🌍</button>
@@ -830,48 +838,63 @@ async function showUserCountries(uid) {
     container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-3">⏳ جاري التحميل...</p>';
 
     try {
-        const [countriesSnap, settingsSnap] = await Promise.all([
+        const [countriesSnap, settingsSnap, userSnap] = await Promise.all([
             db.ref('countries/' + uid).once('value'),
-            db.ref('users/' + uid + '/countrySettings').once('value')
+            db.ref('users/' + uid + '/countrySettings').once('value'),
+            db.ref('users/' + uid).once('value')
         ]);
         const data = countriesSnap.val() || {};
         const userSettings = settingsSnap.val() || {};
+        const userData = userSnap.val() || {};
+        const poolClicks = userData.poolClicks || 0;
+        const defaultClicks = userData.customClicksNeeded !== undefined ? userData.customClicksNeeded : GLOBAL_CLICKS_NEEDED;
 
         const top5 = Object.entries(data)
-            .map(([code, c]) => ({ code, clicks: c.clicks || 0, earnings: c.earnings || 0 }))
+            .map(([code, c]) => ({ code, clicks: c.clicks || 0, customClicks: c.customClicks || 0, earnings: c.earnings || 0 }))
             .filter(c => c.clicks > 0)
             .sort((a, b) => b.clicks - a.clicks)
             .slice(0, 5);
 
+        let html = `
+        <div class="glass-card p-3 rounded-2xl border border-cyan-500/30 bg-cyan-500/5 mb-3">
+            <p class="text-[11px] font-black text-cyan-700 mb-1">📊 المجمع العام (الدول غير المخصصة):</p>
+            <p class="text-[10px] text-slate-600 font-bold">${poolClicks} / ${defaultClicks} ضغطة (${Math.min(100, Math.round((poolClicks/defaultClicks)*100))}%)</p>
+        </div>`;
+
         if (top5.length === 0) {
-            container.innerHTML = '<p class="text-[10px] text-slate-500 text-center py-3">لا يوجد زوار من دول محددة بعد</p>';
+            container.innerHTML = html + '<p class="text-[10px] text-slate-500 text-center py-3">لا يوجد زوار من دول محددة بعد</p>';
             return;
         }
 
-        let html = '<p class="text-[10px] font-black text-cyan-600 mb-3">🌍 أفضل 5 دول — اضبط العتبة والسعر لكل دولة:</p>';
+        html += '<p class="text-[10px] font-black text-cyan-600 mb-3">🌍 أفضل 5 دول — اضبط العتبة والسعر لكل دولة:</p>';
         html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">';
 
         top5.forEach((c, i) => {
             const s = userSettings[c.code] || {};
-            const thresholdVal = s.threshold !== undefined ? s.threshold : '';
+            const isCustom = s.threshold !== undefined;
+            const thresholdVal = isCustom ? s.threshold : '';
             const priceVal = s.price !== undefined ? s.price : '';
             const rankColors = ['from-amber-400 to-yellow-500','from-slate-300 to-slate-400','from-orange-400 to-orange-600','from-cyan-400 to-cyan-600','from-blue-400 to-blue-600'];
             const rankEmoji = ['🥇','🥈','🥉','🏅','🏅'];
+            const customStatus = isCustom ? `<span class="text-[9px] text-emerald-600 font-black">⚡ ${c.customClicks}/${s.threshold}</span>` : `<span class="text-[9px] text-slate-400 font-bold">(ضمن المجمع)</span>`;
             html += `
-            <div class="glass-card p-3 rounded-2xl border border-white/10">
+            <div class="glass-card p-3 rounded-2xl border ${isCustom ? 'border-emerald-500/40' : 'border-white/10'}">
                 <div class="flex items-center gap-2 mb-3">
                     <div class="w-7 h-7 rounded-full bg-gradient-to-br ${rankColors[i]} flex items-center justify-center text-white font-black text-[11px] flex-shrink-0">${i+1}</div>
                     <span class="text-2xl">${countryFlag(c.code)}</span>
                     <div class="flex-1 min-w-0">
                         <p class="text-[11px] font-black truncate">${rankEmoji[i]} ${maskCountry(countryName(c.code))}</p>
-                        <p class="text-[8px] text-slate-500 font-bold">${c.clicks} زائر · $${c.earnings.toFixed(2)} أرباح</p>
+                        <p class="text-[8px] text-slate-500 font-bold">${c.clicks} زائر · $${c.earnings.toFixed(2)} أرباح · ${customStatus}</p>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 mb-2">
-                    <div><label class="text-[8px] text-slate-500 font-black block mb-1">🖱️ عدد العمليات</label><input type="number" id="thr_${uid}_${c.code}" value="${thresholdVal}" min="1" step="1" placeholder="افتراضي (${GLOBAL_CLICKS_NEEDED})" class="admin-input-sm"></div>
-                    <div><label class="text-[8px] text-slate-500 font-black block mb-1">💰 السعر ($)</label><input type="number" id="prc_${uid}_${c.code}" value="${priceVal}" min="0.001" step="0.001" placeholder="افتراضي ($${GLOBAL_BASE_PRICE.toFixed(3)})" class="admin-input-sm"></div>
+                    <div><label class="text-[8px] text-slate-500 font-black block mb-1">🖱️ عدد العمليات</label><input type="number" id="thr_${uid}_${c.code}" value="${thresholdVal}" min="1" step="1" placeholder="اتركه فارغ (افتراضي)" class="admin-input-sm"></div>
+                    <div><label class="text-[8px] text-slate-500 font-black block mb-1">💰 السعر ($)</label><input type="number" id="prc_${uid}_${c.code}" value="${priceVal}" min="0.001" step="0.001" placeholder="اتركه فارغ (افتراضي)" class="admin-input-sm"></div>
                 </div>
-                <button onclick="saveCountrySettings('${uid}','${c.code}')" class="btn-primary w-full py-2 rounded-xl text-[10px]">💾 حفظ إعدادات ${maskCountry(countryName(c.code))}</button>
+                <div class="flex gap-2">
+                    <button onclick="saveCountrySettings('${uid}','${c.code}')" class="btn-primary flex-1 py-2 rounded-xl text-[10px]">💾 حفظ إعدادات ${maskCountry(countryName(c.code))}</button>
+                    ${isCustom ? `<button onclick="clearCountrySettings('${uid}','${c.code}')" class="bg-amber-500/30 text-amber-700 px-3 py-2 rounded-xl text-[10px] font-black" title="إلغاء التخصيص">↩️</button>` : ''}
+                </div>
             </div>`;
         });
         html += '</div>';
@@ -886,10 +909,21 @@ function saveCountrySettings(uid, code) {
     const prcEl = document.getElementById('prc_' + uid + '_' + code);
     const threshold = parseInt(thrEl.value);
     const price = parseFloat(prcEl.value);
-    if (!threshold || threshold < 1) return showNotification("أدخل عدد عمليات صحيح", "blue");
+
+    if (!threshold || threshold < 1) {
+        return clearCountrySettings(uid, code);
+    }
     if (!price || price <= 0) return showNotification("أدخل سعر صحيح", "blue");
+
     db.ref('users/' + uid + '/countrySettings/' + code).set({ threshold, price })
     .then(() => showNotification(`✅ ${maskCountry(countryName(code))}: كل ${threshold} عملية = $${price.toFixed(3)}`, 'green'))
+    .catch(err => showNotification('خطأ: ' + err.message, 'blue'));
+}
+
+function clearCountrySettings(uid, code) {
+    if (!confirm(`إلغاء تخصيص ${maskCountry(countryName(code))}؟ سيتم دمجها مع المجمع العام`)) return;
+    db.ref('users/' + uid + '/countrySettings/' + code).remove()
+    .then(() => showNotification(`↩️ ${maskCountry(countryName(code))} رجعت للمجمع العام`, 'green'))
     .catch(err => showNotification('خطأ: ' + err.message, 'blue'));
 }
 
@@ -988,6 +1022,7 @@ function ensureUserRecord(user, isGoogle = false) {
                 todayBalance: 0,
                 totalBalance: 0,
                 withdrawableBalance: 0,
+                poolClicks: 0,
                 lastResetDay: "",
                 referralCount: 0,
                 refEarnings: 0,
@@ -1130,6 +1165,7 @@ let GLOBAL_REDIRECT_LINK="https://ucloudykyz.com/s/2126195321808887809";
 db.ref('settings/redirectLink').on('value',snap=>{if(snap.val()){GLOBAL_REDIRECT_LINK=snap.val();const d=document.getElementById('current-link-display');if(d)d.innerText="الرابط النشط: "+GLOBAL_REDIRECT_LINK;}});
 function updateGlobalLink(){const l=document.getElementById('admin-new-link').value.trim();if(!l.startsWith('http'))return showNotification("رابط غير صحيح","blue");db.ref('settings').update({redirectLink:l}).then(()=>{showNotification("تم التحديث ✅","green");document.getElementById('admin-new-link').value="";});}
 
+// ========== REDIRECT LOGIC (NEW: Pool System) ==========
 async function checkAndRedirect() {
     const refId = new URLSearchParams(window.location.search).get("ref");
     if (!refId) return;
@@ -1164,50 +1200,71 @@ async function checkAndRedirect() {
                     const log = snap.val() || {};
                     if (Object.values(log).some(e => e === uk)) { window.location.replace(finalLink); return; }
 
+                    // فحص إذا الدولة مخصصة أو لا
                     db.ref('users/' + refId + '/countrySettings/' + visitorCountry).once('value').then(cs => {
                         const countrySettings = cs.val();
-                        const clicksNeeded = (countrySettings && countrySettings.threshold) || defClicks;
-                        const com = (countrySettings && countrySettings.price) || defPrice;
+                        const isCustomized = countrySettings && countrySettings.threshold !== undefined;
 
-                        db.ref('countries/' + refId + '/' + visitorCountry).once('value').then(cSnap => {
+                        Promise.all([
+                            db.ref('users/' + refId).once('value'),
+                            db.ref('countries/' + refId + '/' + visitorCountry).once('value')
+                        ]).then(([us, cSnap]) => {
+                            const ud = us.val() || {};
                             const countryData = cSnap.val() || {};
-                            const currentCountryClicks = countryData.clicks || 0;
-                            const currentGroups = Math.floor(currentCountryClicks / clicksNeeded);
-                            const newGroups = Math.floor((currentCountryClicks + 1) / clicksNeeded);
-                            const shouldEarn = (newGroups > currentGroups);
+                            const today = new Date().toISOString().split('T')[0];
+                            const u = {};
+
+                            // تحديثات العرض الأساسية (دائماً)
+                            u['users/' + refId + '/clicks'] = (ud.clicks || 0) + 1;
+                            u['users/' + refId + '/todayClicks'] = (ud.todayClicks || 0) + 1;
+                            u['daily_log/' + refId + '/' + today + '/clicks'] = firebase.database.ServerValue.increment(1);
+                            u['countries/' + refId + '/' + visitorCountry + '/clicks'] = firebase.database.ServerValue.increment(1);
+
+                            let shouldEarn = false;
+                            let priceToGive = defPrice;
+
+                            if (isCustomized) {
+                                // ===== دولة مخصصة - عداد منفصل =====
+                                const threshold = countrySettings.threshold;
+                                priceToGive = countrySettings.price || defPrice;
+
+                                const currentCustomClicks = countryData.customClicks || 0;
+                                const currentGroups = Math.floor(currentCustomClicks / threshold);
+                                const newGroups = Math.floor((currentCustomClicks + 1) / threshold);
+                                shouldEarn = (newGroups > currentGroups);
+
+                                u['countries/' + refId + '/' + visitorCountry + '/customClicks'] = currentCustomClicks + 1;
+                            } else {
+                                // ===== الإفتراضي - عداد عام لكل الدول =====
+                                const currentPool = ud.poolClicks || 0;
+                                const currentGroups = Math.floor(currentPool / defClicks);
+                                const newGroups = Math.floor((currentPool + 1) / defClicks);
+                                shouldEarn = (newGroups > currentGroups);
+
+                                u['users/' + refId + '/poolClicks'] = currentPool + 1;
+                                priceToGive = defPrice;
+                            }
+
+                            if (shouldEarn) {
+                                u['users/' + refId + '/todayBalance'] = firebase.database.ServerValue.increment(priceToGive);
+                                u['users/' + refId + '/totalBalance'] = firebase.database.ServerValue.increment(priceToGive);
+                                u['daily_log/' + refId + '/' + today + '/earnings'] = firebase.database.ServerValue.increment(priceToGive);
+                                u['daily_log/' + refId + '/' + today + '/clickRate'] = priceToGive;
+                                u['daily_log/' + refId + '/' + today + '/successful_ops'] = firebase.database.ServerValue.increment(1);
+                                u['countries/' + refId + '/' + visitorCountry + '/earnings'] = firebase.database.ServerValue.increment(priceToGive);
+
+                                if (ud.referredBy) {
+                                    const rc = Number((priceToGive * 0.1).toFixed(3));
+                                    u['users/' + ud.referredBy + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
+                                    u['users/' + ud.referredBy + '/todayBalance'] = firebase.database.ServerValue.increment(rc);
+                                    u['users/' + ud.referredBy + '/totalBalance'] = firebase.database.ServerValue.increment(rc);
+                                    u['daily_log/' + ud.referredBy + '/' + today + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
+                                }
+                            }
 
                             db.ref('clicks_log/' + refId).push(uk);
-
-                            db.ref('users/' + refId).once('value').then(us => {
-                                const ud = us.val() || {};
-                                const today = new Date().toISOString().split('T')[0];
-                                const u = {};
-
-                                u['users/' + refId + '/clicks'] = (ud.clicks || 0) + 1;
-                                u['users/' + refId + '/todayClicks'] = (ud.todayClicks || 0) + 1;
-                                u['daily_log/' + refId + '/' + today + '/clicks'] = firebase.database.ServerValue.increment(1);
-                                u['countries/' + refId + '/' + visitorCountry + '/clicks'] = firebase.database.ServerValue.increment(1);
-
-                                if (shouldEarn) {
-                                    u['users/' + refId + '/todayBalance'] = firebase.database.ServerValue.increment(com);
-                                    u['users/' + refId + '/totalBalance'] = firebase.database.ServerValue.increment(com);
-                                    u['daily_log/' + refId + '/' + today + '/earnings'] = firebase.database.ServerValue.increment(com);
-                                    u['daily_log/' + refId + '/' + today + '/clickRate'] = com;
-                                    u['daily_log/' + refId + '/' + today + '/successful_ops'] = firebase.database.ServerValue.increment(1);
-                                    u['countries/' + refId + '/' + visitorCountry + '/earnings'] = firebase.database.ServerValue.increment(com);
-
-                                    if (ud.referredBy) {
-                                        const rc = Number((com * 0.1).toFixed(3));
-                                        u['users/' + ud.referredBy + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
-                                        u['users/' + ud.referredBy + '/todayBalance'] = firebase.database.ServerValue.increment(rc);
-                                        u['users/' + ud.referredBy + '/totalBalance'] = firebase.database.ServerValue.increment(rc);
-                                        u['daily_log/' + ud.referredBy + '/' + today + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
-                                    }
-                                }
-
-                                db.ref().update(u).then(() => window.location.replace(finalLink))
-                                  .catch(() => window.location.replace(finalLink));
-                            }).catch(() => window.location.replace(finalLink));
+                            db.ref().update(u).then(() => window.location.replace(finalLink))
+                              .catch(() => window.location.replace(finalLink));
                         }).catch(() => window.location.replace(finalLink));
                     }).catch(() => window.location.replace(finalLink));
                 }).catch(() => window.location.replace(finalLink));
