@@ -2,7 +2,7 @@ name: Daily Balance Reset
 
 on:
   schedule:
-    - cron: '10 0 * * *' # الساعة 3:10 صباحاً بتوقيت بغداد (لتجنب زحام GitHub)
+    - cron: '7 0 * * *' # الساعة 3:07 صباحاً بتوقيت بغداد
   workflow_dispatch: # للتشغيل اليدوي
 
 jobs:
