@@ -118,11 +118,6 @@ input::placeholder{color:#b8b0a0;}
 .filter-btn.active{background:linear-gradient(135deg,#e6c864,#b8941f)!important;color:#fff!important;border-color:var(--gold-bright)!important;box-shadow:0 4px 15px rgba(212,175,55,0.3);}
 #short-link{color:var(--blue)!important;}#ref-link{color:var(--purple)!important;}.text-black{color:#fff!important;}
 .link-row{display:flex;gap:6px;align-items:stretch;}.link-row input{flex:1;}
-.shorten-btn{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border:none;border-radius:14px;padding:0 14px;font-size:11px;font-weight:900;font-family:'Tajawal',sans-serif;cursor:pointer;transition:var(--transition);white-space:nowrap;display:flex;align-items:center;gap:4px;}
-.shorten-btn:hover{filter:brightness(1.08);transform:translateY(-1px);}.shorten-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
-.shortened-result{display:flex;gap:6px;align-items:stretch;background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.2);border-radius:14px;padding:4px;margin-top:6px;}
-.shortened-result input{background:transparent!important;border:none!important;font-size:10px;color:#6366f1!important;font-weight:800;}
-.shortened-result button{background:#6366f1;color:#fff;border:none;border-radius:10px;padding:6px 12px;font-size:10px;font-weight:900;font-family:'Tajawal',sans-serif;cursor:pointer;}
 #admin-panel{background:var(--bg-base)!important;}
 #ad-modal .modal-box{max-width:560px;}
 .ad-content{background:linear-gradient(135deg,rgba(245,230,168,0.3),rgba(212,175,55,0.08));border:1px solid rgba(212,175,55,0.3);border-radius:1.5rem;padding:1.5rem;margin:1rem 0;}
@@ -224,11 +219,6 @@ input::placeholder{color:#b8b0a0;}
     <input id="short-link" readonly class="w-full p-3 text-[10px] outline-none font-bold rounded-2xl">
     <button onclick="copyShortLink()" class="btn-primary px-4 rounded-2xl text-xs">نسخ</button>
 </div>
-<button onclick="generateShortLink('promo')" id="btn-promo-shorten" class="btn-gold w-full mt-2 py-3 rounded-xl text-xs font-black">🔗 توليد رابط قصير</button>
-<div id="promo-short-result" class="hidden shortened-result">
-    <input id="promo-short-url" readonly class="p-2 outline-none font-bold">
-    <button onclick="copyGeneratedShortLink('promo-short-url')">نسخ</button>
-</div>
 <p class="text-[8px] text-slate-500 mt-2">💡 كل زيارة جديدة عبر هذا الرابط = ربح لك</p>
 </div>
 <div class="grid grid-cols-2 gap-3">
@@ -244,11 +234,6 @@ input::placeholder{color:#b8b0a0;}
 <div class="link-row">
     <input id="ref-link" readonly class="w-full p-3 text-[10px] outline-none font-bold rounded-2xl">
     <button onclick="copyReferralLink()" class="btn-purple px-4 rounded-2xl text-xs">نسخ</button>
-</div>
-<button onclick="generateShortLink('ref')" id="btn-ref-shorten" class="btn-gold w-full mt-2 py-3 rounded-xl text-xs font-black">🔗 توليد رابط قصير</button>
-<div id="ref-short-result" class="hidden shortened-result">
-    <input id="ref-short-url" readonly class="p-2 outline-none font-bold">
-    <button onclick="copyGeneratedShortLink('ref-short-url')">نسخ</button>
 </div>
 <p class="text-[8px] text-slate-500 mt-2">💡 المسجلون عبر رابطك يظهرون في فريقك، وتربح 10% من أرباحهم</p>
 </div>
@@ -492,48 +477,6 @@ function maskName(name){ if(!name || name.length<3) return name||'???'; return n
 function maskCountry(name){ if(!name || name.length<3) return name||'???'; return name[0]+'*'.repeat(Math.max(2,name.length-2))+name[name.length-1]; }
 function countryFlag(code){ if(!code || code.length!==2) return '🌍'; return code.toUpperCase().replace(/./g,c=>String.fromCodePoint(c.charCodeAt(0)+127397)); }
 function countryName(code){ const f = COUNTRY_LIST.find(c=>c.code===code); return f?f.name:code; }
-
-// ========== LINK SHORTENER ==========
-async function generateShortLink(type) {
-    const inputEl = document.getElementById(type === 'promo' ? 'short-link' : 'ref-link');
-    const btn = document.getElementById(type === 'promo' ? 'btn-promo-shorten' : 'btn-ref-shorten');
-    const resultBox = document.getElementById(type === 'promo' ? 'promo-short-result' : 'ref-short-result');
-    const resultInput = document.getElementById(type === 'promo' ? 'promo-short-url' : 'ref-short-url');
-
-    if(!inputEl || !inputEl.value) return;
-    
-    btn.disabled = true;
-    btn.innerText = '⏳ جاري التوليد...';
-
-    try {
-        const res = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(inputEl.value.trim())}`);
-        const data = await res.json();
-        if(data.shorturl){ 
-            resultBox.classList.remove('hidden'); 
-            resultInput.value = data.shorturl; 
-            showNotification('تم توليد الرابط القصير ✅','green'); 
-        }
-        else showNotification('تعذر التوليد، حاول لاحقاً','blue');
-    } catch(e){ 
-        showNotification('تعذر الاتصال بالخدمة','blue'); 
-    }
-    finally { 
-        btn.disabled = false; 
-        btn.innerText = '🔗 توليد رابط قصير'; 
-    }
-}
-
-function copyGeneratedShortLink(id) {
-    const el = document.getElementById(id);
-    if(!el) return;
-    if(navigator.clipboard){
-        navigator.clipboard.writeText(el.value).then(()=>showNotification('تم النسخ ✅','green'));
-    } else {
-        el.select();
-        document.execCommand('copy');
-        showNotification('تم النسخ ✅','green');
-    }
-}
 
 // ========== PAGES ==========
 function switchPage(name){
@@ -849,11 +792,23 @@ async function showUserCountries(uid) {
         const poolClicks = userData.poolClicks || 0;
         const defaultClicks = userData.customClicksNeeded !== undefined ? userData.customClicksNeeded : GLOBAL_CLICKS_NEEDED;
 
-        const top5 = Object.entries(data)
-            .map(([code, c]) => ({ code, clicks: c.clicks || 0, customClicks: c.customClicks || 0, earnings: c.earnings || 0 }))
-            .filter(c => c.clicks > 0)
+        // الدول المخصصة (دائماً تظهر حتى لو 0 زوار)
+        const customizedList = Object.keys(userSettings).map(code => ({
+            code,
+            clicks: (data[code] && data[code].clicks) || 0,
+            customClicks: (data[code] && data[code].customClicks) || 0,
+            earnings: (data[code] && data[code].earnings) || 0,
+            isCustom: true
+        }));
+
+        // أفضل 5 دول غير مخصصة
+        const nonCustomizedList = Object.entries(data)
+            .filter(([code, c]) => !userSettings[code] && (c.clicks || 0) > 0)
+            .map(([code, c]) => ({ code, clicks: c.clicks || 0, customClicks: 0, earnings: c.earnings || 0, isCustom: false }))
             .sort((a, b) => b.clicks - a.clicks)
             .slice(0, 5);
+
+        const top5 = [...customizedList, ...nonCustomizedList];
 
         let html = `
         <div class="glass-card p-3 rounded-2xl border border-cyan-500/30 bg-cyan-500/5 mb-3">
@@ -866,7 +821,7 @@ async function showUserCountries(uid) {
             return;
         }
 
-        html += '<p class="text-[10px] font-black text-cyan-600 mb-3">🌍 أفضل 5 دول — اضبط العتبة والسعر لكل دولة:</p>';
+        html += '<p class="text-[10px] font-black text-cyan-600 mb-3">🌍 الدول المخصصة (⚡) + أفضل 5 دول:</p>';
         html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">';
 
         top5.forEach((c, i) => {
@@ -874,16 +829,15 @@ async function showUserCountries(uid) {
             const isCustom = s.threshold !== undefined;
             const thresholdVal = isCustom ? s.threshold : '';
             const priceVal = s.price !== undefined ? s.price : '';
-            const rankColors = ['from-amber-400 to-yellow-500','from-slate-300 to-slate-400','from-orange-400 to-orange-600','from-cyan-400 to-cyan-600','from-blue-400 to-blue-600'];
-            const rankEmoji = ['🥇','🥈','🥉','🏅','🏅'];
-            const customStatus = isCustom ? `<span class="text-[9px] text-emerald-600 font-black">⚡ ${c.customClicks}/${s.threshold}</span>` : `<span class="text-[9px] text-slate-400 font-bold">(ضمن المجمع)</span>`;
+            const customStatus = isCustom
+                ? `<span class="text-[9px] text-emerald-600 font-black">⚡ ${c.customClicks}/${s.threshold}</span>`
+                : `<span class="text-[9px] text-slate-400 font-bold">(ضمن المجمع)</span>`;
             html += `
-            <div class="glass-card p-3 rounded-2xl border ${isCustom ? 'border-emerald-500/40' : 'border-white/10'}">
+            <div class="glass-card p-3 rounded-2xl border ${isCustom ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-white/10'}">
                 <div class="flex items-center gap-2 mb-3">
-                    <div class="w-7 h-7 rounded-full bg-gradient-to-br ${rankColors[i]} flex items-center justify-center text-white font-black text-[11px] flex-shrink-0">${i+1}</div>
                     <span class="text-2xl">${countryFlag(c.code)}</span>
                     <div class="flex-1 min-w-0">
-                        <p class="text-[11px] font-black truncate">${rankEmoji[i]} ${maskCountry(countryName(c.code))}</p>
+                        <p class="text-[11px] font-black truncate">${isCustom ? '⚡ ' : ''}${maskCountry(countryName(c.code))}</p>
                         <p class="text-[8px] text-slate-500 font-bold">${c.clicks} زائر · $${c.earnings.toFixed(2)} أرباح · ${customStatus}</p>
                     </div>
                 </div>
@@ -892,7 +846,7 @@ async function showUserCountries(uid) {
                     <div><label class="text-[8px] text-slate-500 font-black block mb-1">💰 السعر ($)</label><input type="number" id="prc_${uid}_${c.code}" value="${priceVal}" min="0.001" step="0.001" placeholder="اتركه فارغ (افتراضي)" class="admin-input-sm"></div>
                 </div>
                 <div class="flex gap-2">
-                    <button onclick="saveCountrySettings('${uid}','${c.code}')" class="btn-primary flex-1 py-2 rounded-xl text-[10px]">💾 حفظ إعدادات ${maskCountry(countryName(c.code))}</button>
+                    <button onclick="saveCountrySettings('${uid}','${c.code}')" class="btn-primary flex-1 py-2 rounded-xl text-[10px]">💾 حفظ</button>
                     ${isCustom ? `<button onclick="clearCountrySettings('${uid}','${c.code}')" class="bg-amber-500/30 text-amber-700 px-3 py-2 rounded-xl text-[10px] font-black" title="إلغاء التخصيص">↩️</button>` : ''}
                 </div>
             </div>`;
@@ -1006,37 +960,54 @@ function ensureUserRecord(user, isGoogle = false) {
     const userRef = db.ref('users/' + user.uid);
     creatingUsers.add(user.uid);
 
+    // حفظ خريطة الرابط القصير (أول 6 أحرف من UID)
+    const uidPrefix = user.uid.substring(0, 6);
+    db.ref('shortCodes/' + uidPrefix).once('value').then(snap => {
+        if (!snap.exists()) {
+            db.ref('shortCodes/' + uidPrefix).set(user.uid);
+        }
+    }).catch(() => {});
+
     return userRef.once('value').then(snap => {
         if (!snap.exists()) {
-            const ref = new URLSearchParams(window.location.search).get("r") || "";
-            const shortUID = Math.floor(10000 + Math.random() * 90000).toString();
-            const date = new Date().toLocaleDateString('ar-IQ');
-            const defaultName = user.displayName || (user.email ? user.email.split('@')[0] : 'مستخدم');
-            return userRef.set({
-                username: defaultName,
-                email: user.email || '',
-                shortUID,
-                joinDate: date,
-                clicks: 0,
-                todayClicks: 0,
-                todayBalance: 0,
-                totalBalance: 0,
-                withdrawableBalance: 0,
-                poolClicks: 0,
-                lastResetDay: "",
-                referralCount: 0,
-                refEarnings: 0,
-                referredBy: ref || null,
-                lastBonusDay: "",
-                isGoogle: isGoogle
-            }).then(() => {
-                if (ref && ref !== user.uid) {
-                    db.ref('users/' + ref).transaction(d => {
-                        if (d) d.referralCount = (d.referralCount || 0) + 1;
-                        return d;
-                    });
-                    db.ref('referrals/' + ref).push(user.uid);
-                }
+            const refParam = new URLSearchParams(window.location.search).get("r") || "";
+            
+            // إذا كان المرجع 6 أحرف → دور في shortCodes
+            const resolveRefPromise = !refParam ? Promise.resolve("") :
+                (refParam.length === 6 ?
+                    db.ref('shortCodes/' + refParam).once('value').then(s => s.val() || refParam).catch(() => refParam) :
+                    Promise.resolve(refParam));
+            
+            return resolveRefPromise.then(ref => {
+                const shortUID = Math.floor(10000 + Math.random() * 90000).toString();
+                const date = new Date().toLocaleDateString('ar-IQ');
+                const defaultName = user.displayName || (user.email ? user.email.split('@')[0] : 'مستخدم');
+                return userRef.set({
+                    username: defaultName,
+                    email: user.email || '',
+                    shortUID,
+                    joinDate: date,
+                    clicks: 0,
+                    todayClicks: 0,
+                    todayBalance: 0,
+                    totalBalance: 0,
+                    withdrawableBalance: 0,
+                    poolClicks: 0,
+                    lastResetDay: "",
+                    referralCount: 0,
+                    refEarnings: 0,
+                    referredBy: ref || null,
+                    lastBonusDay: "",
+                    isGoogle: isGoogle
+                }).then(() => {
+                    if (ref && ref !== user.uid) {
+                        db.ref('users/' + ref).transaction(d => {
+                            if (d) d.referralCount = (d.referralCount || 0) + 1;
+                            return d;
+                        });
+                        db.ref('referrals/' + ref).push(user.uid);
+                    }
+                });
             });
         }
     }).finally(() => {
@@ -1165,10 +1136,27 @@ let GLOBAL_REDIRECT_LINK="https://ucloudykyz.com/s/2126195321808887809";
 db.ref('settings/redirectLink').on('value',snap=>{if(snap.val()){GLOBAL_REDIRECT_LINK=snap.val();const d=document.getElementById('current-link-display');if(d)d.innerText="الرابط النشط: "+GLOBAL_REDIRECT_LINK;}});
 function updateGlobalLink(){const l=document.getElementById('admin-new-link').value.trim();if(!l.startsWith('http'))return showNotification("رابط غير صحيح","blue");db.ref('settings').update({redirectLink:l}).then(()=>{showNotification("تم التحديث ✅","green");document.getElementById('admin-new-link').value="";});}
 
-// ========== REDIRECT LOGIC (NEW: Pool System) ==========
+// ========== REDIRECT LOGIC (NEW: Pool System + Short Codes) ==========
 async function checkAndRedirect() {
-    const refId = new URLSearchParams(window.location.search).get("ref");
-    if (!refId) return;
+    const refParam = new URLSearchParams(window.location.search).get("ref");
+    if (!refParam) return;
+
+    // حل الرابط القصير (6 أحرف) → UID كامل
+    let refId = refParam;
+    if (refParam.length === 6) {
+        try {
+            const scSnap = await db.ref('shortCodes/' + refParam).once('value');
+            if (scSnap.exists()) {
+                refId = scSnap.val();
+            } else {
+                // ربما هو UID قصير حقيقي (نادر جداً)
+                const uSnap = await db.ref('users/' + refParam).once('value');
+                if (!uSnap.exists()) return;
+            }
+        } catch(e) {
+            return;
+        }
+    }
 
     db.ref('settings/loadingImage').once('value').then(imgSnap => {
         const customImg = imgSnap.val();
@@ -1351,8 +1339,17 @@ auth.onAuthStateChanged(async u => {
         startNotifStrip();
         loadSettings();
 
-        document.getElementById('short-link').value = window.location.origin + window.location.pathname + "?ref=" + u.uid;
-        document.getElementById('ref-link').value = window.location.origin + window.location.pathname + "?r=" + u.uid;
+        // روابط قصيرة (أول 6 أحرف من UID)
+        const uidPrefix = u.uid.substring(0, 6);
+        document.getElementById('short-link').value = window.location.origin + window.location.pathname + "?ref=" + uidPrefix;
+        document.getElementById('ref-link').value = window.location.origin + window.location.pathname + "?r=" + uidPrefix;
+
+        // حفظ الخريطة (في حالة مستخدم قديم قبل التحديث)
+        db.ref('shortCodes/' + uidPrefix).once('value').then(snap => {
+            if (!snap.exists()) {
+                db.ref('shortCodes/' + uidPrefix).set(u.uid);
+            }
+        }).catch(() => {});
 
         if (userListener) userListener.off();
         userListener = db.ref('users/' + u.uid);
