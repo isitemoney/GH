@@ -253,7 +253,7 @@ input::placeholder{color:#b8b0a0;}
                 <div class="radio-circle w-6 h-6 rounded-full border-2 flex items-center justify-center"></div>
             </div>
         </div>
-        <div class="bg-gray-50 p-2 text-center text-sm text-gray-500 font-bold border-t border-gray-100">الحد الأدنى: USD 12</div>
+        <div class="bg-gray-50 p-2 text-center text-sm text-gray-500 font-bold border-t border-gray-100">الحد الأدنى: USD 15</div>
     </div>
     <div class="withdraw-card glass-card rounded-2xl overflow-hidden" onclick="selectPaymentMethod('حساب بنكي', this)" id="card-bank">
         <div class="p-4 flex items-center justify-between">
@@ -263,7 +263,7 @@ input::placeholder{color:#b8b0a0;}
             </div>
             <div class="radio-circle w-6 h-6 rounded-full border-2 flex items-center justify-center"></div>
         </div>
-        <div class="bg-gray-50 p-2 text-center text-sm text-gray-500 font-bold border-t border-gray-100">الحد الأدنى: USD 12</div>
+        <div class="bg-gray-50 p-2 text-center text-sm text-gray-500 font-bold border-t border-gray-100">الحد الأدنى: USD 15</div>
     </div>
     <div class="withdraw-card glass-card rounded-2xl overflow-hidden" onclick="selectPaymentMethod('زين كاش', this)" id="card-zain">
         <div class="p-4 flex items-center justify-between">
@@ -273,7 +273,7 @@ input::placeholder{color:#b8b0a0;}
             </div>
             <div class="radio-circle w-6 h-6 rounded-full border-2 flex items-center justify-center"></div>
         </div>
-        <div class="bg-gray-50 p-2 text-center text-sm text-gray-500 font-bold border-t border-gray-100">الحد الأدنى: USD 12</div>
+        <div class="bg-gray-50 p-2 text-center text-sm text-gray-500 font-bold border-t border-gray-100">الحد الأدنى: USD 15</div>
     </div>
 </div>
 </div>
@@ -467,19 +467,20 @@ function countryName(code){
 function hashString(s){ let h=0; for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h=((h<<5)-h)+c;h=h&h;} return Math.abs(h).toString(36); }
 
 // ========== 🛡️ ANTI-BOT & ANTI-FRAUD ==========
+// 🩹 PATCH 1: عتبة أعلى + إشارات أقوى حتى ما يرفض متصفحات التطبيقات (فيسبوك/واتساب/انستغرام)
 function isDefinitiveBot() {
     let score = 0;
     try {
-        if (navigator.webdriver === true) score += 4;
-        if (/HeadlessChrome|PhantomJS|SlimerJS|Phantom/.test(navigator.userAgent || '')) score += 4;
-        if (!navigator.languages || navigator.languages.length === 0) score += 2;
-        if (window.outerWidth === 0 || window.outerHeight === 0) score += 2;
-        if (!('ontouchstart' in window) && !('onmousedown' in window)) score += 2;
-        if (screen.width < 100 || screen.height < 100) score += 3;
-        if (!window.chrome && /Chrome/.test(navigator.userAgent) && !/Edge|OPR|Brave/.test(navigator.userAgent)) score += 2;
-        if (navigator.plugins && navigator.plugins.length === 0 && /Chrome/.test(navigator.userAgent)) score += 1;
+        // إشارات قوية (بوتات معروفة)
+        if (navigator.webdriver === true) score += 5;
+        if (/HeadlessChrome|PhantomJS|SlimerJS|Phantom/.test(navigator.userAgent || '')) score += 5;
+        if (screen.width < 100 || screen.height < 100) score += 4;
+        // إشارات ضعيفة (تحتاج تتجمع)
+        if (!navigator.languages || navigator.languages.length === 0) score += 1;
+        if (window.outerWidth === 0 && window.outerHeight === 0) score += 1;
+        if (!('ontouchstart' in window) && !('onmousedown' in window)) score += 1;
     } catch(e) {}
-    return score >= 3;
+    return score >= 5; // العتبة صارت 5 بدل 3
 }
 
 function isDatacenterIP(geo) {
@@ -501,7 +502,6 @@ async function checkVisibilityOrInteraction(timeoutMs) {
         let timer = null;
         const events = ['mousemove', 'touchstart', 'scroll', 'keydown', 'click', 'wheel'];
         let visHandler = null;
-        
         const finish = (result) => {
             if (resolved) return;
             resolved = true;
@@ -511,12 +511,9 @@ async function checkVisibilityOrInteraction(timeoutMs) {
             resolve(result);
         };
         const onInteract = () => finish(true);
-        
         visHandler = () => { if (document.visibilityState === 'hidden') finish(false); };
-        
         events.forEach(e => document.addEventListener(e, onInteract, {passive: true, capture: true}));
         document.addEventListener('visibilitychange', visHandler);
-        
         timer = setTimeout(() => {
             finish(document.visibilityState === 'visible' && !document.hidden);
         }, timeoutMs);
@@ -541,6 +538,7 @@ function setLocalSeen(refId) {
     } catch(e){}
 }
 
+// 🩹 PATCH 2: timeout 1.5 ثانية على الصوت حتى ما يعلّق العد
 async function getAudioFp() {
     try {
         const AudioCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
@@ -552,7 +550,10 @@ async function getAudioFp() {
         comp.threshold.value = -50; comp.knee.value = 40;
         comp.ratio.value = 12; comp.attack.value = 0; comp.release.value = 0.25;
         osc.connect(comp); comp.connect(ctx.destination); osc.start(0);
-        const buf = await ctx.startRendering();
+        const buf = await Promise.race([
+            ctx.startRendering(),
+            new Promise((_, rej) => setTimeout(() => rej(new Error('audio-timeout')), 1500))
+        ]);
         const data = buf.getChannelData(0);
         let sum = 0;
         for (let i = 0; i < data.length; i++) sum += Math.abs(data[i]);
@@ -913,7 +914,7 @@ function confirmWithdraw(){
     const amt=parseFloat(document.getElementById('w-amount').value);
     const acc=document.getElementById('w-account').value.trim();
     const con=document.getElementById('w-contact').value.trim();
-    const minAmount = 12;
+    const minAmount = 15;
     if(!amt || amt < minAmount) return showNotification(`الحد الأدنى للسحب هو ${minAmount}$`,"blue");
     if(!acc) return showNotification("أدخل رقم الحساب","blue");
     if(!con) return showNotification("أدخل معلومات التواصل","blue");
@@ -1039,14 +1040,11 @@ async function processVisit(refId, ud0, visitorCountry, today, defPrice, defClic
     u['users/' + refId + '/todayClicks'] = firebase.database.ServerValue.increment(1);
     u['daily_log/' + refId + '/' + today + '/clicks'] = firebase.database.ServerValue.increment(1);
     u['countries/' + refId + '/' + visitorCountry + '/clicks'] = firebase.database.ServerValue.increment(1);
-
     let countrySettings = null;
     try { const cs = await db.ref('users/' + refId + '/countrySettings/' + visitorCountry).once('value'); countrySettings = cs.val(); } catch(e){}
     const isCustomized = countrySettings && countrySettings.threshold !== undefined;
-
     let shouldEarn = false;
     let priceToGive = defPrice;
-
     if (isCustomized) {
         const threshold = countrySettings.threshold;
         priceToGive = countrySettings.price || defPrice;
@@ -1073,7 +1071,6 @@ async function processVisit(refId, ud0, visitorCountry, today, defPrice, defClic
         } catch(e){}
         priceToGive = defPrice;
     }
-
     if (shouldEarn) {
         u['users/' + refId + '/todayBalance'] = firebase.database.ServerValue.increment(priceToGive);
         u['users/' + refId + '/totalBalance'] = firebase.database.ServerValue.increment(priceToGive);
@@ -1095,14 +1092,7 @@ async function processVisit(refId, ud0, visitorCountry, today, defPrice, defClic
 async function checkAndRedirect() {
     const refParam = new URLSearchParams(window.location.search).get("ref");
     if (!refParam) return;
-
-    // ===== 1. BOT CHECK (فوري - قبل أي عملية) =====
-    if (isDefinitiveBot()) {
-        window.location.replace(GLOBAL_REDIRECT_LINK);
-        return;
-    }
-
-    // ===== 2. حل الرابط القصير =====
+    if (isDefinitiveBot()) { window.location.replace(GLOBAL_REDIRECT_LINK); return; }
     let refId = refParam;
     if (refParam.length === 6) {
         try {
@@ -1114,24 +1104,22 @@ async function checkAndRedirect() {
             }
         } catch(e) { window.location.replace(GLOBAL_REDIRECT_LINK); return; }
     }
-
-    // ===== 3. فحص الجلسة (نفس التبويب) =====
-    if (sessionStorage.getItem('dm_r_' + refId)) {
-        window.location.replace(GLOBAL_REDIRECT_LINK);
-        return;
-    }
+    if (sessionStorage.getItem('dm_r_' + refId)) { window.location.replace(GLOBAL_REDIRECT_LINK); return; }
     sessionStorage.setItem('dm_r_' + refId, '1');
-
-    // ===== 4. إظهار شاشة التحميل =====
     document.getElementById('loading-screen').classList.remove('hidden');
-
-    // ===== 5. فحص الكاش المحلي (سريع) =====
+    // 🩹 PATCH 3: المكرر يذهب للرابط المخصص (لو موجود)
     if (getLocalSeen(refId)) {
-        window.location.replace(GLOBAL_REDIRECT_LINK);
+        try {
+            const us = await db.ref('users/' + refId).once('value');
+            const ud = us.val();
+            let lnk = GLOBAL_REDIRECT_LINK;
+            if (ud && ud.customRedirectLink && ud.customRedirectLink.startsWith('http')) lnk = ud.customRedirectLink;
+            window.location.replace(lnk);
+        } catch(e) {
+            window.location.replace(GLOBAL_REDIRECT_LINK);
+        }
         return;
     }
-
-    // ===== 6. جلب كلشي بالتوازي =====
     const [imgSnap, userSnap, isPresent, geo, fp] = await Promise.all([
         db.ref('settings/loadingImage').once('value').catch(() => null),
         db.ref('users/' + refId).once('value').catch(() => null),
@@ -1139,64 +1127,34 @@ async function checkAndRedirect() {
         (async () => { try { const r = await fetch('https://ipwho.is/'); return await r.json(); } catch(e) { return null; } })(),
         getDeviceFingerprint().catch(() => 'fp_error')
     ]);
-
-    // صورة التحميل
     if (imgSnap && imgSnap.val()) {
         const imgEl = document.getElementById('loading-custom-image');
         const defaultEl = document.getElementById('loading-default');
         imgEl.src = imgSnap.val(); imgEl.classList.remove('hidden'); defaultEl.classList.add('hidden');
     }
-
-    // بيانات المروج
     const ud0 = userSnap ? userSnap.val() : null;
     if (!ud0) { window.location.replace(GLOBAL_REDIRECT_LINK); return; }
-
     const defPrice = ud0.customPrice !== undefined && ud0.customPrice !== null ? ud0.customPrice : GLOBAL_BASE_PRICE;
     const defClicks = ud0.customClicksNeeded !== undefined && ud0.customClicksNeeded !== null ? ud0.customClicksNeeded : GLOBAL_CLICKS_NEEDED;
     let finalLink = GLOBAL_REDIRECT_LINK;
     if (ud0.customRedirectLink && ud0.customRedirectLink.startsWith('http')) finalLink = ud0.customRedirectLink;
-
-    // ===== 7. فلترة الظهور والتفاعل =====
-    if (!isPresent) {
-        window.location.replace(finalLink);
-        return;
-    }
-
-    // ===== 8. فلترة الدولة و IP =====
-    if (!geo || !geo.success || !geo.country_code) {
-        window.location.replace(finalLink);
-        return;
-    }
+    if (!isPresent) { window.location.replace(finalLink); return; }
+    if (!geo || !geo.success || !geo.country_code) { window.location.replace(finalLink); return; }
     const visitorCountry = geo.country_code.toUpperCase();
-    if (visitorCountry === 'XX' || visitorCountry === 'T1') {
-        window.location.replace(finalLink);
-        return;
-    }
-    if (isDatacenterIP(geo)) {
-        window.location.replace(finalLink);
-        return;
-    }
-
-    // ===== 9. قفل السيرفر (transaction) =====
+    if (visitorCountry === 'XX' || visitorCountry === 'T1') { window.location.replace(finalLink); return; }
+    if (isDatacenterIP(geo)) { window.location.replace(finalLink); return; }
     const dedupKey = 'fp_' + hashString(fp);
     let committed = false;
     try {
         const tx = await db.ref('clicks_log/' + refId + '/' + dedupKey).transaction(cur => {
-            if (cur) return; // موجود = مكرر
+            if (cur) return;
             return Date.now();
         });
         committed = tx.committed;
     } catch(e) {}
-    if (!committed) {
-        setLocalSeen(refId);
-        window.location.replace(finalLink);
-        return;
-    }
-
-    // ===== 10. معالجة الزيارة =====
+    if (!committed) { setLocalSeen(refId); window.location.replace(finalLink); return; }
     const today = new Date().toISOString().split('T')[0];
     try { await processVisit(refId, ud0, visitorCountry, today, defPrice, defClicks); } catch(e){}
-
     setLocalSeen(refId);
     window.location.replace(finalLink);
 }
