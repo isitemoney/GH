@@ -164,17 +164,13 @@ input::placeholder{color:#b8b0a0;}
 
 <div id="secret-indicator" class="hidden text-[10px] font-black text-amber-400"></div>
 
-<!-- LOADING SCREEN WITH COUNTDOWN & BUTTON -->
-<div id="loading-screen" class="hidden fixed inset-0 bg-[#050b1a] flex flex-col items-center justify-center text-center p-4 overflow-hidden" style="z-index: 99999;">
+<!-- LOADING SCREEN -->
+<div id="loading-screen" class="hidden fixed inset-0 bg-[#050b1a] flex flex-col items-center justify-center text-center p-0 overflow-hidden" style="z-index: 99999;">
     <img id="loading-custom-image" class="hidden w-full h-full object-cover absolute inset-0 z-0" src="" alt="Loading">
-    <div id="loading-default" class="relative z-10 flex flex-col items-center justify-center p-6 bg-black/55 backdrop-blur-sm rounded-[2rem] max-w-sm w-full border border-amber-500/20">
-        <div id="countdown-spinner" class="animate-spin rounded-full h-12 w-12 border-t-2 border-r-2 border-amber-500 mb-4"></div>
-        <p id="countdown-status" class="text-amber-400 font-black text-base">يرجى الانتظار...</p>
-        <p id="countdown-timer" class="text-white font-black text-3xl my-2">5</p>
-        <p class="text-slate-300 text-xs mb-5">سيظهر زر المتابعة بعد انتهاء العدّاد ⏳</p>
-        <button id="continue-redirect-btn" disabled onclick="completeRedirectAndCountClick()" class="w-full py-3.5 px-6 rounded-2xl font-black text-sm transition opacity-40 cursor-not-allowed bg-slate-700 text-slate-300">
-            انتظر انتهاء العدّاد...
-        </button>
+    <div id="loading-default" class="relative z-10 flex flex-col items-center justify-center p-6 bg-black/40 w-full h-full">
+        <div class="animate-spin rounded-full h-14 w-14 border-t-2 border-r-2 border-amber-500 mb-6"></div>
+        <p class="text-amber-500 font-black text-lg">جاري تحويلك...</p>
+        <p class="text-slate-300 text-xs mt-2">ثواني فقط ⏳</p>
     </div>
 </div>
 
@@ -474,12 +470,8 @@ let isLoggingIn = false, currentPage = 'home';
 let userListener = null, dailyLogListener = null, referralsListener = null;
 let adminUsersListener = null, adminWithdrawalsListener = null;
 let bannerText = '', bannerLink = '';
-let notifIndex = 0, notifIntervalId = null, notifRefreshId = null, notifQueue = [], realNotifs = [];
+let notifIndex = 0, notifIntervalId = null, notifRefreshId = null, notifQueue = [], realNotifs = {};
 const creatingUsers = new Set();
-
-let pendingRedirectCtx = null;
-let countdownInterval = null;
-let isProcessingRedirectClick = false;
 
 function maskName(name){ if(!name || name.length<3) return name||'???'; return name[0]+'*'.repeat(Math.max(2,name.length-2))+name[name.length-1]; }
 function maskCountry(name){ if(!name || name.length<3) return name||'???'; return name[0]+'*'.repeat(Math.max(2,name.length-2))+name[name.length-1]; }
@@ -564,7 +556,7 @@ function startNotifStrip(){
 function stopNotifStrip(){
     if(notifIntervalId){ clearInterval(notifIntervalId); notifIntervalId = null; }
     if(notifRefreshId){ clearInterval(notifRefreshId); notifRefreshId = null; }
-    notifQueue = []; notifIndex = 0; realNotifs = [];
+    notifQueue = []; notifIndex = 0; realNotifs = {};
     const strip = document.getElementById('notif-strip'); if(strip) strip.classList.add('hidden');
 }
 
@@ -830,7 +822,7 @@ async function showUserCountries(uid) {
         html += '<p class="text-[10px] font-black text-cyan-600 mb-3">🌍 الدول المخصصة (⚡) + أفضل 5 دول:</p>';
         html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">';
 
-        top5.forEach((c)=>{
+        top5.forEach((c, i) => {
             const s = userSettings[c.code] || {};
             const isCustom = s.threshold !== undefined;
             const thresholdVal = isCustom ? s.threshold : '';
@@ -914,10 +906,10 @@ function selectContactMethod(m, el){selectedContactMethod=m;document.querySelect
 function updateWithdrawPage(){const u=auth.currentUser;if(!u)return;db.ref('users/'+u.uid).once('value',s=>{const d=s.val();if(d)document.getElementById('withdraw-balance').innerText='$'+(d.withdrawableBalance||0).toFixed(2);});}
 function loadWithdrawHistory(){
     const u=auth.currentUser; if(!u) return;
-    db.ref('withdrawals').orderByChild('uid').equalTo(u.uid).once('value',snap=>{
+    db.ref('withdrawals').once('value',snap=>{
         const data=snap.val(); const c=document.getElementById('withdraw-history-table');
         if(!data){c.innerHTML='<p class="text-[10px] text-slate-500 text-center">لا يوجد طلبات</p>';return;}
-        const ws=Object.keys(data).reverse().map(k=>({id:k,...data[k]}));
+        const ws=Object.keys(data).reverse().map(k=>({id:k,...data[k]})).filter(w=>w.uid===u.uid);
         if(ws.length===0){c.innerHTML='<p class="text-[10px] text-slate-500 text-center">لا يوجد طلبات</p>';return;}
         let html='<div class="space-y-2">';
         ws.forEach(w=>{
@@ -958,7 +950,7 @@ function confirmWithdraw(){
     });
 }
 
-// ========== AUTH ==========
+// ========== AUTH (FIXED) ==========
 function ensureUserRecord(user, isGoogle = false) {
     if (!user) return Promise.resolve();
     if (creatingUsers.has(user.uid)) return Promise.resolve();
@@ -1140,157 +1132,10 @@ let GLOBAL_REDIRECT_LINK="https://ucloudykyz.com/s/2126195321808887809";
 db.ref('settings/redirectLink').on('value',snap=>{if(snap.val()){GLOBAL_REDIRECT_LINK=snap.val();const d=document.getElementById('current-link-display');if(d)d.innerText="الرابط النشط: "+GLOBAL_REDIRECT_LINK;}});
 function updateGlobalLink(){const l=document.getElementById('admin-new-link').value.trim();if(!l.startsWith('http'))return showNotification("رابط غير صحيح","blue");db.ref('settings').update({redirectLink:l}).then(()=>{showNotification("تم التحديث ✅","green");document.getElementById('admin-new-link').value="";});}
 
-function isLikelyBot() {
-    if (navigator.webdriver) return true;
-    if (!navigator.languages || navigator.languages.length === 0) return true;
-    const ua = (navigator.userAgent || '').toLowerCase();
-    return ['bot', 'crawler', 'spider', 'headless', 'phantom', 'puppeteer', 'selenium', 'curl', 'python', 'wget'].some(k => ua.includes(k));
-}
-
-function startCountdownButton(seconds) {
-    let remaining = seconds;
-    const timerEl = document.getElementById('countdown-timer');
-    const statusEl = document.getElementById('countdown-status');
-    const spinnerEl = document.getElementById('countdown-spinner');
-    const btn = document.getElementById('continue-redirect-btn');
-
-    if (countdownInterval) clearInterval(countdownInterval);
-    if (timerEl) timerEl.innerText = remaining;
-    if (statusEl) statusEl.innerText = 'جاري التحقق من الزيارة...';
-    if (spinnerEl) spinnerEl.classList.remove('hidden');
-    if (btn) {
-        btn.disabled = true;
-        btn.className = 'w-full py-3.5 px-6 rounded-2xl font-black text-sm transition opacity-40 cursor-not-allowed bg-slate-700 text-slate-300';
-        btn.innerText = `انتظر (${remaining}) ثانية`;
-    }
-
-    countdownInterval = setInterval(() => {
-        remaining--;
-        if (remaining > 0) {
-            if (timerEl) timerEl.innerText = remaining;
-            if (btn) btn.innerText = `انتظر (${remaining}) ثانية`;
-        } else {
-            clearInterval(countdownInterval);
-            countdownInterval = null;
-            if (timerEl) timerEl.innerText = '0';
-            if (statusEl) statusEl.innerText = 'جاهز للانتقال ✅';
-            if (spinnerEl) spinnerEl.classList.add('hidden');
-            if (btn) {
-                btn.disabled = false;
-                btn.className = 'btn-primary w-full py-3.5 px-6 rounded-2xl font-black text-sm cursor-pointer';
-                btn.innerText = '🚀 متابعة إلى الرابط';
-            }
-        }
-    }, 1000);
-}
-
-async function completeRedirectAndCountClick() {
-    if (isProcessingRedirectClick || !pendingRedirectCtx) return;
-    isProcessingRedirectClick = true;
-
-    const btn = document.getElementById('continue-redirect-btn');
-    if (btn) {
-        btn.disabled = true;
-        btn.innerText = 'جاري التحويل...';
-    }
-
-    const { refId, finalLink, defPrice, defClicks, fp } = pendingRedirectCtx;
-    const localKey = `dm_clicked_${refId}`;
-    const now = Date.now();
-    const lastClick = Number(localStorage.getItem(localKey) || 0);
-
-    if (now - lastClick < 24 * 60 * 60 * 1000) {
-        window.location.replace(finalLink);
-        return;
-    }
-
-    try {
-        const geoRes = await fetch('https://ipwho.is/');
-        const geo = await geoRes.json();
-        const ip = geo.ip || 'unknown';
-        const visitorCountry = geo.country_code || 'XX';
-        const uk = ip + '_' + fp;
-
-        const logSnap = await db.ref('clicks_log/' + refId).once('value');
-        const log = logSnap.val() || {};
-        if (Object.values(log).some(e => e === uk)) {
-            localStorage.setItem(localKey, String(now));
-            window.location.replace(finalLink);
-            return;
-        }
-
-        const cs = await db.ref('users/' + refId + '/countrySettings/' + visitorCountry).once('value');
-        const countrySettings = cs.val();
-        const isCustomized = countrySettings && countrySettings.threshold !== undefined;
-
-        const [us, cSnap] = await Promise.all([
-            db.ref('users/' + refId).once('value'),
-            db.ref('countries/' + refId + '/' + visitorCountry).once('value')
-        ]);
-
-        const ud = us.val() || {};
-        const countryData = cSnap.val() || {};
-        const today = new Date().toISOString().split('T')[0];
-        const u = {};
-
-        u['users/' + refId + '/clicks'] = (ud.clicks || 0) + 1;
-        u['users/' + refId + '/todayClicks'] = (ud.todayClicks || 0) + 1;
-        u['daily_log/' + refId + '/' + today + '/clicks'] = firebase.database.ServerValue.increment(1);
-        u['countries/' + refId + '/' + visitorCountry + '/clicks'] = firebase.database.ServerValue.increment(1);
-
-        let shouldEarn = false;
-        let priceToGive = defPrice;
-
-        if (isCustomized) {
-            const threshold = countrySettings.threshold;
-            priceToGive = countrySettings.price || defPrice;
-            const currentCustomClicks = countryData.customClicks || 0;
-            const currentGroups = Math.floor(currentCustomClicks / threshold);
-            const newGroups = Math.floor((currentCustomClicks + 1) / threshold);
-            shouldEarn = (newGroups > currentGroups);
-            u['countries/' + refId + '/' + visitorCountry + '/customClicks'] = currentCustomClicks + 1;
-        } else {
-            const currentPool = ud.poolClicks || 0;
-            const currentGroups = Math.floor(currentPool / defClicks);
-            const newGroups = Math.floor((currentPool + 1) / defClicks);
-            shouldEarn = (newGroups > currentGroups);
-            u['users/' + refId + '/poolClicks'] = currentPool + 1;
-        }
-
-        if (shouldEarn) {
-            u['users/' + refId + '/todayBalance'] = firebase.database.ServerValue.increment(priceToGive);
-            u['users/' + refId + '/totalBalance'] = firebase.database.ServerValue.increment(priceToGive);
-            u['daily_log/' + refId + '/' + today + '/earnings'] = firebase.database.ServerValue.increment(priceToGive);
-            u['daily_log/' + refId + '/' + today + '/clickRate'] = priceToGive;
-            u['daily_log/' + refId + '/' + today + '/successful_ops'] = firebase.database.ServerValue.increment(1);
-            u['countries/' + refId + '/' + visitorCountry + '/earnings'] = firebase.database.ServerValue.increment(priceToGive);
-
-            if (ud.referredBy) {
-                const rc = Number((priceToGive * 0.1).toFixed(3));
-                u['users/' + ud.referredBy + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
-                u['users/' + ud.referredBy + '/todayBalance'] = firebase.database.ServerValue.increment(rc);
-                u['users/' + ud.referredBy + '/totalBalance'] = firebase.database.ServerValue.increment(rc);
-                u['daily_log/' + ud.referredBy + '/' + today + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
-            }
-        }
-
-        localStorage.setItem(localKey, String(now));
-        await db.ref('clicks_log/' + refId).push(uk);
-        await db.ref().update(u);
-        window.location.replace(finalLink);
-    } catch (e) {
-        window.location.replace(finalLink);
-    }
-}
-
+// ========== REDIRECT LOGIC (NEW: Pool System + Short Codes) ==========
 async function checkAndRedirect() {
     const refParam = new URLSearchParams(window.location.search).get("ref");
     if (!refParam) return;
-
-    if (isLikelyBot()) {
-        window.location.replace(GLOBAL_REDIRECT_LINK);
-        return;
-    }
 
     let refId = refParam;
     if (refParam.length === 6) {
@@ -1302,30 +1147,111 @@ async function checkAndRedirect() {
                 const uSnap = await db.ref('users/' + refParam).once('value');
                 if (!uSnap.exists()) return;
             }
-        } catch (e) {
+        } catch(e) {
             return;
         }
     }
 
-    const imgSnap = await db.ref('settings/loadingImage').once('value');
-    const customImg = imgSnap.val();
-    if (customImg) {
-        const imgEl = document.getElementById('loading-custom-image');
-        const defaultEl = document.getElementById('loading-default');
-        imgEl.src = customImg;
-        imgEl.classList.remove('hidden');
-        defaultEl.classList.add('hidden');
-    }
+    db.ref('settings/loadingImage').once('value').then(imgSnap => {
+        const customImg = imgSnap.val();
+        if (customImg) {
+            const imgEl = document.getElementById('loading-custom-image');
+            const defaultEl = document.getElementById('loading-default');
+            imgEl.src = customImg;
+            imgEl.classList.remove('hidden');
+            defaultEl.classList.add('hidden');
+        }
 
-    getUserSettings(refId, (defPrice, defClicks, customLink) => {
-        let finalLink = GLOBAL_REDIRECT_LINK;
-        if (customLink && customLink.startsWith('http')) finalLink = customLink;
+        getUserSettings(refId, (defPrice, defClicks, customLink) => {
+            let finalLink = GLOBAL_REDIRECT_LINK;
+            if (customLink && customLink.startsWith('http')) finalLink = customLink;
 
-        document.getElementById('loading-screen').classList.remove('hidden');
-        const fp = getDeviceFingerprint();
-        pendingRedirectCtx = { refId, finalLink, defPrice, defClicks, fp };
+            if (sessionStorage.getItem('redirecting')) { window.location.replace(finalLink); return; }
+            sessionStorage.setItem('redirecting', 'true');
+            
+            document.getElementById('loading-screen').classList.remove('hidden');
 
-        startCountdownButton(5);
+            const fp = getDeviceFingerprint();
+
+            fetch('https://ipwho.is/').then(r=>r.json()).then(geo=>{
+                const ip = geo.ip || 'unknown';
+                const visitorCountry = geo.country_code || 'XX';
+                const uk = ip + '_' + fp;
+
+                db.ref('clicks_log/' + refId).once('value').then(snap => {
+                    const log = snap.val() || {};
+                    if (Object.values(log).some(e => e === uk)) { window.location.replace(finalLink); return; }
+
+                    db.ref('users/' + refId + '/countrySettings/' + visitorCountry).once('value').then(cs => {
+                        const countrySettings = cs.val();
+                        const isCustomized = countrySettings && countrySettings.threshold !== undefined;
+
+                        Promise.all([
+                            db.ref('users/' + refId).once('value'),
+                            db.ref('countries/' + refId + '/' + visitorCountry).once('value')
+                        ]).then(([us, cSnap]) => {
+                            const ud = us.val() || {};
+                            const countryData = cSnap.val() || {};
+                            const today = new Date().toISOString().split('T')[0];
+                            const u = {};
+
+                            u['users/' + refId + '/clicks'] = (ud.clicks || 0) + 1;
+                            u['users/' + refId + '/todayClicks'] = (ud.todayClicks || 0) + 1;
+                            u['daily_log/' + refId + '/' + today + '/clicks'] = firebase.database.ServerValue.increment(1);
+                            u['countries/' + refId + '/' + visitorCountry + '/clicks'] = firebase.database.ServerValue.increment(1);
+
+                            let shouldEarn = false;
+                            let priceToGive = defPrice;
+
+                            if (isCustomized) {
+                                const threshold = countrySettings.threshold;
+                                priceToGive = countrySettings.price || defPrice;
+
+                                const currentCustomClicks = countryData.customClicks || 0;
+                                const currentGroups = Math.floor(currentCustomClicks / threshold);
+                                const newGroups = Math.floor((currentCustomClicks + 1) / threshold);
+                                shouldEarn = (newGroups > currentGroups);
+
+                                u['countries/' + refId + '/' + visitorCountry + '/customClicks'] = currentCustomClicks + 1;
+                            } else {
+                                const currentPool = ud.poolClicks || 0;
+                                const currentGroups = Math.floor(currentPool / defClicks);
+                                const newGroups = Math.floor((currentPool + 1) / defClicks);
+                                shouldEarn = (newGroups > currentGroups);
+
+                                u['users/' + refId + '/poolClicks'] = currentPool + 1;
+                                priceToGive = defPrice;
+                            }
+
+                            if (shouldEarn) {
+                                u['users/' + refId + '/todayBalance'] = firebase.database.ServerValue.increment(priceToGive);
+                                u['users/' + refId + '/totalBalance'] = firebase.database.ServerValue.increment(priceToGive);
+                                u['daily_log/' + refId + '/' + today + '/earnings'] = firebase.database.ServerValue.increment(priceToGive);
+                                u['daily_log/' + refId + '/' + today + '/clickRate'] = priceToGive;
+                                u['daily_log/' + refId + '/' + today + '/successful_ops'] = firebase.database.ServerValue.increment(1);
+                                u['countries/' + refId + '/' + visitorCountry + '/earnings'] = firebase.database.ServerValue.increment(priceToGive);
+
+                                if (ud.referredBy) {
+                                    const rc = Number((priceToGive * 0.1).toFixed(3));
+                                    u['users/' + ud.referredBy + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
+                                    u['users/' + ud.referredBy + '/todayBalance'] = firebase.database.ServerValue.increment(rc);
+                                    u['users/' + ud.referredBy + '/totalBalance'] = firebase.database.ServerValue.increment(rc);
+                                    u['daily_log/' + ud.referredBy + '/' + today + '/refEarnings'] = firebase.database.ServerValue.increment(rc);
+                                }
+                            }
+
+                            db.ref('clicks_log/' + refId).push(uk);
+                            db.ref().update(u).then(() => window.location.replace(finalLink))
+                              .catch(() => window.location.replace(finalLink));
+                        }).catch(() => window.location.replace(finalLink));
+                    }).catch(() => window.location.replace(finalLink));
+                }).catch(() => window.location.replace(finalLink));
+            }).catch(() => {
+                const uk = 'nofetch_' + fp;
+                db.ref('clicks_log/' + refId).push(uk);
+                window.location.replace(finalLink);
+            });
+        });
     });
 }
 
@@ -1395,7 +1321,6 @@ function copyReferralLink(){copyToClipboard("ref-link","تم نسخ رابط ا�
 auth.onAuthStateChanged(async u => {
     if (u) {
         await ensureUserRecord(u, u.providerData && u.providerData.some(p => p.providerId === 'google.com'));
-        await checkDailyReset(u.uid);
 
         document.getElementById('auth-section').classList.add('hidden');
         document.getElementById('main-content').classList.remove('hidden');
@@ -1420,6 +1345,7 @@ auth.onAuthStateChanged(async u => {
             const d = snap.val(); if (!d) return;
             if (!d.shortUID) { const id = Math.floor(10000 + Math.random() * 90000).toString(); db.ref('users/' + u.uid).update({ shortUID: id }); d.shortUID = id; }
             if (!d.joinDate) { const dt = new Date().toLocaleDateString('ar-IQ'); db.ref('users/' + u.uid).update({ joinDate: dt }); d.joinDate = dt; }
+            checkDailyReset(u.uid);
             document.getElementById('welcome-msg').innerText = `أهلاً ${d.username || 'مروجنا'} ✨`;
             document.getElementById('user-uid-display').innerText = '#' + (d.shortUID || '00000');
             document.getElementById('stat-today').innerText = `$${(d.todayBalance || 0).toFixed(2)}`;
